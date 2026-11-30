@@ -149,9 +149,10 @@
                         <p>
                             Real systems mix sources: a social media post is text plus an image plus a timestamp; an EEG recording is
                             many channels over time; a large language model may need to forget some facts without collapsing on the
-                            rest. Distribution shift, class imbalance, and weak alignment between modalities are the usual failure
-                            modes. This direction builds lightweight, attention-based models that stay accurate across subjects,
-                            events, and domains, and that remain efficient enough to train and inspect.
+                            rest, or revise a scientific idea without erasing the parts that should stay. Distribution shift, class
+                            imbalance, and weak alignment between modalities are the usual failure modes. This direction builds
+                            lightweight, attention-based models that stay accurate across subjects, events, and domains, and that
+                            remain efficient enough to train and inspect.
                         </p>
 
                         <div class="research-rep">
@@ -273,6 +274,24 @@
 
                         <div class="research-rep">
                             <h4>
+                                <a href="https://trustai-bd-2026.github.io/TrustAI-BD/" target="_blank" rel="noopener"
+                                    >GRIP: Graph-Guided Review-Informed Preserve-and-Repair for Scientific Idea Revision</a>
+                            </h4>
+                            <p class="research-rep__venue">
+                                A. Ayanzadeh, A. Mousavi. To appear at
+                                <em>TrustAI-BD 2026</em>, a workshop of IEEE BigData 2026.
+                            </p>
+                            <p>
+                                Language models can draft a research idea, then rewrite the whole draft when a review comes back.
+                                That rewrite often erases the part the reviewers liked. GRIP splits an idea into a graph of claims.
+                                Positive review comments supervise what to preserve; negative comments supervise what to repair. The
+                                decoder rewrites high-repair nodes and leaves the rest of the graph in place. At test time the model
+                                can revise from the idea alone, without a new review in hand.
+                            </p>
+                        </div>
+
+                        <div class="research-rep">
+                            <h4>
                                 <a href="https://ieeexplore.ieee.org/document/11348088" target="_blank" rel="noopener"
                                     >EMO-CARE: EEG Multi-Scale Temporal Modeling with Channel-Aware Feature Attention for Robust
                                     Subject-Independent Emotion Recognition</a>
@@ -286,8 +305,8 @@
                                 person. EMO-CARE is a lightweight network that reads the signal at several time scales and uses
                                 feature-level attention to weight the scales that matter. Evaluated under leave-one-subject-out
                                 protocols on SEED, SEED-V, and DREAMER, it is built for the harder, more realistic setting: the test
-                                subject was never seen in training. A related IEEE Access survey reviews EEG and physiological emotion
-                                recognition methods in healthcare.
+                                subject was never seen in training. A companion survey, listed next, reviews the broader EEG and
+                                physiological emotion-recognition literature in healthcare.
                             </p>
                             <figure class="paper-figure paper-figure--wide">
                                 <img
@@ -302,11 +321,46 @@
                             </figure>
                         </div>
 
+                        <div class="research-rep">
+                            <h4>
+                                <a href="https://doi.org/10.1109/ACCESS.2026.3681521" target="_blank" rel="noopener"
+                                    >Systematic Literature Review of Machine Learning Methods for Emotion Recognition Using EEG and
+                                    Physiological Signals in Healthcare</a>
+                            </h4>
+                            <p class="research-rep__venue">
+                                Y. Abdollahinejad, S. M. Reza, B. Ashwini, A. Mousavi. <em>IEEE Access</em>, 2026.
+                            </p>
+                            <p>
+                                This review covers 70 studies from 2014 to 2024 on emotion recognition from EEG and other
+                                physiological signals (heart activity, skin conductance, pulse, respiration). It separates
+                                subject-dependent tests from the harder subject-independent and leave-one-subject-out tests, and it
+                                records where multimodal fusion and domain adaptation close part of that gap. The practical lesson
+                                for students is why a high accuracy on the same person is not yet a clinical result: artifacts,
+                                inter-subject variability, narrow cohorts, privacy, and uneven reporting of explanations still stand
+                                in the way.
+                            </p>
+                        </div>
+
+                        <div class="research-rep">
+                            <h4>
+                                <a href="https://ieeexplore.ieee.org/abstract/document/10826054" target="_blank" rel="noopener"
+                                    >Event-Based Multi-Modal Fusion for Online Misinformation Detection in High-Impact Events</a>
+                            </h4>
+                            <p class="research-rep__venue">
+                                J. Rajabi, S. Okechukwu, A. Mousavi, R. Corizzo, C. C. Cavalcante, Z. Boukouvalas. Proceedings of the
+                                IEEE International Conference on Big Data, pp. 3301–3308, 2024.
+                            </p>
+                            <p>
+                                This earlier conference paper is the event-level predecessor of E-CaTCH. During disasters, attacks,
+                                and political crises, posts are not independent: terms and images shift with the event. The method
+                                uses latent variable modeling to build a joint representation across events, then classifies
+                                misinformation with that event context rather than one post at a time.
+                            </p>
+                        </div>
+
                         <p>
                             Related projects, also from newest to oldest, include physics-conditioned attention for next-day wildfire
-                            spread prediction, CAM-Soft for soft hate speech detection, and an
-                            IEEE BigData 2024 paper on event-based multimodal fusion for misinformation detection during high-impact
-                            events.
+                            spread prediction and CAM-Soft for soft hate speech detection.
                         </p>
 
                         <h2>Cardinality-Constrained Structured Optimization</h2>
@@ -322,7 +376,9 @@
                             useful, and, when desired, mean-reverting, so prices tend to oscillate around a level rather than wander.
                             The same algorithmic ideas extend to sparse symmetric sets, hybrid quantum-classical compressive sensing,
                             low-rank quadratic optimization, and application-layer protection of quantum optimization jobs that run
-                            on untrusted cloud hardware.
+                            on untrusted cloud hardware. Two further published papers in this optimization line are a trust-region
+                            method for binary classification with outliers, and a penalty method for bilevel programs on a
+                            decentralized network.
                         </p>
 
                         <div class="research-rep">
@@ -389,6 +445,26 @@
                                 not practical yet. Enigma obfuscates the instance at the application layer: it scrambles coefficients,
                                 inserts decoy structure, and prunes variables, then recovers the original solution from the solver
                                 output.
+                            </p>
+                        </div>
+
+                        <div class="research-rep">
+                            <h4>
+                                <a href="https://doi.org/10.1016/j.cam.2026.117998" target="_blank" rel="noopener"
+                                    >A Dynamically Nonmonotone Trust Region Algorithm Based on Scalar Estimations of the Hessian with
+                                    Application to Binary Classification with Outliers</a>
+                            </h4>
+                            <p class="research-rep__venue">
+                                Z. Aminifard, S. Babaie-Kafaki, Z. Saeidian, A. Mousavi.
+                                <em>Journal of Computational and Applied Mathematics</em>, Article 117998, 2026.
+                            </p>
+                            <p>
+                                A trust-region method builds a local model of the objective and accepts a step only if that model
+                                agrees with the function inside a ball of limited radius. Classical nonmonotone versions remember a
+                                fixed number of past values. This paper lets that memory length change with the local noise of the
+                                objective, and it sets the radius from a cheap scalar estimate of second-order information rather
+                                than a full Hessian. The classification experiments are the applied test: binary problems whose
+                                labels are contaminated by outliers.
                             </p>
                         </div>
 
@@ -495,6 +571,23 @@
                                     Michailidis, COAP 2025.
                                 </figcaption>
                             </figure>
+                        </div>
+
+                        <div class="research-rep">
+                            <h4>
+                                <a href="https://doi.org/10.1016/j.automatica.2024.112039" target="_blank" rel="noopener"
+                                    >A Penalty-Based Method for Communication-Efficient Decentralized Bilevel Programming</a>
+                            </h4>
+                            <p class="research-rep__venue">
+                                P. Nazari, A. Mousavi, D. Ataee Tarzanagh, G. Michailidis. <em>Automatica</em> 173, 112039, 2025.
+                            </p>
+                            <p>
+                                Bilevel problems show up in hyper-parameter tuning and reinforcement learning: an outer objective
+                                depends on the solution of an inner one. The usual networked version sends every update through a
+                                central server. This paper replaces that star with a decentralized penalty method. Machines agree
+                                by exchanging vectors, estimate the hyper-gradient with local matrix-vector products, and the
+                                analysis gives a non-asymptotic guarantee back to the original bilevel problem.
+                            </p>
                         </div>
 
                         <div class="research-rep">
@@ -668,7 +761,7 @@
         <div class="page__footer">
             <footer>
                 <div class="page__footer-copyright">&copy; 2026 Ahmad Mousavi</div>
-                <div class="page__footer-updated">Last updated: <time class="js-site-last-updated" datetime="2026-11-21T18:20:00-05:00">November 21, 2026, 6:20 PM EST</time></div>
+                <div class="page__footer-updated">Last updated: <time class="js-site-last-updated" datetime="2026-11-30T14:45:00-05:00">November 30, 2026, 2:45 PM EST</time></div>
             </footer>
         </div>
 
