@@ -157,6 +157,54 @@
 
                         <div class="research-rep">
                             <h4>
+                                <a href="https://arxiv.org/abs/2609.04574" target="_blank" rel="noopener"
+                                    >MURAL: Multimodal Uncertainty-Aware Recommendation via Adaptive Edge Learning</a>
+                            </h4>
+                            <p class="research-rep__venue">
+                                A. Mousavi, M. Alikhani (equal contribution), Y.-C. Lee, R. Corizzo, Y. Abdollahinejad.
+                                Short paper, to appear at IEEE BigData 2026. arXiv:2609.04574.
+                            </p>
+                            <p>
+                                Multimodal recommenders often freeze an item-item graph from a one-time similarity computation, then
+                                fuse every modality with the same weight. MURAL treats the graph as something to learn: an Adaptive
+                                Edge Learner finds item-item links as preferences change, and Uncertainty-Aware Fusion down-weights
+                                noisy views (a blurry frame, thin text, background audio) so the collaborative signal is not
+                                washed out. The figure is the pipeline: align modalities with behavior, learn edges, fuse with
+                                uncertainty, then recommend.
+                            </p>
+                            <figure class="paper-figure paper-figure--wide">
+                                <img
+                                    src="assets/images/research/mural-architecture.png"
+                                    alt="MURAL pipeline from interaction and modality features through behavior alignment, adaptive edge learning, uncertainty-aware fusion, graph convolution, and the ranking and contrastive losses."
+                                />
+                                <figcaption>
+                                    MURAL: adaptive item-item edges plus uncertainty-aware fusion of text, image, and audio, trained
+                                    with ranking and contrastive losses. Figure from Mousavi, Alikhani, Lee, Corizzo, and
+                                    Abdollahinejad, arXiv:2609.04574.
+                                </figcaption>
+                            </figure>
+                        </div>
+
+                        <div class="research-rep">
+                            <h4>
+                                <a href="https://trustai-bd-2026.github.io/TrustAI-BD/" target="_blank" rel="noopener"
+                                    >GRIP: Graph-Guided Review-Informed Preserve-and-Repair for Scientific Idea Revision</a>
+                            </h4>
+                            <p class="research-rep__venue">
+                                A. Ayanzadeh, A. Mousavi. To appear at
+                                <em>TrustAI-BD 2026</em>, a workshop of IEEE BigData 2026.
+                            </p>
+                            <p>
+                                Language models can draft a research idea, then rewrite the whole draft when a review comes back.
+                                That rewrite often erases the part the reviewers liked. GRIP splits an idea into a graph of claims.
+                                Positive review comments supervise what to preserve; negative comments supervise what to repair. The
+                                decoder rewrites high-repair nodes and leaves the rest of the graph in place. At test time the model
+                                can revise from the idea alone, without a new review in hand.
+                            </p>
+                        </div>
+
+                        <div class="research-rep">
+                            <h4>
                                 <a href="https://arxiv.org/abs/2608.22557" target="_blank" rel="noopener"
                                     >BLADE: Bilevel Low-Rank Augmented-Lagrangian Erasure for LLM Unlearning</a>
                             </h4>
@@ -244,49 +292,21 @@
 
                         <div class="research-rep">
                             <h4>
-                                <a href="https://arxiv.org/abs/2609.04574" target="_blank" rel="noopener"
-                                    >MURAL: Multimodal Uncertainty-Aware Recommendation via Adaptive Edge Learning</a>
+                                <a href="https://doi.org/10.1109/ACCESS.2026.3681521" target="_blank" rel="noopener"
+                                    >Systematic Literature Review of Machine Learning Methods for Emotion Recognition Using EEG and
+                                    Physiological Signals in Healthcare</a>
                             </h4>
                             <p class="research-rep__venue">
-                                A. Mousavi, M. Alikhani (equal contribution), Y.-C. Lee, R. Corizzo, Y. Abdollahinejad.
-                                Short paper, to appear at IEEE BigData 2026. arXiv:2609.04574.
+                                Y. Abdollahinejad, S. M. Reza, B. Ashwini, A. Mousavi. <em>IEEE Access</em>, 2026.
                             </p>
                             <p>
-                                Multimodal recommenders often freeze an item-item graph from a one-time similarity computation, then
-                                fuse every modality with the same weight. MURAL treats the graph as something to learn: an Adaptive
-                                Edge Learner finds item-item links as preferences change, and Uncertainty-Aware Fusion down-weights
-                                noisy views (a blurry frame, thin text, background audio) so the collaborative signal is not
-                                washed out. The figure is the pipeline: align modalities with behavior, learn edges, fuse with
-                                uncertainty, then recommend.
-                            </p>
-                            <figure class="paper-figure paper-figure--wide">
-                                <img
-                                    src="assets/images/research/mural-architecture.png"
-                                    alt="MURAL pipeline from interaction and modality features through behavior alignment, adaptive edge learning, uncertainty-aware fusion, graph convolution, and the ranking and contrastive losses."
-                                />
-                                <figcaption>
-                                    MURAL: adaptive item-item edges plus uncertainty-aware fusion of text, image, and audio, trained
-                                    with ranking and contrastive losses. Figure from Mousavi, Alikhani, Lee, Corizzo, and
-                                    Abdollahinejad, arXiv:2609.04574.
-                                </figcaption>
-                            </figure>
-                        </div>
-
-                        <div class="research-rep">
-                            <h4>
-                                <a href="https://trustai-bd-2026.github.io/TrustAI-BD/" target="_blank" rel="noopener"
-                                    >GRIP: Graph-Guided Review-Informed Preserve-and-Repair for Scientific Idea Revision</a>
-                            </h4>
-                            <p class="research-rep__venue">
-                                A. Ayanzadeh, A. Mousavi. To appear at
-                                <em>TrustAI-BD 2026</em>, a workshop of IEEE BigData 2026.
-                            </p>
-                            <p>
-                                Language models can draft a research idea, then rewrite the whole draft when a review comes back.
-                                That rewrite often erases the part the reviewers liked. GRIP splits an idea into a graph of claims.
-                                Positive review comments supervise what to preserve; negative comments supervise what to repair. The
-                                decoder rewrites high-repair nodes and leaves the rest of the graph in place. At test time the model
-                                can revise from the idea alone, without a new review in hand.
+                                This review covers 70 studies from 2014 to 2024 on emotion recognition from EEG and other
+                                physiological signals (heart activity, skin conductance, pulse, respiration). It separates
+                                subject-dependent tests from the harder subject-independent and leave-one-subject-out tests, and it
+                                records where multimodal fusion and domain adaptation close part of that gap. The practical lesson
+                                for students is why a high accuracy on the same person is not yet a clinical result: artifacts,
+                                inter-subject variability, narrow cohorts, privacy, and uneven reporting of explanations still stand
+                                in the way.
                             </p>
                         </div>
 
@@ -305,7 +325,7 @@
                                 person. EMO-CARE is a lightweight network that reads the signal at several time scales and uses
                                 feature-level attention to weight the scales that matter. Evaluated under leave-one-subject-out
                                 protocols on SEED, SEED-V, and DREAMER, it is built for the harder, more realistic setting: the test
-                                subject was never seen in training. A companion survey, listed next, reviews the broader EEG and
+                                subject was never seen in training. A companion survey, listed above, reviews the broader EEG and
                                 physiological emotion-recognition literature in healthcare.
                             </p>
                             <figure class="paper-figure paper-figure--wide">
@@ -319,26 +339,6 @@
                                     Abdollahinejad et al., IEEE OJCS 2026.
                                 </figcaption>
                             </figure>
-                        </div>
-
-                        <div class="research-rep">
-                            <h4>
-                                <a href="https://doi.org/10.1109/ACCESS.2026.3681521" target="_blank" rel="noopener"
-                                    >Systematic Literature Review of Machine Learning Methods for Emotion Recognition Using EEG and
-                                    Physiological Signals in Healthcare</a>
-                            </h4>
-                            <p class="research-rep__venue">
-                                Y. Abdollahinejad, S. M. Reza, B. Ashwini, A. Mousavi. <em>IEEE Access</em>, 2026.
-                            </p>
-                            <p>
-                                This review covers 70 studies from 2014 to 2024 on emotion recognition from EEG and other
-                                physiological signals (heart activity, skin conductance, pulse, respiration). It separates
-                                subject-dependent tests from the harder subject-independent and leave-one-subject-out tests, and it
-                                records where multimodal fusion and domain adaptation close part of that gap. The practical lesson
-                                for students is why a high accuracy on the same person is not yet a clinical result: artifacts,
-                                inter-subject variability, narrow cohorts, privacy, and uneven reporting of explanations still stand
-                                in the way.
-                            </p>
                         </div>
 
                         <div class="research-rep">
@@ -383,6 +383,24 @@
 
                         <div class="research-rep">
                             <h4>
+                                <a href="https://arxiv.org/abs/2311.13546" target="_blank" rel="noopener"
+                                    >Enigma: Beyond Circuit-Level Security through Application-Layer Obfuscation for Quantum
+                                    Optimization</a>
+                            </h4>
+                            <p class="research-rep__venue">
+                                R. Ayanzadeh, A. Mousavi, A. Basareh, N. Alavisamani, K. Taram. Submitted to EuroSys 2027 Fall.
+                            </p>
+                            <p>
+                                Quantum optimization workloads will run on expensive cloud machines, so the problem instance itself
+                                can leak. Circuit-level protections need large quantum networks or full error correction, which are
+                                not practical yet. Enigma obfuscates the instance at the application layer: it scrambles coefficients,
+                                inserts decoy structure, and prunes variables, then recovers the original solution from the solver
+                                output.
+                            </p>
+                        </div>
+
+                        <div class="research-rep">
+                            <h4>
                                 <a href="https://arxiv.org/abs/2608.07828" target="_blank" rel="noopener"
                                     >The Rank-Collapse Principle for Quadratic Optimization</a>
                             </h4>
@@ -403,6 +421,26 @@
                                     Soltanalian and Mousavi, arXiv:2608.07828.
                                 </figcaption>
                             </figure>
+                        </div>
+
+                        <div class="research-rep">
+                            <h4>
+                                <a href="https://doi.org/10.1016/j.cam.2026.117998" target="_blank" rel="noopener"
+                                    >A Dynamically Nonmonotone Trust Region Algorithm Based on Scalar Estimations of the Hessian with
+                                    Application to Binary Classification with Outliers</a>
+                            </h4>
+                            <p class="research-rep__venue">
+                                Z. Aminifard, S. Babaie-Kafaki, Z. Saeidian, A. Mousavi.
+                                <em>Journal of Computational and Applied Mathematics</em>, Article 117998, 2026.
+                            </p>
+                            <p>
+                                A trust-region method builds a local model of the objective and accepts a step only if that model
+                                agrees with the function inside a ball of limited radius. Classical nonmonotone versions remember a
+                                fixed number of past values. This paper lets that memory length change with the local noise of the
+                                objective, and it sets the radius from a cheap scalar estimate of second-order information rather
+                                than a full Hessian. The classification experiments are the applied test: binary problems whose
+                                labels are contaminated by outliers.
+                            </p>
                         </div>
 
                         <div class="research-rep">
@@ -428,44 +466,6 @@
                                     and Ayanzadeh, submitted to AAAI 2027.
                                 </figcaption>
                             </figure>
-                        </div>
-
-                        <div class="research-rep">
-                            <h4>
-                                <a href="https://arxiv.org/abs/2311.13546" target="_blank" rel="noopener"
-                                    >Enigma: Beyond Circuit-Level Security through Application-Layer Obfuscation for Quantum
-                                    Optimization</a>
-                            </h4>
-                            <p class="research-rep__venue">
-                                R. Ayanzadeh, A. Mousavi, A. Basareh, N. Alavisamani, K. Taram. Submitted to EuroSys 2027 Fall.
-                            </p>
-                            <p>
-                                Quantum optimization workloads will run on expensive cloud machines, so the problem instance itself
-                                can leak. Circuit-level protections need large quantum networks or full error correction, which are
-                                not practical yet. Enigma obfuscates the instance at the application layer: it scrambles coefficients,
-                                inserts decoy structure, and prunes variables, then recovers the original solution from the solver
-                                output.
-                            </p>
-                        </div>
-
-                        <div class="research-rep">
-                            <h4>
-                                <a href="https://doi.org/10.1016/j.cam.2026.117998" target="_blank" rel="noopener"
-                                    >A Dynamically Nonmonotone Trust Region Algorithm Based on Scalar Estimations of the Hessian with
-                                    Application to Binary Classification with Outliers</a>
-                            </h4>
-                            <p class="research-rep__venue">
-                                Z. Aminifard, S. Babaie-Kafaki, Z. Saeidian, A. Mousavi.
-                                <em>Journal of Computational and Applied Mathematics</em>, Article 117998, 2026.
-                            </p>
-                            <p>
-                                A trust-region method builds a local model of the objective and accepts a step only if that model
-                                agrees with the function inside a ball of limited radius. Classical nonmonotone versions remember a
-                                fixed number of past values. This paper lets that memory length change with the local noise of the
-                                objective, and it sets the radius from a cheap scalar estimate of second-order information rather
-                                than a full Hessian. The classification experiments are the applied test: binary problems whose
-                                labels are contaminated by outliers.
-                            </p>
                         </div>
 
                         <div class="research-rep">
@@ -549,6 +549,23 @@
 
                         <div class="research-rep">
                             <h4>
+                                <a href="https://doi.org/10.1016/j.automatica.2024.112039" target="_blank" rel="noopener"
+                                    >A Penalty-Based Method for Communication-Efficient Decentralized Bilevel Programming</a>
+                            </h4>
+                            <p class="research-rep__venue">
+                                P. Nazari, A. Mousavi, D. Ataee Tarzanagh, G. Michailidis. <em>Automatica</em> 173, 112039, 2025.
+                            </p>
+                            <p>
+                                Bilevel problems show up in hyper-parameter tuning and reinforcement learning: an outer objective
+                                depends on the solution of an inner one. The usual networked version sends every update through a
+                                central server. This paper replaces that star with a decentralized penalty method. Machines agree
+                                by exchanging vectors, estimate the hyper-gradient with local matrix-vector products, and the
+                                analysis gives a non-asymptotic guarantee back to the original bilevel problem.
+                            </p>
+                        </div>
+
+                        <div class="research-rep">
+                            <h4>
                                 <a href="https://doi.org/10.1007/s10589-025-00653-4" target="_blank" rel="noopener"
                                     >Cardinality Constrained Mean-Variance Portfolios: A Penalty Decomposition Algorithm</a>
                             </h4>
@@ -571,23 +588,6 @@
                                     Michailidis, COAP 2025.
                                 </figcaption>
                             </figure>
-                        </div>
-
-                        <div class="research-rep">
-                            <h4>
-                                <a href="https://doi.org/10.1016/j.automatica.2024.112039" target="_blank" rel="noopener"
-                                    >A Penalty-Based Method for Communication-Efficient Decentralized Bilevel Programming</a>
-                            </h4>
-                            <p class="research-rep__venue">
-                                P. Nazari, A. Mousavi, D. Ataee Tarzanagh, G. Michailidis. <em>Automatica</em> 173, 112039, 2025.
-                            </p>
-                            <p>
-                                Bilevel problems show up in hyper-parameter tuning and reinforcement learning: an outer objective
-                                depends on the solution of an inner one. The usual networked version sends every update through a
-                                central server. This paper replaces that star with a decentralized penalty method. Machines agree
-                                by exchanging vectors, estimate the hyper-gradient with local matrix-vector products, and the
-                                analysis gives a non-asymptotic guarantee back to the original bilevel problem.
-                            </p>
                         </div>
 
                         <div class="research-rep">
@@ -627,27 +627,26 @@
 
                         <div class="research-rep">
                             <h4>
-                                <a href="https://link.springer.com/article/10.1007/s13042-026-03059-8" target="_blank" rel="noopener"
-                                    >Quadratic Surface Twin Support Vector Machine for Imbalanced Data</a>
+                                <a href="https://arxiv.org/abs/2501.11268" target="_blank" rel="noopener"
+                                    >&ell;<sub>0</sub>-Regularized Quadratic Surface Support Vector Machines</a>
                             </h4>
-                            <p class="research-rep__venue">
-                                H. Moosaei, M. Hladík, A. Mousavi, Z. Gao, H. Fu.
-                                <em>International Journal of Machine Learning and Cybernetics</em>, 2026.
-                            </p>
+                            <p class="research-rep__venue">A. Mousavi, R. Zandvakili, Z. Gao. arXiv:2501.11268, 2025 (journal version under review).</p>
                             <p>
-                                When one class is rare, a single decision surface often hugs the majority class. This twin model fits
-                                two nonparallel quadratic surfaces and uses Universum points to support the minority class, so the
-                                classifier is less biased on imbalanced data.
+                                &ell;<sub>1</sub> encourages sparsity; &ell;<sub>0</sub> asks for an exact number of nonzero
+                                quadratic coefficients. A penalty decomposition algorithm produces surfaces that satisfy first-order
+                                optimality conditions, with subproblems that admit closed-form or efficient dual solutions. The
+                                heatmap below is the practical payoff: most entries of the quadratic matrix <em>W</em> are driven to
+                                zero, so the classifier remains nonlinear but uses only a few interactions among features.
                             </p>
                             <figure class="paper-figure">
                                 <img
-                                    src="assets/images/research/qsvm-twin-surfaces.png"
-                                    alt="Scatter plot of two classes and Universum points with two nonparallel quadratic surfaces fitted by a twin quadratic SVM."
+                                    src="assets/images/research/qsvm-l0-sparsity.png"
+                                    alt="Heatmap of a sparse symmetric quadratic coefficient matrix W and vector b, with many exact zeros."
                                 />
                                 <figcaption>
-                                    Twin quadratic surfaces on imbalanced data. The two nonparallel curves (red and green) separate
-                                    the classes; Universum points (stars) sit in the gap and support the minority class. Figure from
-                                    Moosaei, Hladik, Mousavi, Gao, and Fu, IJMLC 2026.
+                                    Exact sparsity in an &ell;<sub>0</sub>-regularized QSVM: many quadratic coefficients are zero,
+                                    while the remaining entries define the curved boundary. Figure from Mousavi, Zandvakili, and Gao,
+                                    arXiv:2501.11268.
                                 </figcaption>
                             </figure>
                         </div>
@@ -678,26 +677,27 @@
 
                         <div class="research-rep">
                             <h4>
-                                <a href="https://arxiv.org/abs/2501.11268" target="_blank" rel="noopener"
-                                    >&ell;<sub>0</sub>-Regularized Quadratic Surface Support Vector Machines</a>
+                                <a href="https://link.springer.com/article/10.1007/s13042-026-03059-8" target="_blank" rel="noopener"
+                                    >Quadratic Surface Twin Support Vector Machine for Imbalanced Data</a>
                             </h4>
-                            <p class="research-rep__venue">A. Mousavi, R. Zandvakili, Z. Gao. arXiv:2501.11268, 2025 (journal version under review).</p>
+                            <p class="research-rep__venue">
+                                H. Moosaei, M. Hladík, A. Mousavi, Z. Gao, H. Fu.
+                                <em>International Journal of Machine Learning and Cybernetics</em>, 2026.
+                            </p>
                             <p>
-                                &ell;<sub>1</sub> encourages sparsity; &ell;<sub>0</sub> asks for an exact number of nonzero
-                                quadratic coefficients. A penalty decomposition algorithm produces surfaces that satisfy first-order
-                                optimality conditions, with subproblems that admit closed-form or efficient dual solutions. The
-                                heatmap below is the practical payoff: most entries of the quadratic matrix <em>W</em> are driven to
-                                zero, so the classifier remains nonlinear but uses only a few interactions among features.
+                                When one class is rare, a single decision surface often hugs the majority class. This twin model fits
+                                two nonparallel quadratic surfaces and uses Universum points to support the minority class, so the
+                                classifier is less biased on imbalanced data.
                             </p>
                             <figure class="paper-figure">
                                 <img
-                                    src="assets/images/research/qsvm-l0-sparsity.png"
-                                    alt="Heatmap of a sparse symmetric quadratic coefficient matrix W and vector b, with many exact zeros."
+                                    src="assets/images/research/qsvm-twin-surfaces.png"
+                                    alt="Scatter plot of two classes and Universum points with two nonparallel quadratic surfaces fitted by a twin quadratic SVM."
                                 />
                                 <figcaption>
-                                    Exact sparsity in an &ell;<sub>0</sub>-regularized QSVM: many quadratic coefficients are zero,
-                                    while the remaining entries define the curved boundary. Figure from Mousavi, Zandvakili, and Gao,
-                                    arXiv:2501.11268.
+                                    Twin quadratic surfaces on imbalanced data. The two nonparallel curves (red and green) separate
+                                    the classes; Universum points (stars) sit in the gap and support the minority class. Figure from
+                                    Moosaei, Hladik, Mousavi, Gao, and Fu, IJMLC 2026.
                                 </figcaption>
                             </figure>
                         </div>
@@ -761,7 +761,7 @@
         <div class="page__footer">
             <footer>
                 <div class="page__footer-copyright">&copy; 2026 Ahmad Mousavi</div>
-                <div class="page__footer-updated">Last updated: <time class="js-site-last-updated" datetime="2026-11-30T14:45:00-05:00">November 30, 2026, 2:45 PM EST</time></div>
+                <div class="page__footer-updated">Last updated: <time class="js-site-last-updated" datetime="2026-11-30T16:18:00-05:00">November 30, 2026, 4:18 PM EST</time></div>
             </footer>
         </div>
 
