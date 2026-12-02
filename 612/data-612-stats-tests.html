@@ -111,26 +111,27 @@
                     <header>
                         <h1 id="page-title" class="page__title" itemprop="name">11.1 Statistics: Tests</h1>
                     </header>
-                                                                                <section class="page__content" itemprop="text">
+                                                                                                    <section class="page__content" itemprop="text">
                         <p class="lecture-meta">
                             <a href="data-612.html">DATA 412/612</a> &middot; <a href="data-612-week-11.html">Week 11</a> &middot;
                             <a href="files/stats-tests.pdf" target="_blank" rel="noopener">PDF</a>
                          &middot; <a href="files/lectures/stats-tests.qmd">Source (.qmd)</a></p>
-<p>Write the hypothesis in words, match it to a test, then read the
-estimate, the interval, and the p-value together.</p>
+<p>Decide the test from the hypothesis. The examples start only after
+that choice is clear.</p>
 <div id="what-to-do-when-you-have-a-hypothesis" class="section level2">
 <h2>1. What to do when you have a hypothesis</h2>
-<p>A hypothesis is a claim you can check with data. The work happens
-before the function call.</p>
+<p>A hypothesis is a claim you can check with data. The function call is
+late in the work.</p>
 <ol style="list-style-type: decimal">
 <li>Write the claim in one sentence, and write the “no difference”
 version of that sentence. The second sentence is H0.</li>
-<li>Name the outcome (the number you care about) and the grouping or the
-second variable.</li>
+<li>Name the outcome and the grouping, or the second variable. Say
+whether the outcome is a mean, a proportion, a count in a table, or an
+association between two numbers.</li>
 <li>Plot that relationship. A test on a picture you have not looked at
 is easy to misread.</li>
-<li>Pick the test from the shape of the question. The table in the next
-section is the menu.</li>
+<li>Pick the test from section 2. The shape of the question picks the
+function.</li>
 <li>Save the test as an object. Printing it once is not enough if you
 later want the p-value or the interval.</li>
 <li>Report three things: the estimate, a confidence interval, and the
@@ -139,46 +140,114 @@ p-value.</li>
 the direction, and the size, and then mentions the p-value as evidence
 against H0.</li>
 </ol>
-<p>Example of step 1, before any code. Claim: <em>manual cars get higher
-miles per gallon than automatic cars.</em> H0: <em>mean <code>mpg</code>
-is the same for the two transmission codes.</em></p>
-<pre><code class="language-r">library(tidyverse)
-library(palmerpenguins)
-
-tt &lt;- t.test(mpg ~ factor(am), data = mtcars)
-tt</code></pre>
-<pre><code>## 
-##  Welch Two Sample t-test
-## 
-## data:  mpg by factor(am)
-## t = -3.7671, df = 18.332, p-value = 0.001374
-## alternative hypothesis: true difference in means between group 0 and group 1 is not equal to 0
-## 95 percent confidence interval:
-##  -11.280194  -3.209684
-## sample estimates:
-## mean in group 0 mean in group 1 
-##        17.14737        24.39231</code></pre>
-<pre><code class="language-r">tt$p.value</code></pre>
-<pre><code>## [1] 0.001373638</code></pre>
-<pre><code class="language-r">tt$estimate</code></pre>
-<pre><code>## mean in group 0 mean in group 1 
-##        17.14737        24.39231</code></pre>
-<p><code>Sleuth3</code> has the classic two-sample tables from <em>The
-Statistical Sleuth</em>. Install once in the console, then load a table
-by name:</p>
-<pre><code class="language-r">install.packages(&quot;Sleuth3&quot;)
-data(&quot;case0201&quot;, package = &quot;Sleuth3&quot;)</code></pre>
-<p><code>case0201</code> is wide: <code>Cross</code> and
-<code>Self</code> are two numeric columns.
-<code>t.test(Cross, Self)</code> is the two-vector form. The formula
-form needs a long table. If <code>Sleuth3</code> is not installed, use
-<code>palmerpenguins</code> or <code>mtcars</code>. Those are the
-fallbacks for the rest of this note.</p>
+<p>Example of step 1, still before any code. Claim: <em>manual cars get
+higher miles per gallon than automatic cars.</em> H0: <em>mean
+<code>mpg</code> is the same for the two transmission codes.</em> That
+H0 is a two-group mean, so the test is a two-sample
+<code>t.test()</code>. The code for it is in section 3.</p>
 <hr />
 </div>
-<div id="which-test-matches-the-hypothesis" class="section level2">
-<h2>2. Which test matches the hypothesis</h2>
-<p>Choose from the question, not from a favorite function.</p>
+<div id="which-test-to-use" class="section level2">
+<h2>2. Which test to use</h2>
+<p>Choose from the question, not from a favorite function. Read this
+section before you run anything.</p>
+<div id="a-mean-versus-a-number-you-already-had-in-mind"
+class="section level3">
+<h3>A mean versus a number you already had in mind</h3>
+<p>Use a <strong>one-sample t-test</strong> when there is one numeric
+column and the claim names a specific mean. H0: <em>the mean equals that
+number.</em></p>
+<pre><code class="language-r">t.test(x, mu = 20)</code></pre>
+<p>The number in <code>mu</code> has to come from the hypothesis, not
+from the sample mean you just computed. “Is mean <code>mpg</code> equal
+to 20?” is this test. “Is mean <code>mpg</code> different for two
+transmissions?” is the next one.</p>
+</div>
+<div id="two-group-means-different-units" class="section level3">
+<h3>Two group means, different units</h3>
+<p>Use a <strong>two-sample t-test</strong> when the outcome is numeric
+and the grouping variable has <strong>exactly two</strong> levels, and
+the rows in the two groups are different units. H0: <em>the two means
+are equal.</em></p>
+<pre><code class="language-r">t.test(y ~ group)</code></pre>
+<p>The default is Welch. It does not assume the two groups have the same
+variance. That is the usual choice. <code>species</code> in
+<code>penguins</code> has three levels, so this test is legal only after
+you filter to the pair the hypothesis names and call
+<code>droplevels()</code>. Three or more groups belong to
+<code>aov()</code>, below.</p>
+</div>
+<div id="the-same-units-measured-twice" class="section level3">
+<h3>The same units measured twice</h3>
+<p>Use a <strong>paired t-test</strong> when each unit contributes two
+numbers, such as before and after, or two drugs on the same subject. H0:
+<em>the mean change is zero.</em> The pairing is the point. Dropping it
+treats the two columns as two unrelated groups and answers a different
+question.</p>
+<pre><code class="language-r">t.test(before, after, paired = TRUE)</code></pre>
+<p>Pass the two measurements as two vectors. The formula form of
+<code>t.test()</code> does not accept <code>paired</code>.</p>
+</div>
+<div id="three-or-more-group-means" class="section level3">
+<h3>Three or more group means</h3>
+<p>Use <strong><code>aov()</code></strong> when the outcome is numeric
+and the factor has three or more levels. H0: <em>all of the means are
+equal.</em></p>
+<pre><code class="language-r">fit &lt;- aov(y ~ group)
+summary(fit)</code></pre>
+<p>A small p-value is evidence that the means are not all equal. It does
+not name which group differs from which. Running a two-sample t-test on
+every pair, then keeping the smallest p-value, is a different procedure
+and makes those p-values mean something else.
+<code>mpg ~ factor(cyl)</code> and <code>bill_length_mm ~ species</code>
+are this case.</p>
+</div>
+<div id="two-numeric-variables-moving-together" class="section level3">
+<h3>Two numeric variables moving together</h3>
+<p>Use <strong><code>cor.test()</code></strong> when both columns are
+numeric and the claim is that they rise and fall together. There is no
+grouping variable. H0: <em>the correlation is zero.</em></p>
+<pre><code class="language-r">cor.test(x, y)</code></pre>
+<p>“Heavier cars get fewer miles per gallon” is this test. “Manual cars
+get more miles per gallon than automatic cars” is a two-sample t-test,
+because <code>am</code> is a group.</p>
+</div>
+<div id="a-proportion" class="section level3">
+<h3>A proportion</h3>
+<p>Use <strong><code>prop.test()</code></strong> when the data are
+counts of successes and a sample size, and the claim is about a
+proportion. H0: <em>the proportion equals the guess</em>, or <em>the two
+proportions are equal.</em></p>
+<pre><code class="language-r">prop.test(x = successes, n = n, p = 0.5)</code></pre>
+<p>This is not a t-test. A t-test needs the raw numeric outcome. A
+proportion test needs the count and the sample size.</p>
+</div>
+<div id="two-categorical-variables" class="section level3">
+<h3>Two categorical variables</h3>
+<p>Use <strong><code>chisq.test()</code></strong> when both variables
+are categories and you have a table of counts. H0: <em>the two factors
+are independent.</em></p>
+<pre><code class="language-r">chisq.test(table(a, b))</code></pre>
+<p>“Is transmission code related to engine shape?” is this test. The
+cells are counts of cars, not measurements of miles per gallon, so a
+t-test does not apply.</p>
+</div>
+<div id="whether-an-extra-predictor-helps" class="section level3">
+<h3>Whether an extra predictor helps</h3>
+<p>Use <strong><code>anova()</code></strong> on two nested
+<code>lm()</code> fits when the smaller model is a special case of the
+larger one. H0: <em>the extra terms are zero.</em></p>
+<pre><code class="language-r">anova(small, big)</code></pre>
+<p><code>aov()</code> is the fit for group means. <code>anova()</code>
+is the comparison of two models. The names are easy to swap, and they
+are not the same function.</p>
+<p>A single coefficient inside <code>summary(lm())</code> is its own
+test. That row asks whether that coefficient is zero, holding the other
+predictors fixed. Note 11.2 reads that output, including curves and
+predictors whose units are far apart.</p>
+</div>
+<div id="the-menu-on-one-page" class="section level3">
+<h3>The menu on one page</h3>
 <table>
 <colgroup>
 <col width="25%" />
@@ -246,13 +315,26 @@ equal</td>
 </tr>
 </tbody>
 </table>
-<p>A regression coefficient has its own row in
-<code>summary(lm())</code>. That row is a test that the coefficient is
-zero. Note 11.2 is where that output is read in full, including curves
-and predictors whose units are far apart.</p>
-<p>A few of the rows, with the object saved.</p>
-<p>One mean against a number. H0: <em>mean <code>mpg</code> in this
-table is 20.</em></p>
+<hr />
+</div>
+</div>
+<div id="examples" class="section level2">
+<h2>3. Examples</h2>
+<p>The calls below are the rows of the menu, in the same order, on
+<code>mtcars</code>, <code>penguins</code>, and <code>sleep</code>.
+<code>Sleuth3</code> is optional. Install it once in the console if you
+want the classic tables. The examples run without it.</p>
+<pre><code class="language-r">library(tidyverse)
+library(palmerpenguins)</code></pre>
+<pre><code class="language-r">install.packages(&quot;Sleuth3&quot;)
+data(&quot;case0201&quot;, package = &quot;Sleuth3&quot;)</code></pre>
+<p><code>case0201</code> is wide: <code>Cross</code> and
+<code>Self</code> are two numeric columns.
+<code>t.test(Cross, Self)</code> is the two-vector form. The formula
+form needs a long table.</p>
+<div id="one-mean-against-a-number" class="section level3">
+<h3>One mean against a number</h3>
+<p>H0: <em>mean <code>mpg</code> in this table is 20.</em></p>
 <pre><code class="language-r">tt_one &lt;- t.test(mtcars$mpg, mu = 20)
 tt_one</code></pre>
 <pre><code>## 
@@ -269,18 +351,36 @@ tt_one</code></pre>
 <p>The p-value here is about 0.93. The mean of <code>mpg</code> in this
 table is compatible with 20, so these data are a weak case against
 H0.</p>
-<p>Two groups. The grouping variable needs <strong>exactly two</strong>
-levels. Default <code>t.test()</code> is Welch: it does not assume the
-two groups have the same variance. That is the usual choice.</p>
+</div>
+<div id="two-groups" class="section level3">
+<h3>Two groups</h3>
+<p>Plot first. Then the test. The grouping variable needs exactly two
+levels.</p>
 <pre><code class="language-r">ggplot(mtcars, aes(x = factor(am), y = mpg)) +
   geom_boxplot() +
   theme_bw()</code></pre>
 <p><img src="files/lectures/_figs/stats-tests/chunk-3-1.png" alt="" width="720" style="display: block; margin: auto;" /></p>
-<pre><code class="language-r">tt &lt;- t.test(mpg ~ factor(am), data = mtcars)</code></pre>
+<pre><code class="language-r">tt &lt;- t.test(mpg ~ factor(am), data = mtcars)
+tt</code></pre>
+<pre><code>## 
+##  Welch Two Sample t-test
+## 
+## data:  mpg by factor(am)
+## t = -3.7671, df = 18.332, p-value = 0.001374
+## alternative hypothesis: true difference in means between group 0 and group 1 is not equal to 0
+## 95 percent confidence interval:
+##  -11.280194  -3.209684
+## sample estimates:
+## mean in group 0 mean in group 1 
+##        17.14737        24.39231</code></pre>
+<pre><code class="language-r">tt$p.value</code></pre>
+<pre><code>## [1] 0.001373638</code></pre>
+<pre><code class="language-r">tt$estimate</code></pre>
+<pre><code>## mean in group 0 mean in group 1 
+##        17.14737        24.39231</code></pre>
 <p><code>species</code> in <code>penguins</code> has three levels.
-Filter to the pair the hypothesis names, then <code>droplevels()</code>
-so the unused level is gone. Without that, <code>t.test()</code>
-stops.</p>
+Filter to the pair the hypothesis names, then
+<code>droplevels()</code>.</p>
 <pre><code class="language-r">penguins2 &lt;- penguins |&gt;
   filter(species %in% c(&quot;Adelie&quot;, &quot;Gentoo&quot;)) |&gt;
   droplevels()
@@ -302,12 +402,18 @@ tt_bill</code></pre>
 ## sample estimates:
 ## mean in group Adelie mean in group Gentoo 
 ##             38.79139             47.50488</code></pre>
-<p>Paired measurements. <code>sleep</code> in base R records the same
-subjects under two drugs. H0: <em>the mean change in extra sleep is
-zero.</em> Pass the two measurements as two vectors and set
-<code>paired = TRUE</code>. The formula form of <code>t.test()</code>
-does not accept <code>paired</code>. Without <code>paired = TRUE</code>,
-R treats the two vectors as two unrelated groups.</p>
+<p><code>case0201</code> after a pivot is the same two-sample pattern.
+The chunk runs when <code>Sleuth3</code> is installed.</p>
+<pre><code class="language-r">if (requireNamespace(&quot;Sleuth3&quot;, quietly = TRUE)) {
+  data(&quot;case0201&quot;, package = &quot;Sleuth3&quot;)
+  case0201 |&gt;
+    pivot_longer(everything(), names_to = &quot;type&quot;, values_to = &quot;height&quot;) |&gt;
+    t.test(height ~ type, data = _)
+}</code></pre>
+<div id="paired-measurements" class="section level3">
+<h3>Paired measurements</h3>
+<p><code>sleep</code> records the same subjects under two drugs. H0:
+<em>the mean change in extra sleep is zero.</em></p>
 <pre><code class="language-r">tt_sleep &lt;- t.test(
   sleep$extra[sleep$group == 1],
   sleep$extra[sleep$group == 2],
@@ -325,8 +431,28 @@ tt_sleep</code></pre>
 ## sample estimates:
 ## mean difference 
 ##           -1.58</code></pre>
-<p>Association of two numbers. H0: <em>weight and miles per gallon are
-uncorrelated.</em></p>
+<div id="three-or-more-groups" class="section level3">
+<h3>Three or more groups</h3>
+<p>H0: <em>mean bill length is the same for Adelie, Chinstrap, and
+Gentoo.</em></p>
+<pre><code class="language-r">fit_aov &lt;- aov(bill_length_mm ~ species, data = penguins)
+summary(fit_aov)</code></pre>
+<pre><code>##              Df Sum Sq Mean Sq F value Pr(&gt;F)    
+## species       2   7194    3597   410.6 &lt;2e-16 ***
+## Residuals   339   2970       9                   
+## ---
+## Signif. codes:  0 &#39;***&#39; 0.001 &#39;**&#39; 0.01 &#39;*&#39; 0.05 &#39;.&#39; 0.1 &#39; &#39; 1
+## 2 observations deleted due to missingness</code></pre>
+<p>A small p-value says the three means are not all equal. It does not
+say which species differs from which. <code>iris</code>
+(<code>Sepal.Length ~ Species</code>) and <code>mtcars</code>
+(<code>mpg ~ factor(cyl)</code>) are the no-package backups.
+<code>Sleuth3</code> <code>case0501</code> is
+<code>Lifetime ~ Treatment</code> if you have the package.</p>
+</div>
+<div id="two-numeric-columns" class="section level3">
+<h3>Two numeric columns</h3>
+<p>H0: <em>weight and miles per gallon are uncorrelated.</em></p>
 <pre><code class="language-r">ct &lt;- cor.test(mtcars$wt, mtcars$mpg)
 ct</code></pre>
 <pre><code>## 
@@ -340,8 +466,35 @@ ct</code></pre>
 ## sample estimates:
 ##        cor 
 ## -0.8676594</code></pre>
-<p>A table of counts. H0: <em>transmission code and engine shape
-(<code>vs</code>) are independent in this table.</em></p>
+<div id="a-proportion-1" class="section level3">
+<h3>A proportion</h3>
+<p>H0: <em>half the cars in this table have a straight engine
+(<code>vs == 1</code>).</em> The inputs are a count and a sample
+size.</p>
+<pre><code class="language-r">prop.test(
+  x = sum(mtcars$vs == 1),
+  n = nrow(mtcars),
+  p = 0.5
+)</code></pre>
+<pre><code>## 
+##  1-sample proportions test with continuity correction
+## 
+## data:  sum(mtcars$vs == 1) out of nrow(mtcars), null probability 0.5
+## X-squared = 0.28125, df = 1, p-value = 0.5959
+## alternative hypothesis: true p is not equal to 0.5
+## 95 percent confidence interval:
+##  0.2683511 0.6211967
+## sample estimates:
+##      p 
+## 0.4375</code></pre>
+<p>The sample proportion is about 0.44, and the interval covers 0.5. The
+p-value is about 0.60, so these data are a weak case against that
+H0.</p>
+</div>
+<div id="a-table-of-counts" class="section level3">
+<h3>A table of counts</h3>
+<p>H0: <em>transmission code and engine shape (<code>vs</code>) are
+independent in this table.</em></p>
 <pre><code class="language-r">tab &lt;- table(mtcars$am, mtcars$vs)
 chisq.test(tab)</code></pre>
 <pre><code>## 
@@ -352,21 +505,33 @@ chisq.test(tab)</code></pre>
 <p>The p-value is about 0.56. These counts are not evidence against
 independence of <code>am</code> and <code>vs</code>. A large p-value is
 part of an honest report. It is not a failed analysis.</p>
-<p><code>case0201</code> after a pivot is the same two-sample pattern as
-<code>mpg ~ am</code>. The chunk runs when <code>Sleuth3</code> is
-installed. The <code>mtcars</code> and <code>penguins</code> tests above
-are the same pattern either way.</p>
-<pre><code class="language-r">if (requireNamespace(&quot;Sleuth3&quot;, quietly = TRUE)) {
-  data(&quot;case0201&quot;, package = &quot;Sleuth3&quot;)
-  case0201 |&gt;
-    pivot_longer(everything(), names_to = &quot;type&quot;, values_to = &quot;height&quot;) |&gt;
-    t.test(height ~ type, data = _)
-}</code></pre>
+</div>
+<div id="an-extra-predictor" class="section level3">
+<h3>An extra predictor</h3>
+<p>H0: <em>once <code>wt</code> is in the model, <code>hp</code> does
+not improve the fit.</em> The smaller model is nested in the larger
+one.</p>
+<pre><code class="language-r">m1 &lt;- lm(mpg ~ wt, data = mtcars)
+m2 &lt;- lm(mpg ~ wt + hp, data = mtcars)
+cmp &lt;- anova(m1, m2)
+cmp</code></pre>
+<pre><code>## Analysis of Variance Table
+## 
+## Model 1: mpg ~ wt
+## Model 2: mpg ~ wt + hp
+##   Res.Df    RSS Df Sum of Sq      F   Pr(&gt;F)   
+## 1     30 278.32                                
+## 2     29 195.05  1    83.274 12.381 0.001451 **
+## ---
+## Signif. codes:  0 &#39;***&#39; 0.001 &#39;**&#39; 0.01 &#39;*&#39; 0.05 &#39;.&#39; 0.1 &#39; &#39; 1</code></pre>
+<p>Read the p-value as evidence against that H0, next to the change in
+residual sum of squares.</p>
 <hr />
+</div>
 </div>
 <div id="the-p-value-the-estimate-and-the-interval"
 class="section level2">
-<h2>3. The p-value, the estimate, and the interval</h2>
+<h2>4. The p-value, the estimate, and the interval</h2>
 <p>State H0 in words before you look at the number.</p>
 <p>For the penguin pair: <em>mean bill length is the same for Adelie and
 Gentoo.</em> For <code>mtcars</code>: <em>mean <code>mpg</code> is the
@@ -397,52 +562,9 @@ a weak case against H0. It does not prove that H0 is true.</li>
 of the data. Report the p-value, the estimates, and the interval, then
 write the sentence. Do not replace that sentence with “significant” or
 “not significant.”</p>
-<p>The test has to be the one you chose from the hypothesis in section
-2. Trying several tests and keeping the smallest p-value makes that
-p-value mean something else.</p>
-<hr />
-</div>
-<div id="anova-and-nested-models" class="section level2">
-<h2>4. ANOVA and nested models</h2>
-<p>Three or more groups: <code>aov(y ~ factor)</code>, then
-<code>summary()</code>. Save the object.</p>
-<pre><code class="language-r">fit_aov &lt;- aov(bill_length_mm ~ species, data = penguins)
-summary(fit_aov)</code></pre>
-<pre><code>##              Df Sum Sq Mean Sq F value Pr(&gt;F)    
-## species       2   7194    3597   410.6 &lt;2e-16 ***
-## Residuals   339   2970       9                   
-## ---
-## Signif. codes:  0 &#39;***&#39; 0.001 &#39;**&#39; 0.01 &#39;*&#39; 0.05 &#39;.&#39; 0.1 &#39; &#39; 1
-## 2 observations deleted due to missingness</code></pre>
-<p>H0 in words: <em>mean bill length is the same for Adelie, Chinstrap,
-and Gentoo.</em> A small p-value is evidence that the means are not all
-equal. It does not say which species differs from which.
-<code>iris</code> (<code>Sepal.Length ~ Species</code>) and
-<code>mtcars</code> (<code>mpg ~ factor(cyl)</code>) are the no-package
-backups. <code>Sleuth3</code> <code>case0501</code> is
-<code>Lifetime ~ Treatment</code> if you have the package.</p>
-<p><code>anova()</code> compares <strong>nested</strong> models. The
-smaller model is a special case of the larger one.</p>
-<pre><code class="language-r">m1 &lt;- lm(mpg ~ wt, data = mtcars)
-m2 &lt;- lm(mpg ~ wt + hp, data = mtcars)
-cmp &lt;- anova(m1, m2)
-cmp</code></pre>
-<pre><code>## Analysis of Variance Table
-## 
-## Model 1: mpg ~ wt
-## Model 2: mpg ~ wt + hp
-##   Res.Df    RSS Df Sum of Sq      F   Pr(&gt;F)   
-## 1     30 278.32                                
-## 2     29 195.05  1    83.274 12.381 0.001451 **
-## ---
-## Signif. codes:  0 &#39;***&#39; 0.001 &#39;**&#39; 0.01 &#39;*&#39; 0.05 &#39;.&#39; 0.1 &#39; &#39; 1</code></pre>
-<p>H0: <em>once <code>wt</code> is in the model, <code>hp</code> does
-not improve the fit.</em> Same rule: save <code>cmp</code>, and read the
-p-value as evidence against that H0, next to the change in residual sum
-of squares.</p>
-<p><code>aov()</code> is the one-factor (or multi-factor) fit.
-<code>anova()</code> is the comparison. Do not mix the two names by
-accident.</p>
+<p>The test has to be the one you chose in section 2. Trying several
+tests and keeping the smallest p-value makes that p-value mean something
+else.</p>
 <hr />
 </div>
 <div id="practice" class="section level2">
@@ -478,7 +600,7 @@ p-value in one sentence.</li>
         <div class="page__footer">
             <footer>
                 <div class="page__footer-copyright">&copy; 2026 Ahmad Mousavi</div>
-                <div class="page__footer-updated">Last updated: <time class="js-site-last-updated" datetime="2026-12-02T06:27:01-05:00">December 2, 2026, 6:27 AM EST</time></div>
+                <div class="page__footer-updated">Last updated: <time class="js-site-last-updated" datetime="2026-12-02T06:50:23-05:00">December 2, 2026, 6:50 AM EST</time></div>
             </footer>
         </div>
 

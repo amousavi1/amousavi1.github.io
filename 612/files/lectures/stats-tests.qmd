@@ -19,49 +19,112 @@ knitr::opts_chunk$set(
 library(tidyverse)
 ```
 
-Write the hypothesis in words, match it to a test, then read the estimate, the interval, and the p-value together.
+Decide the test from the hypothesis. The examples start only after that choice is clear.
 
 ## 1. What to do when you have a hypothesis
 
-A hypothesis is a claim you can check with data. The work happens before the function call.
+A hypothesis is a claim you can check with data. The function call is late in the work.
 
 1. Write the claim in one sentence, and write the "no difference" version of that sentence. The second sentence is H0.
-2. Name the outcome (the number you care about) and the grouping or the second variable.
+2. Name the outcome and the grouping, or the second variable. Say whether the outcome is a mean, a proportion, a count in a table, or an association between two numbers.
 3. Plot that relationship. A test on a picture you have not looked at is easy to misread.
-4. Pick the test from the shape of the question. The table in the next section is the menu.
+4. Pick the test from section 2. The shape of the question picks the function.
 5. Save the test as an object. Printing it once is not enough if you later want the p-value or the interval.
 6. Report three things: the estimate, a confidence interval, and the p-value.
 7. Write a sentence a reader can use. The sentence names the groups, the direction, and the size, and then mentions the p-value as evidence against H0.
 
-Example of step 1, before any code. Claim: *manual cars get higher miles per gallon than automatic cars.* H0: *mean `mpg` is the same for the two transmission codes.*
-
-```{r}
-#| label: chunk-1
-library(tidyverse)
-library(palmerpenguins)
-
-tt <- t.test(mpg ~ factor(am), data = mtcars)
-tt
-tt$p.value
-tt$estimate
-```
-
-`Sleuth3` has the classic two-sample tables from *The Statistical Sleuth*. Install once in the console, then load a table by name:
-
-```{r}
-#| label: chunk-2
-#| eval: false
-install.packages("Sleuth3")
-data("case0201", package = "Sleuth3")
-```
-
-`case0201` is wide: `Cross` and `Self` are two numeric columns. `t.test(Cross, Self)` is the two-vector form. The formula form needs a long table. If `Sleuth3` is not installed, use `palmerpenguins` or `mtcars`. Those are the fallbacks for the rest of this note.
+Example of step 1, still before any code. Claim: *manual cars get higher miles per gallon than automatic cars.* H0: *mean `mpg` is the same for the two transmission codes.* That H0 is a two-group mean, so the test is a two-sample `t.test()`. The code for it is in section 3.
 
 ---
 
-## 2. Which test matches the hypothesis
+## 2. Which test to use
 
-Choose from the question, not from a favorite function.
+Choose from the question, not from a favorite function. Read this section before you run anything.
+
+### A mean versus a number you already had in mind
+
+Use a **one-sample t-test** when there is one numeric column and the claim names a specific mean. H0: *the mean equals that number.*
+
+```r
+t.test(x, mu = 20)
+```
+
+The number in `mu` has to come from the hypothesis, not from the sample mean you just computed. "Is mean `mpg` equal to 20?" is this test. "Is mean `mpg` different for two transmissions?" is the next one.
+
+### Two group means, different units
+
+Use a **two-sample t-test** when the outcome is numeric and the grouping variable has **exactly two** levels, and the rows in the two groups are different units. H0: *the two means are equal.*
+
+```r
+t.test(y ~ group)
+```
+
+The default is Welch. It does not assume the two groups have the same variance. That is the usual choice. `species` in `penguins` has three levels, so this test is legal only after you filter to the pair the hypothesis names and call `droplevels()`. Three or more groups belong to `aov()`, below.
+
+### The same units measured twice
+
+Use a **paired t-test** when each unit contributes two numbers, such as before and after, or two drugs on the same subject. H0: *the mean change is zero.* The pairing is the point. Dropping it treats the two columns as two unrelated groups and answers a different question.
+
+```r
+t.test(before, after, paired = TRUE)
+```
+
+Pass the two measurements as two vectors. The formula form of `t.test()` does not accept `paired`.
+
+### Three or more group means
+
+Use **`aov()`** when the outcome is numeric and the factor has three or more levels. H0: *all of the means are equal.*
+
+```r
+fit <- aov(y ~ group)
+summary(fit)
+```
+
+A small p-value is evidence that the means are not all equal. It does not name which group differs from which. Running a two-sample t-test on every pair, then keeping the smallest p-value, is a different procedure and makes those p-values mean something else. `mpg ~ factor(cyl)` and `bill_length_mm ~ species` are this case.
+
+### Two numeric variables moving together
+
+Use **`cor.test()`** when both columns are numeric and the claim is that they rise and fall together. There is no grouping variable. H0: *the correlation is zero.*
+
+```r
+cor.test(x, y)
+```
+
+"Heavier cars get fewer miles per gallon" is this test. "Manual cars get more miles per gallon than automatic cars" is a two-sample t-test, because `am` is a group.
+
+### A proportion
+
+Use **`prop.test()`** when the data are counts of successes and a sample size, and the claim is about a proportion. H0: *the proportion equals the guess*, or *the two proportions are equal.*
+
+```r
+prop.test(x = successes, n = n, p = 0.5)
+```
+
+This is not a t-test. A t-test needs the raw numeric outcome. A proportion test needs the count and the sample size.
+
+### Two categorical variables
+
+Use **`chisq.test()`** when both variables are categories and you have a table of counts. H0: *the two factors are independent.*
+
+```r
+chisq.test(table(a, b))
+```
+
+"Is transmission code related to engine shape?" is this test. The cells are counts of cars, not measurements of miles per gallon, so a t-test does not apply.
+
+### Whether an extra predictor helps
+
+Use **`anova()`** on two nested `lm()` fits when the smaller model is a special case of the larger one. H0: *the extra terms are zero.*
+
+```r
+anova(small, big)
+```
+
+`aov()` is the fit for group means. `anova()` is the comparison of two models. The names are easy to swap, and they are not the same function.
+
+A single coefficient inside `summary(lm())` is its own test. That row asks whether that coefficient is zero, holding the other predictors fixed. Note 11.2 reads that output, including curves and predictors whose units are far apart.
+
+### The menu on one page
 
 | The hypothesis is about | The data look like | The call | H0 in words |
 | --- | --- | --- | --- |
@@ -74,11 +137,30 @@ Choose from the question, not from a favorite function.
 | two categorical variables | a table of counts | `chisq.test(table)` | the two factors are independent |
 | whether an extra predictor helps | two nested `lm()` fits | `anova(small, big)` | the extra terms are zero |
 
-A regression coefficient has its own row in `summary(lm())`. That row is a test that the coefficient is zero. Note 11.2 is where that output is read in full, including curves and predictors whose units are far apart.
+---
 
-A few of the rows, with the object saved.
+## 3. Examples
 
-One mean against a number. H0: *mean `mpg` in this table is 20.*
+The calls below are the rows of the menu, in the same order, on `mtcars`, `penguins`, and `sleep`. `Sleuth3` is optional. Install it once in the console if you want the classic tables. The examples run without it.
+
+```{r}
+#| label: chunk-1
+library(tidyverse)
+library(palmerpenguins)
+```
+
+```{r}
+#| label: chunk-2
+#| eval: false
+install.packages("Sleuth3")
+data("case0201", package = "Sleuth3")
+```
+
+`case0201` is wide: `Cross` and `Self` are two numeric columns. `t.test(Cross, Self)` is the two-vector form. The formula form needs a long table.
+
+### One mean against a number
+
+H0: *mean `mpg` in this table is 20.*
 
 ```{r}
 #| label: chunk-one
@@ -88,7 +170,9 @@ tt_one
 
 The p-value here is about 0.93. The mean of `mpg` in this table is compatible with 20, so these data are a weak case against H0.
 
-Two groups. The grouping variable needs **exactly two** levels. Default `t.test()` is Welch: it does not assume the two groups have the same variance. That is the usual choice.
+### Two groups
+
+Plot first. Then the test. The grouping variable needs exactly two levels.
 
 ```{r}
 #| label: chunk-3
@@ -100,9 +184,12 @@ ggplot(mtcars, aes(x = factor(am), y = mpg)) +
 ```{r}
 #| label: chunk-4
 tt <- t.test(mpg ~ factor(am), data = mtcars)
+tt
+tt$p.value
+tt$estimate
 ```
 
-`species` in `penguins` has three levels. Filter to the pair the hypothesis names, then `droplevels()` so the unused level is gone. Without that, `t.test()` stops.
+`species` in `penguins` has three levels. Filter to the pair the hypothesis names, then `droplevels()`.
 
 ```{r}
 #| label: chunk-5
@@ -118,37 +205,7 @@ tt_bill <- t.test(bill_length_mm ~ species, data = penguins2)
 tt_bill
 ```
 
-Paired measurements. `sleep` in base R records the same subjects under two drugs. H0: *the mean change in extra sleep is zero.* Pass the two measurements as two vectors and set `paired = TRUE`. The formula form of `t.test()` does not accept `paired`. Without `paired = TRUE`, R treats the two vectors as two unrelated groups.
-
-```{r}
-#| label: chunk-paired
-tt_sleep <- t.test(
-  sleep$extra[sleep$group == 1],
-  sleep$extra[sleep$group == 2],
-  paired = TRUE
-)
-tt_sleep
-```
-
-Association of two numbers. H0: *weight and miles per gallon are uncorrelated.*
-
-```{r}
-#| label: chunk-cor
-ct <- cor.test(mtcars$wt, mtcars$mpg)
-ct
-```
-
-A table of counts. H0: *transmission code and engine shape (`vs`) are independent in this table.*
-
-```{r}
-#| label: chunk-chi
-tab <- table(mtcars$am, mtcars$vs)
-chisq.test(tab)
-```
-
-The p-value is about 0.56. These counts are not evidence against independence of `am` and `vs`. A large p-value is part of an honest report. It is not a failed analysis.
-
-`case0201` after a pivot is the same two-sample pattern as `mpg ~ am`. The chunk runs when `Sleuth3` is installed. The `mtcars` and `penguins` tests above are the same pattern either way.
+`case0201` after a pivot is the same two-sample pattern. The chunk runs when `Sleuth3` is installed.
 
 ```{r}
 #| label: chunk-6
@@ -160,9 +217,86 @@ if (requireNamespace("Sleuth3", quietly = TRUE)) {
 }
 ```
 
+### Paired measurements
+
+`sleep` records the same subjects under two drugs. H0: *the mean change in extra sleep is zero.*
+
+```{r}
+#| label: chunk-paired
+tt_sleep <- t.test(
+  sleep$extra[sleep$group == 1],
+  sleep$extra[sleep$group == 2],
+  paired = TRUE
+)
+tt_sleep
+```
+
+### Three or more groups
+
+H0: *mean bill length is the same for Adelie, Chinstrap, and Gentoo.*
+
+```{r}
+#| label: chunk-7
+fit_aov <- aov(bill_length_mm ~ species, data = penguins)
+summary(fit_aov)
+```
+
+A small p-value says the three means are not all equal. It does not say which species differs from which. `iris` (`Sepal.Length ~ Species`) and `mtcars` (`mpg ~ factor(cyl)`) are the no-package backups. `Sleuth3` `case0501` is `Lifetime ~ Treatment` if you have the package.
+
+### Two numeric columns
+
+H0: *weight and miles per gallon are uncorrelated.*
+
+```{r}
+#| label: chunk-cor
+ct <- cor.test(mtcars$wt, mtcars$mpg)
+ct
+```
+
+### A proportion
+
+H0: *half the cars in this table have a straight engine (`vs == 1`).* The inputs are a count and a sample size.
+
+```{r}
+#| label: chunk-prop
+prop.test(
+  x = sum(mtcars$vs == 1),
+  n = nrow(mtcars),
+  p = 0.5
+)
+```
+
+The sample proportion is about 0.44, and the interval covers 0.5. The p-value is about 0.60, so these data are a weak case against that H0.
+
+### A table of counts
+
+H0: *transmission code and engine shape (`vs`) are independent in this table.*
+
+```{r}
+#| label: chunk-chi
+tab <- table(mtcars$am, mtcars$vs)
+chisq.test(tab)
+```
+
+The p-value is about 0.56. These counts are not evidence against independence of `am` and `vs`. A large p-value is part of an honest report. It is not a failed analysis.
+
+### An extra predictor
+
+H0: *once `wt` is in the model, `hp` does not improve the fit.* The smaller model is nested in the larger one.
+
+```{r}
+#| label: chunk-8
+m1 <- lm(mpg ~ wt, data = mtcars)
+m2 <- lm(mpg ~ wt + hp, data = mtcars)
+cmp <- anova(m1, m2)
+cmp
+```
+
+Read the p-value as evidence against that H0, next to the change in residual sum of squares.
+
 ---
 
-## 3. The p-value, the estimate, and the interval
+## 4. The p-value, the estimate, and the interval
 
 State H0 in words before you look at the number.
 
@@ -178,35 +312,7 @@ Read it next to the other two numbers, not alone.
 
 `0.05` is a common reporting cutoff. It is not a property of the data. Report the p-value, the estimates, and the interval, then write the sentence. Do not replace that sentence with "significant" or "not significant."
 
-The test has to be the one you chose from the hypothesis in section 2. Trying several tests and keeping the smallest p-value makes that p-value mean something else.
-
----
-
-## 4. ANOVA and nested models
-
-Three or more groups: `aov(y ~ factor)`, then `summary()`. Save the object.
-
-```{r}
-#| label: chunk-7
-fit_aov <- aov(bill_length_mm ~ species, data = penguins)
-summary(fit_aov)
-```
-
-H0 in words: *mean bill length is the same for Adelie, Chinstrap, and Gentoo.* A small p-value is evidence that the means are not all equal. It does not say which species differs from which. `iris` (`Sepal.Length ~ Species`) and `mtcars` (`mpg ~ factor(cyl)`) are the no-package backups. `Sleuth3` `case0501` is `Lifetime ~ Treatment` if you have the package.
-
-`anova()` compares **nested** models. The smaller model is a special case of the larger one.
-
-```{r}
-#| label: chunk-8
-m1 <- lm(mpg ~ wt, data = mtcars)
-m2 <- lm(mpg ~ wt + hp, data = mtcars)
-cmp <- anova(m1, m2)
-cmp
-```
-
-H0: *once `wt` is in the model, `hp` does not improve the fit.* Same rule: save `cmp`, and read the p-value as evidence against that H0, next to the change in residual sum of squares.
-
-`aov()` is the one-factor (or multi-factor) fit. `anova()` is the comparison. Do not mix the two names by accident.
+The test has to be the one you chose in section 2. Trying several tests and keeping the smallest p-value makes that p-value mean something else.
 
 ---
 
