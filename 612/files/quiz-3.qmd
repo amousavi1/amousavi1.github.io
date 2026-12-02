@@ -32,33 +32,31 @@ Put your name in the subtitle at the top of this file. Write each answer in the 
 library(tidyverse)
 ```
 
-# 1. Shipping labels (50 points)
+# 1. Weather notes (50 points)
 
-The chunk below is complete. Use `shipments`. Do not edit the chunk.
+The chunk below is complete. Use `notes`. Do not edit the chunk.
 
-A crate code looks like `C-220`. A dock code is one capital letter and the digits after it, such as `D4` or `D15`. A weight is a number and a unit, `kg` or `lb`.
+Each note names the sky, a city, and a temperature.
 
 ```{r}
 #| label: q1-data
 
-shipments <- tibble(
-  line = c(
-    "crate C-220 via dock D4, wt 18 kg, note: go",
-    "crate C-7 via dock D15, wt 4 lb, note: hold",
-    "pallet P-1 via dock D4, wt 18 kg, note: go",
-    "notice: scrap crate C-00",
-    "crate C-81 via dock E2, wt 2.5 kg, note: go"
-  )
+notes <- c(
+  "Rain in Paris, temp 12",
+  "Sun in Rome, temp 21",
+  "rain in Lyon, temp 9",
+  "Wind in Oslo, temp 3",
+  "Sun in Paris, temp 18"
 )
 
-shipments
+notes
 ```
 
-## (a) Crate codes that name a dock (20 points)
+## (a) Where it rains (15 points)
 
-From each `line`, extract the crate code. Keep a code only when ` via dock` comes right after it. The pallet line and the notice line should be `NA`.
+Which notes mention rain? Count both `Rain` and `rain`.
 
-One `str_extract()`. Use a positive lookahead. The letters ` via dock` are a check. They must not be part of the text you return.
+One `str_detect()`. Print the logical vector. Do not print a subset of the notes.
 
 ```{r}
 #| label: q1a
@@ -66,13 +64,11 @@ One `str_extract()`. Use a positive lookahead. The letters ` via dock` are a che
 
 ```
 
-In one sentence, say what the lookahead checks, and why ` via dock` is not in the match.
+## (b) City names (20 points)
 
-## (b) Weights in kilograms (15 points)
+From each note, extract the city. The city is the word right after `in `. Return the city only. Do not return `in`.
 
-Extract the weight number, and only when the unit is `kg`. Return the number, not the unit. `4 lb` and the notice line should be `NA`.
-
-One `str_extract()`. Use a positive lookahead.
+One `str_extract()`.
 
 ```{r}
 #| label: q1b
@@ -80,13 +76,11 @@ One `str_extract()`. Use a positive lookahead.
 
 ```
 
-## (c) Docks that are not a 4 lb hold (15 points)
+## (c) Temperatures (15 points)
 
-Extract the dock code. A dock code is one capital letter and every digit after it, and it stops at the comma.
+From each note, extract the temperature. Return the number only. Do not return the word `temp`.
 
-Leave out a dock that is followed by `, wt 4`. The hold line should be `NA`.
-
-One `str_extract()`. Use a negative lookahead. The match has to be the whole dock code. A pattern that stops one digit early, and returns `D1` from `D15`, is wrong.
+One `str_extract()`.
 
 ```{r}
 #| label: q1c
