@@ -19,35 +19,54 @@ knitr::opts_chunk$set(
 library(tidyverse)
 ```
 
-lm() with two predictors, residual plots, then across() summaries.
+Plot the pattern first. Fit a line when the cloud is straight, a spline when it bends, and put predictors on a common scale before you compare their coefficients.
 
-## 1. Fit a linear model
+## 1. Find the pattern on a plot
 
-`lm(y ~ x1 + x2)` is ordinary least squares. Save the fit. The same lifecycle as note 11.1 still applies: question, plot, model, then a sentence.
+A model is a sentence about a pattern you have already seen. Start with the scatter.
 
 ```{r}
 #| label: chunk-1
 library(tidyverse)
 library(palmerpenguins)
 
-fit <- lm(mpg ~ wt + hp, data = mtcars)
-```
-
-`wt` is weight; `hp` is horsepower. Both are in `mtcars`, which is built in. `palmerpenguins` is the other table this note uses (`bill_length_mm ~ flipper_length_mm + body_mass_g`). If `Sleuth3` is installed you can load a Sleuth regression table the same way as in 11.1 (`install.packages("Sleuth3")` once, then `data("case0201", package = "Sleuth3")` is the two-sample table; pick a later `case*` with a numeric response for regression). The examples below stay on `mtcars` and `penguins` so they run without extra files.
-
-Plot the main relationship before you trust the coefficients:
-
-```{r}
-#| label: chunk-2
 ggplot(mtcars, aes(x = wt, y = mpg)) +
   geom_point() +
   geom_smooth(method = lm, se = FALSE) +
   theme_bw()
 ```
 
+`wt` is weight in thousands of pounds. `hp` is horsepower. `mpg` is miles per gallon. All three are in `mtcars`, which is built in. `palmerpenguins` is the other table this note uses. If `Sleuth3` is installed you can load a Sleuth regression table the same way as in 11.1. The examples below stay on `mtcars` and `penguins` so they run without extra files.
+
+Ask four questions of the cloud:
+
+- Is the cloud a straight tilt, or does it bend?
+- Is the vertical spread about the same all the way across, or does it fan out?
+- Are there separate clumps (a group hiding inside the scatter)?
+- Are a few points doing all the work?
+
+`geom_smooth()` with no `method` draws a curve through the cloud. Use that as a picture of the pattern. The reported model comes after you decide whether a line is enough.
+
+```{r}
+#| label: chunk-pattern
+ggplot(mtcars, aes(x = hp, y = mpg)) +
+  geom_point() +
+  geom_smooth(se = FALSE) +
+  theme_bw()
+```
+
+Miles per gallon falls quickly at low horsepower and then flattens. A single straight line is a rough summary of that cloud. The next two sections fit the line and then a curve.
+
 ---
 
-## 2. Read the fit
+## 2. A linear pattern
+
+`lm(y ~ x1 + x2)` is ordinary least squares: a straight line (or a flat plane) that minimizes squared errors. Save the fit.
+
+```{r}
+#| label: chunk-fit
+fit <- lm(mpg ~ wt + hp, data = mtcars)
+```
 
 Four things you will actually use:
 
@@ -63,11 +82,92 @@ broom::tidy(fit, conf.int = TRUE)
 
 Install `broom` once in the console if it is missing. Do not put `install.packages()` in the Quarto file.
 
-Read one coefficient in words. For `mpg ~ wt + hp`, the `wt` number is the change in fitted `mpg` associated with a one-unit change in `wt` **holding `hp` fixed**. The p-value on that row is evidence against "this coefficient is zero," not a quality stamp for the whole model.
+Read one coefficient in words. For `mpg ~ wt + hp`, the `wt` number is the change in fitted `mpg` associated with one extra thousand pounds of weight, **holding `hp` fixed**. The p-value on that row is evidence against "this coefficient is zero." It is the same kind of p-value as in note 11.1: surprise under that H0, not a quality stamp for the whole model, and not the size of the effect. The size is the coefficient itself, and the interval around it.
+
+R-squared is the share of variance in `mpg` that this plane lines up with. A high R-squared with a bent residual plot is still a bad description. The residual plot is in section 5.
 
 ---
 
-## 3. Residual plots
+## 3. A nonlinear pattern: splines
+
+When the scatter bends, a line leaves a systematic curve in the residuals. A spline is a curve built from polynomial pieces that meet smoothly. It stays inside `lm()`, so the summaries from section 2 still work.
+
+`splines::ns(x, df = 3)` builds a natural spline of `x` with 3 degrees of freedom. More degrees of freedom allow more bends. Start at 3 or 4. Add a degree of freedom only when the residual plot still shows a bend.
+
+```{r}
+#| label: chunk-spline-fit
+fit_line <- lm(mpg ~ hp, data = mtcars)
+fit_spline <- lm(mpg ~ splines::ns(hp, df = 3), data = mtcars)
+```
+
+Draw both on the same scatter. The grey line is the linear fit. The blue curve is the spline.
+
+```{r}
+#| label: chunk-spline-plot
+ggplot(mtcars, aes(x = hp, y = mpg)) +
+  geom_point() +
+  geom_smooth(method = lm, se = FALSE, color = "grey40") +
+  geom_smooth(
+    method = lm,
+    formula = y ~ splines::ns(x, df = 3),
+    se = FALSE,
+    color = "steelblue"
+  ) +
+  theme_bw()
+```
+
+The line is nested in the spline (a straight line is a spline that was not allowed to bend). `anova()` asks whether the extra bend is supported. H0: *a straight line in `hp` is enough for `mpg`.*
+
+```{r}
+#| label: chunk-spline-anova
+anova(fit_line, fit_spline)
+```
+
+A small p-value here is evidence that the bend is real in this table. It is not a reason to keep raising `df` until the p-value shrinks. Check the residuals of `fit_spline` (section 5). If they are a flat cloud, stop.
+
+`splines::bs()` is the other base-R spline (a B-spline). `ns()` is the one to reach for first: it is linear beyond the outer data points, so the ends do not swing as hard. Either one is a formula term, not a separate modeling function.
+
+The smooth drawn by `geom_smooth()` with no method is a loess curve. It is a good way to *see* a bend. Report `lm()` with `ns()` when you need coefficients, a comparison, and a p-value.
+
+---
+
+## 4. Predictors on completely different scales
+
+`wt` in this table runs from about 1.5 to about 5.4. `hp` runs from about 50 to about 340. In `mpg ~ wt + hp` the two coefficients are not in the same currency:
+
+- the `wt` coefficient is the change in `mpg` for **one thousand pounds**
+- the `hp` coefficient is the change in `mpg` for **one horsepower**
+
+One horsepower is a tiny step next to a thousand pounds, so the `hp` coefficient looks close to zero even when horsepower matters. Ranking the raw coefficients, or comparing their p-values to decide which variable is "more important," misreads the units.
+
+Three honest ways to talk about them:
+
+1. **Say the unit.** "About −3.9 mpg per thousand pounds, holding horsepower fixed. About −0.03 mpg per horsepower, holding weight fixed." You can also rescale a predictor so one unit is a step you care about: `I(hp / 10)` makes the coefficient "per 10 horsepower."
+2. **Standardize, then compare.** Subtract the mean and divide by the standard deviation. Each coefficient is then the change in `mpg` for a one-standard-deviation step in that predictor. Those steps are comparable.
+
+```{r}
+#| label: chunk-scale
+mt_z <- mtcars |>
+  mutate(
+    wt_z = scale(wt)[, 1],
+    hp_z = scale(hp)[, 1]
+  )
+
+fit_raw <- lm(mpg ~ wt + hp, data = mt_z)
+fit_z <- lm(mpg ~ wt_z + hp_z, data = mt_z)
+coef(fit_raw)
+coef(fit_z)
+```
+
+The standardized coefficients are both in mpg per standard deviation. The intercept in `fit_z` is the fitted `mpg` when weight and horsepower are at their means. The fitted values of `fit_raw` and `fit_z` match. Standardizing changes the *reading* of the coefficients. It does not change the pattern the plane describes.
+
+3. **When the outcome itself spans orders of magnitude** (prices, counts, areas), a log of `y` is often the right scale. That is about the shape of the outcome, not about comparing predictors. Section 5 shows `log(mpg)` as the response when the residual spread fans out.
+
+Do this before you compare magnitudes. Do it because the units differ, not because a p-value looked nicer.
+
+---
+
+## 5. Residual plots
 
 A residual is observed minus fitted. If the model is a good description, residuals look like unstructured noise around zero.
 
@@ -98,18 +198,25 @@ fit_log <- lm(log(mpg) ~ wt + hp, data = mtcars)
 plot(fit_log, which = 1)
 ```
 
-Refit, then look at the residual plot again. Do not transform only because a p-value looked nicer.
+Refit, then look at the residual plot again. A curve left in the residuals is a reason to try the spline from section 3. A fan is a reason to try a transform. A p-value is neither of those reasons.
+
+The same residual plot for the spline:
+
+```{r}
+#| label: chunk-spline-resid
+plot(fit_spline, which = 1)
+```
 
 ---
 
-## 4. Numerical summaries
+## 6. Numerical summaries
 
-`summary()` on a data frame is the base-R scan: min, quartiles, mean, max, and a count of `NA`s for each column.
+`summary()` on a data frame is the base-R scan: min, quartiles, mean, max, and a count of `NA`s for each column. This is also where you notice that two columns live on different ranges before you put them in one model.
 
 ```{r}
 #| label: chunk-7
+summary(mtcars[c("mpg", "wt", "hp")])
 summary(penguins)
-summary(mtcars)
 ```
 
 For a tibble of chosen summaries, use `across()` with a named list. `{.col}_{.fn}` builds the output names. `na.rm` belongs on the function, so pass a formula `~ mean(.x, na.rm = TRUE)` rather than the bare `mean`:
@@ -140,7 +247,8 @@ skimr::skim(penguins)
 
 ---
 
-## 5. Practice
+## 7. Practice
 
-1. `fit <- lm(mpg ~ wt + hp, data = mtcars)`. Read `summary(fit)` and `confint(fit)`. Write one sentence that interprets the `wt` coefficient. Glance at `plot(fit, which = 1)`.
-2. `across()` summaries of every numeric column in `penguins` or `mtcars`: mean and sd, `.names = "{.col}_{.fn}"`, `na.rm` via `~ mean(.x, na.rm = TRUE)`. If `skimr` is installed, run `skim()` on the same table.
+1. Scatter of `mpg` against `hp` in `mtcars`, with a straight line and with `splines::ns(hp, df = 3)`. Fit both with `lm()`. Use `anova()` and state H0 in words. Look at `plot(fit_spline, which = 1)`.
+2. `fit <- lm(mpg ~ wt + hp, data = mtcars)`. Read `summary(fit)` and `confint(fit)`. Write one sentence for the `wt` coefficient that includes its unit. Then refit with `scale(wt)` and `scale(hp)` (or columns built the way section 4 does) and say which standardized coefficient is larger in magnitude.
+3. `across()` summaries of every numeric column in `penguins` or `mtcars`: mean and sd, `.names = "{.col}_{.fn}"`, `na.rm` via `~ mean(.x, na.rm = TRUE)`.

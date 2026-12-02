@@ -19,19 +19,21 @@ knitr::opts_chunk$set(
 library(tidyverse)
 ```
 
-Plot first. Save t.test() and aov(). The p-value is evidence against H0.
+Write the hypothesis in words, match it to a test, then read the estimate, the interval, and the p-value together.
 
-## 1. Question, then evidence
+## 1. What to do when you have a hypothesis
 
-A test is the last step, not the first. A useful order:
+A hypothesis is a claim you can check with data. The work happens before the function call.
 
-1. a question you can say in words
-2. EDA (a plot, a table)
-3. a model that matches the question
-4. a test saved as an object
-5. a sentence a reader can use
+1. Write the claim in one sentence, and write the "no difference" version of that sentence. The second sentence is H0.
+2. Name the outcome (the number you care about) and the grouping or the second variable.
+3. Plot that relationship. A test on a picture you have not looked at is easy to misread.
+4. Pick the test from the shape of the question. The table in the next section is the menu.
+5. Save the test as an object. Printing it once is not enough if you later want the p-value or the interval.
+6. Report three things: the estimate, a confidence interval, and the p-value.
+7. Write a sentence a reader can use. The sentence names the groups, the direction, and the size, and then mentions the p-value as evidence against H0.
 
-Always assign the test. Printing it once is not enough if you later want the p-value or the interval.
+Example of step 1, before any code. Claim: *manual cars get higher miles per gallon than automatic cars.* H0: *mean `mpg` is the same for the two transmission codes.*
 
 ```{r}
 #| label: chunk-1
@@ -57,9 +59,36 @@ data("case0201", package = "Sleuth3")
 
 ---
 
-## 2. Two-sample `t.test()`
+## 2. Which test matches the hypothesis
 
-Plot first. A boxplot of the numeric variable by the two-level group tells you whether the question is even interesting.
+Choose from the question, not from a favorite function.
+
+| The hypothesis is about | The data look like | The call | H0 in words |
+| --- | --- | --- | --- |
+| a mean versus a known number | one numeric column | `t.test(x, mu = 20)` | the mean equals 20 |
+| two group means, different units | a number and a two-level group | `t.test(y ~ group)` | the two means are equal |
+| the same units measured twice | two numeric columns, paired by row | `t.test(a, b, paired = TRUE)` | the mean change is 0 |
+| three or more group means | a number and a factor with 3+ levels | `aov(y ~ group)` then `summary()` | all the means are equal |
+| two numeric variables moving together | two numeric columns | `cor.test(x, y)` | the correlation is 0 |
+| one or two proportions | counts of successes and sample sizes | `prop.test()` | the proportion equals the guess, or the two proportions are equal |
+| two categorical variables | a table of counts | `chisq.test(table)` | the two factors are independent |
+| whether an extra predictor helps | two nested `lm()` fits | `anova(small, big)` | the extra terms are zero |
+
+A regression coefficient has its own row in `summary(lm())`. That row is a test that the coefficient is zero. Note 11.2 is where that output is read in full, including curves and predictors whose units are far apart.
+
+A few of the rows, with the object saved.
+
+One mean against a number. H0: *mean `mpg` in this table is 20.*
+
+```{r}
+#| label: chunk-one
+tt_one <- t.test(mtcars$mpg, mu = 20)
+tt_one
+```
+
+The p-value here is about 0.93. The mean of `mpg` in this table is compatible with 20, so these data are a weak case against H0.
+
+Two groups. The grouping variable needs **exactly two** levels. Default `t.test()` is Welch: it does not assume the two groups have the same variance. That is the usual choice.
 
 ```{r}
 #| label: chunk-3
@@ -68,14 +97,12 @@ ggplot(mtcars, aes(x = factor(am), y = mpg)) +
   theme_bw()
 ```
 
-Then the test. The formula is `y ~ group`. The grouping variable should have **exactly two** levels.
-
 ```{r}
 #| label: chunk-4
 tt <- t.test(mpg ~ factor(am), data = mtcars)
 ```
 
-`species` in `penguins` has three levels. Filter to a pair, then `droplevels()` so the unused level is gone. Without that, `t.test()` stops.
+`species` in `penguins` has three levels. Filter to the pair the hypothesis names, then `droplevels()` so the unused level is gone. Without that, `t.test()` stops.
 
 ```{r}
 #| label: chunk-5
@@ -88,28 +115,70 @@ ggplot(penguins2, aes(x = species, y = bill_length_mm)) +
   theme_bw()
 
 tt_bill <- t.test(bill_length_mm ~ species, data = penguins2)
+tt_bill
 ```
 
-`case0201` after a pivot is the same pattern:
+Paired measurements. `sleep` in base R records the same subjects under two drugs. H0: *the mean change in extra sleep is zero.* Pass the two measurements as two vectors and set `paired = TRUE`. The formula form of `t.test()` does not accept `paired`. Without `paired = TRUE`, R treats the two vectors as two unrelated groups.
+
+```{r}
+#| label: chunk-paired
+tt_sleep <- t.test(
+  sleep$extra[sleep$group == 1],
+  sleep$extra[sleep$group == 2],
+  paired = TRUE
+)
+tt_sleep
+```
+
+Association of two numbers. H0: *weight and miles per gallon are uncorrelated.*
+
+```{r}
+#| label: chunk-cor
+ct <- cor.test(mtcars$wt, mtcars$mpg)
+ct
+```
+
+A table of counts. H0: *transmission code and engine shape (`vs`) are independent in this table.*
+
+```{r}
+#| label: chunk-chi
+tab <- table(mtcars$am, mtcars$vs)
+chisq.test(tab)
+```
+
+The p-value is about 0.56. These counts are not evidence against independence of `am` and `vs`. A large p-value is part of an honest report. It is not a failed analysis.
+
+`case0201` after a pivot is the same two-sample pattern as `mpg ~ am`. The chunk runs when `Sleuth3` is installed. The `mtcars` and `penguins` tests above are the same pattern either way.
 
 ```{r}
 #| label: chunk-6
-case0201 |>
-  pivot_longer(everything(), names_to = "type", values_to = "height") |>
-  t.test(height ~ type, data = _)
+if (requireNamespace("Sleuth3", quietly = TRUE)) {
+  data("case0201", package = "Sleuth3")
+  case0201 |>
+    pivot_longer(everything(), names_to = "type", values_to = "height") |>
+    t.test(height ~ type, data = _)
+}
 ```
-
-Default `t.test()` does not assume equal variances (Welch). That is the usual choice.
 
 ---
 
-## 3. H0 and the p-value
+## 3. The p-value, the estimate, and the interval
 
 State H0 in words before you look at the number.
 
 For the penguin pair: *mean bill length is the same for Adelie and Gentoo.* For `mtcars`: *mean `mpg` is the same for the two transmission codes.*
 
-The p-value is evidence **against** that H0. A small p-value means the data would be surprising if H0 were true. It is not a stamp that the result is "real," and `0.05` is not a magic cutoff. Report the p-value, the estimates, and the interval. Then write the sentence.
+The p-value is the chance of a result at least this far from H0, in a world where H0 is true. A small p-value means the data would be surprising if H0 were true, so the data are evidence against H0. A p-value of 0.001 on the miles-per-gallon test means: if the two transmission groups really had the same mean, a gap this large would be rare.
+
+Read it next to the other two numbers, not alone.
+
+- The **estimate** is the size. In the `mpg` test it is the two group means, about 17 and about 24. That gap is the finding.
+- The **confidence interval** is the range of gaps that remain compatible with the data. The `mpg` interval for the difference runs from about −11 to about −3. The whole interval sits away from zero, which matches a small p-value. An interval that covers zero matches a large p-value.
+- The **p-value** is the surprise under H0. It is not the probability that H0 is true, and it is not the size of the gap. A huge sample can make a tiny, unimportant gap produce a tiny p-value. A small sample can miss a real gap and leave a large p-value. A large p-value is a weak case against H0. It does not prove that H0 is true.
+
+`0.05` is a common reporting cutoff. It is not a property of the data. Report the p-value, the estimates, and the interval, then write the sentence. Do not replace that sentence with "significant" or "not significant."
+
+The test has to be the one you chose from the hypothesis in section 2. Trying several tests and keeping the smallest p-value makes that p-value mean something else.
 
 ---
 
@@ -123,7 +192,7 @@ fit_aov <- aov(bill_length_mm ~ species, data = penguins)
 summary(fit_aov)
 ```
 
-H0 in words: *mean bill length is the same for Adelie, Chinstrap, and Gentoo.* `iris` (`Sepal.Length ~ Species`) and `mtcars` (`mpg ~ factor(cyl)`) are the no-package backups. `Sleuth3` `case0501` is `Lifetime ~ Treatment` if you have the package.
+H0 in words: *mean bill length is the same for Adelie, Chinstrap, and Gentoo.* A small p-value is evidence that the means are not all equal. It does not say which species differs from which. `iris` (`Sepal.Length ~ Species`) and `mtcars` (`mpg ~ factor(cyl)`) are the no-package backups. `Sleuth3` `case0501` is `Lifetime ~ Treatment` if you have the package.
 
 `anova()` compares **nested** models. The smaller model is a special case of the larger one.
 
@@ -135,7 +204,7 @@ cmp <- anova(m1, m2)
 cmp
 ```
 
-H0: *once `wt` is in the model, `hp` does not improve the fit.* Same rule: save `cmp`, read the p-value as evidence against that H0, not as a 0.05 switch.
+H0: *once `wt` is in the model, `hp` does not improve the fit.* Same rule: save `cmp`, and read the p-value as evidence against that H0, next to the change in residual sum of squares.
 
 `aov()` is the one-factor (or multi-factor) fit. `anova()` is the comparison. Do not mix the two names by accident.
 
@@ -143,5 +212,6 @@ H0: *once `wt` is in the model, `hp` does not improve the fit.* Same rule: save 
 
 ## 5. Practice
 
-1. Boxplot and two-sample `t.test()` for a numeric variable by a two-level group. Use `mpg ~ factor(am)` in `mtcars`, or Adelie vs Gentoo bill length in `penguins` (filter, then `droplevels()`). If you have `Sleuth3`, do `case0201` as well. State H0 in words. Save the test object.
-2. `aov()` of a numeric variable by a factor with three or more levels (`bill_length_mm ~ species`, or `mpg ~ factor(cyl)`, or `Sepal.Length ~ Species`). Save the fit. State H0 in words.
+1. Write H0 in words, then a boxplot and a two-sample `t.test()`. Use `mpg ~ factor(am)` in `mtcars`, or Adelie vs Gentoo bill length in `penguins` (filter, then `droplevels()`). Save the object. In one sentence, give the two means, the direction of the gap, and the p-value as evidence against H0.
+2. `aov()` of a numeric variable by a factor with three or more levels (`bill_length_mm ~ species`, or `mpg ~ factor(cyl)`, or `Sepal.Length ~ Species`). Save the fit. State H0 in words. A small p-value says the means are not all equal. Name the further comparison you would still need in order to say which group differs from which.
+3. `cor.test()` for `wt` and `mpg` in `mtcars`. State H0. Put the correlation estimate next to the p-value in one sentence.
