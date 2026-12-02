@@ -19,7 +19,7 @@ knitr::opts_chunk$set(
 library(tidyverse)
 ```
 
-Decide the test from the hypothesis. The examples start only after that choice is clear.
+Each test is explained first. Its two examples, and their code, come immediately after that explanation. The one-page menu is at the end.
 
 ## 1. What to do when you have a hypothesis
 
@@ -33,115 +33,13 @@ A hypothesis is a claim you can check with data. The function call is late in th
 6. Report three things: the estimate, a confidence interval, and the p-value.
 7. Write a sentence a reader can use. The sentence names the groups, the direction, and the size, and then mentions the p-value as evidence against H0.
 
-Example of step 1, still before any code. Claim: *manual cars get higher miles per gallon than automatic cars.* H0: *mean `mpg` is the same for the two transmission codes.* That H0 is a two-group mean, so the test is a two-sample `t.test()`. The code for it is in section 3.
+Example of step 1, still before any code. Claim: *manual cars get higher miles per gallon than automatic cars.* H0: *mean `mpg` is the same for the two transmission codes.* That H0 is a two-group mean, so the test is a two-sample `t.test()`. The code is in that part of section 2.
 
 ---
 
 ## 2. Which test to use
 
-Choose from the question, not from a favorite function. Read this section before you run anything.
-
-### A mean versus a number you already had in mind
-
-Use a **one-sample t-test** when there is one numeric column and the claim names a specific mean. H0: *the mean equals that number.*
-
-```r
-t.test(x, mu = 20)
-```
-
-The number in `mu` has to come from the hypothesis, not from the sample mean you just computed. "Is mean `mpg` equal to 20?" is this test. "Is mean `mpg` different for two transmissions?" is the next one.
-
-### Two group means, different units
-
-Use a **two-sample t-test** when the outcome is numeric and the grouping variable has **exactly two** levels, and the rows in the two groups are different units. H0: *the two means are equal.*
-
-```r
-t.test(y ~ group)
-```
-
-The default is Welch. It does not assume the two groups have the same variance. That is the usual choice. `species` in `penguins` has three levels, so this test is legal only after you filter to the pair the hypothesis names and call `droplevels()`. Three or more groups belong to `aov()`, below.
-
-### The same units measured twice
-
-Use a **paired t-test** when each unit contributes two numbers, such as before and after, or two drugs on the same subject. H0: *the mean change is zero.* The pairing is the point. Dropping it treats the two columns as two unrelated groups and answers a different question.
-
-```r
-t.test(before, after, paired = TRUE)
-```
-
-Pass the two measurements as two vectors. The formula form of `t.test()` does not accept `paired`.
-
-### Three or more group means
-
-Use **`aov()`** when the outcome is numeric and the factor has three or more levels. H0: *all of the means are equal.*
-
-```r
-fit <- aov(y ~ group)
-summary(fit)
-```
-
-A small p-value is evidence that the means are not all equal. It does not name which group differs from which. Running a two-sample t-test on every pair, then keeping the smallest p-value, is a different procedure and makes those p-values mean something else. `mpg ~ factor(cyl)` and `bill_length_mm ~ species` are this case.
-
-### Two numeric variables moving together
-
-Use **`cor.test()`** when both columns are numeric and the claim is that they rise and fall together. There is no grouping variable. H0: *the correlation is zero.*
-
-```r
-cor.test(x, y)
-```
-
-"Heavier cars get fewer miles per gallon" is this test. "Manual cars get more miles per gallon than automatic cars" is a two-sample t-test, because `am` is a group.
-
-### A proportion
-
-Use **`prop.test()`** when the data are counts of successes and a sample size, and the claim is about a proportion. H0: *the proportion equals the guess*, or *the two proportions are equal.*
-
-```r
-prop.test(x = successes, n = n, p = 0.5)
-```
-
-This is not a t-test. A t-test needs the raw numeric outcome. A proportion test needs the count and the sample size.
-
-### Two categorical variables
-
-Use **`chisq.test()`** when both variables are categories and you have a table of counts. H0: *the two factors are independent.*
-
-```r
-chisq.test(table(a, b))
-```
-
-"Is transmission code related to engine shape?" is this test. The cells are counts of cars, not measurements of miles per gallon, so a t-test does not apply.
-
-### Whether an extra predictor helps
-
-Use **`anova()`** on two nested `lm()` fits when the smaller model is a special case of the larger one. H0: *the extra terms are zero.*
-
-```r
-anova(small, big)
-```
-
-`aov()` is the fit for group means. `anova()` is the comparison of two models. The names are easy to swap, and they are not the same function.
-
-A single coefficient inside `summary(lm())` is its own test. That row asks whether that coefficient is zero, holding the other predictors fixed. Note 11.2 reads that output, including curves and predictors whose units are far apart.
-
-### The menu on one page
-
-| The hypothesis is about | The data look like | The call | H0 in words |
-| --- | --- | --- | --- |
-| a mean versus a known number | one numeric column | `t.test(x, mu = 20)` | the mean equals 20 |
-| two group means, different units | a number and a two-level group | `t.test(y ~ group)` | the two means are equal |
-| the same units measured twice | two numeric columns, paired by row | `t.test(a, b, paired = TRUE)` | the mean change is 0 |
-| three or more group means | a number and a factor with 3+ levels | `aov(y ~ group)` then `summary()` | all the means are equal |
-| two numeric variables moving together | two numeric columns | `cor.test(x, y)` | the correlation is 0 |
-| one or two proportions | counts of successes and sample sizes | `prop.test()` | the proportion equals the guess, or the two proportions are equal |
-| two categorical variables | a table of counts | `chisq.test(table)` | the two factors are independent |
-| whether an extra predictor helps | two nested `lm()` fits | `anova(small, big)` | the extra terms are zero |
-
----
-
-## 3. Examples
-
-Each test has two examples. The paragraph says what the data are and what H0 is. The code after it is the test for that example. `Sleuth3` is optional. Install it once in the console if you want the classic tables. The examples run without it.
+Choose from the question, not from a favorite function. Under each test, the explanation comes first and the two examples follow. `Sleuth3` is optional. Install it once in the console if you want the classic tables. The examples run without it.
 
 ```{r}
 #| label: chunk-1
@@ -158,7 +56,9 @@ data("case0201", package = "Sleuth3")
 
 `case0201` is wide: `Cross` and `Self` are two numeric columns. `t.test(Cross, Self)` is the two-vector form. The formula form needs a long table.
 
-### One mean against a number
+### A mean versus a number you already had in mind
+
+Use a **one-sample t-test** when there is one numeric column and the claim names a specific mean. H0: *the mean equals that number.* The call is `t.test(x, mu = 20)`. The number in `mu` has to come from the hypothesis, not from the sample mean you just computed. "Is mean `mpg` equal to 20?" is this test. "Is mean `mpg` different for two transmissions?" is the next one.
 
 **Example 1.** `mtcars` has one column of miles per gallon. The claim names 20 in advance. H0: *mean `mpg` is 20.*
 
@@ -178,7 +78,9 @@ tt_iris <- t.test(iris$Sepal.Length, mu = 5.8)
 tt_iris
 ```
 
-### Two groups
+### Two group means, different units
+
+Use a **two-sample t-test** when the outcome is numeric and the grouping variable has **exactly two** levels, and the rows in the two groups are different units. H0: *the two means are equal.* The call is `t.test(y ~ group)`. The default is Welch. It does not assume the two groups have the same variance. That is the usual choice. `species` in `penguins` has three levels, so this test is legal only after you filter to the pair the hypothesis names and call `droplevels()`. Three or more groups belong to `aov()`, below.
 
 **Example 1.** Automatic and manual cars are different cars. The outcome is `mpg`, and `am` has two codes. H0: *mean `mpg` is the same for the two transmission codes.* Plot first.
 
@@ -223,7 +125,9 @@ if (requireNamespace("Sleuth3", quietly = TRUE)) {
 }
 ```
 
-### Paired measurements
+### The same units measured twice
+
+Use a **paired t-test** when each unit contributes two numbers, such as before and after, or two drugs on the same subject. H0: *the mean change is zero.* The call is `t.test(before, after, paired = TRUE)`. The pairing is the point. Dropping it treats the two columns as two unrelated groups and answers a different question. Pass the two measurements as two vectors. The formula form of `t.test()` does not accept `paired`.
 
 **Example 1.** `sleep` records extra hours of sleep for the same 10 people under two drugs. Each person contributes two numbers. H0: *the mean change in extra sleep is zero.*
 
@@ -245,7 +149,9 @@ tt_shoes <- t.test(MASS::shoes$A, MASS::shoes$B, paired = TRUE)
 tt_shoes
 ```
 
-### Three or more groups
+### Three or more group means
+
+Use **`aov()`** when the outcome is numeric and the factor has three or more levels. H0: *all of the means are equal.* The call is `aov(y ~ group)`, then `summary()`. A small p-value is evidence that the means are not all equal. It does not name which group differs from which. Running a two-sample t-test on every pair, then keeping the smallest p-value, is a different procedure and makes those p-values mean something else.
 
 **Example 1.** Bill length for Adelie, Chinstrap, and Gentoo. Three means, one factor. H0: *mean bill length is the same for all three species.* A small p-value says the means are not all equal. It does not say which species differs from which.
 
@@ -263,7 +169,9 @@ fit_iris <- aov(Sepal.Length ~ Species, data = iris)
 summary(fit_iris)
 ```
 
-### Two numeric columns
+### Two numeric variables moving together
+
+Use **`cor.test()`** when both columns are numeric and the claim is that they rise and fall together. There is no grouping variable. H0: *the correlation is zero.* The call is `cor.test(x, y)`. "Heavier cars get fewer miles per gallon" is this test. "Manual cars get more miles per gallon than automatic cars" is a two-sample t-test, because `am` is a group.
 
 **Example 1.** Weight and miles per gallon are both numbers. There is no grouping variable. H0: *`wt` and `mpg` are uncorrelated.*
 
@@ -285,6 +193,8 @@ ct_peng
 ```
 
 ### A proportion
+
+Use **`prop.test()`** when the data are counts of successes and a sample size, and the claim is about a proportion. H0: *the proportion equals the guess*, or *the two proportions are equal.* The call is `prop.test(x = successes, n = n, p = 0.5)`. A t-test needs the raw numeric outcome. A proportion test needs the count and the sample size.
 
 **Example 1.** One proportion. Count how many cars have a straight engine (`vs == 1`), and divide by the number of cars. H0: *that proportion is 1/2.*
 
@@ -312,7 +222,9 @@ prop.test(
 )
 ```
 
-### A table of counts
+### Two categorical variables
+
+Use **`chisq.test()`** when both variables are categories and you have a table of counts. H0: *the two factors are independent.* The call is `chisq.test(table(a, b))`. "Is transmission code related to engine shape?" is this test. The cells are counts of cars, not measurements of miles per gallon, so a t-test does not apply.
 
 **Example 1.** Transmission code and engine shape are both categories. The table holds counts of cars, not miles per gallon. H0: *`am` and `vs` are independent.*
 
@@ -334,7 +246,9 @@ peng_sex <- penguins |>
 chisq.test(table(peng_sex$species, peng_sex$sex))
 ```
 
-### An extra predictor
+### Whether an extra predictor helps
+
+Use **`anova()`** on two nested `lm()` fits when the smaller model is a special case of the larger one. H0: *the extra terms are zero.* The call is `anova(small, big)`. `aov()` is the fit for group means. `anova()` is the comparison of two models. The names are easy to swap, and they are not the same function. A single coefficient inside `summary(lm())` is its own test. That row asks whether that coefficient is zero, holding the other predictors fixed. Note 11.2 reads that output, including curves and predictors whose units are far apart.
 
 **Example 1.** Two nested models for `mpg`. The second adds horsepower to a model that already has weight. H0: *once `wt` is in the model, `hp` does not improve the fit.*
 
@@ -363,6 +277,21 @@ b1 <- lm(bill_length_mm ~ flipper_length_mm, data = peng_m)
 b2 <- lm(bill_length_mm ~ flipper_length_mm + body_mass_g, data = peng_m)
 anova(b1, b2)
 ```
+
+---
+
+## 3. The menu on one page
+
+| The hypothesis is about | The data look like | The call | H0 in words |
+| --- | --- | --- | --- |
+| a mean versus a known number | one numeric column | `t.test(x, mu = 20)` | the mean equals 20 |
+| two group means, different units | a number and a two-level group | `t.test(y ~ group)` | the two means are equal |
+| the same units measured twice | two numeric columns, paired by row | `t.test(a, b, paired = TRUE)` | the mean change is 0 |
+| three or more group means | a number and a factor with 3+ levels | `aov(y ~ group)` then `summary()` | all the means are equal |
+| two numeric variables moving together | two numeric columns | `cor.test(x, y)` | the correlation is 0 |
+| one or two proportions | counts of successes and sample sizes | `prop.test()` | the proportion equals the guess, or the two proportions are equal |
+| two categorical variables | a table of counts | `chisq.test(table)` | the two factors are independent |
+| whether an extra predictor helps | two nested `lm()` fits | `anova(small, big)` | the extra terms are zero |
 
 ---
 
