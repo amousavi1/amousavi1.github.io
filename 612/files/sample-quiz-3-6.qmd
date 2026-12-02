@@ -1,8 +1,8 @@
 ---
-title: "Quiz 3"
+title: "Quiz 3 — Sample 6"
 subtitle: "Put your name here"
 author: "DATA 412/612"
-date: "December 2, 2026"
+date: ""
 format:
   pdf:
     embed-resources: true
@@ -12,9 +12,9 @@ execute:
   warning: true
 ---
 
-December 2, 2026. You have 45 minutes. Questions 1 and 2 are 100 points, 50 each.
+You have 45 minutes. Questions 1 and 2 are 100 points, 50 each.
 
-Put your name in the subtitle at the top of this file. Write each answer in the chunk under that part. Render to PDF. Submit this `.qmd` and the PDF before the 45 minutes are up.
+Put your name in the subtitle at the top of this file. Write each answer in the chunk under that part. Render to PDF.
 
 - You may use your notes and the R help files inside RStudio.
 - The only website you may use is <https://amousavi1.github.io/612/data-612.html>.
