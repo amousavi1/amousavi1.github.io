@@ -195,18 +195,37 @@ Those steps are comparable.</li>
 
 fit_raw &lt;- lm(mpg ~ wt + hp, data = mt_z)
 fit_z &lt;- lm(mpg ~ wt_z + hp_z, data = mt_z)
-coef(fit_raw)</code></pre>
-<pre><code>## (Intercept)          wt          hp 
-## 37.22727012 -3.87783074 -0.03177295</code></pre>
-<pre class="r"><code>coef(fit_z)</code></pre>
-<pre><code>## (Intercept)        wt_z        hp_z 
-##   20.090625   -3.794292   -2.178444</code></pre>
-<p>The standardized coefficients are both in mpg per standard deviation.
-The intercept in <code>fit_z</code> is the fitted <code>mpg</code> when
-weight and horsepower are at their means. The fitted values of
-<code>fit_raw</code> and <code>fit_z</code> match. Standardizing changes
-the <em>reading</em> of the coefficients. It does not change the pattern
-the plane describes.</p>
+broom::tidy(fit_raw)</code></pre>
+<pre><code>## # A tibble: 3 × 5
+##   term        estimate std.error statistic  p.value
+##   &lt;chr&gt;          &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;    &lt;dbl&gt;
+## 1 (Intercept)  37.2      1.60        23.3  2.57e-20
+## 2 wt           -3.88     0.633       -6.13 1.12e- 6
+## 3 hp           -0.0318   0.00903     -3.52 1.45e- 3</code></pre>
+<pre class="r"><code>broom::tidy(fit_z)</code></pre>
+<pre><code>## # A tibble: 3 × 5
+##   term        estimate std.error statistic  p.value
+##   &lt;chr&gt;          &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;    &lt;dbl&gt;
+## 1 (Intercept)    20.1      0.458     43.8  4.69e-28
+## 2 wt_z           -3.79     0.619     -6.13 1.12e- 6
+## 3 hp_z           -2.18     0.619     -3.52 1.45e- 3</code></pre>
+<p>Read the two tables above together. The estimates change. The
+p-values for <code>wt</code> and <code>hp</code> do not. Standardizing
+multiplies a coefficient and its standard error by the same factor, so
+the test of “this coefficient is zero” is the same test as before.</p>
+<p>What changes is the unit, and that unit is what makes a comparison
+fair. The raw estimates are about −3.88 mpg per thousand pounds and
+about −0.032 mpg per horsepower. The standardized estimates are about
+−3.79 and about −2.18, both in mpg per standard deviation. Weight has
+the larger partial association: a one-standard-deviation step in weight
+lines up with a bigger change in <code>mpg</code> than a
+one-standard-deviation step in horsepower, holding the other predictor
+fixed. That is a comparison of association size. It is not a causal
+ranking, and the p-values were never the way to make it.</p>
+<p>The intercept in <code>fit_z</code> is the fitted <code>mpg</code>
+when weight and horsepower are at their means. The fitted values of
+<code>fit_raw</code> and <code>fit_z</code> match. The plane is the same
+plane.</p>
 <ol start="3" style="list-style-type: decimal">
 <li><strong>When the outcome itself spans orders of magnitude</strong>
 (prices, counts, areas), a log of <code>y</code> is often the right
@@ -500,8 +519,68 @@ you want it. It does not replace a plot.</p>
 </table>
 <hr />
 </div>
+<div id="the-menu-on-one-page" class="section level2">
+<h2>7. The menu on one page</h2>
+<table>
+<colgroup>
+<col width="33%" />
+<col width="33%" />
+<col width="33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>What you see</th>
+<th>What to do</th>
+<th>What the result means</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>a straight tilt, similar spread</td>
+<td><code>lm(y ~ x)</code> or <code>lm(y ~ x1 + x2)</code></td>
+<td>the coefficient is the change in <code>y</code> for one unit of that
+predictor, holding the others fixed. Read it with its unit, its
+interval, and the p-value for “this coefficient is zero”</td>
+</tr>
+<tr class="even">
+<td>the cloud bends</td>
+<td><code>lm(y ~ splines::ns(x, df = 3))</code>, then
+<code>anova()</code> against the straight line</td>
+<td>a small p-value is evidence that the bend is supported. Stop adding
+degrees of freedom when the residual plot is a flat cloud</td>
+</tr>
+<tr class="odd">
+<td>residuals fan out</td>
+<td>refit with <code>log(y)</code> and look at the residual plot
+again</td>
+<td>the outcome was on a stretched scale. The log is about the shape of
+<code>y</code></td>
+</tr>
+<tr class="even">
+<td>separate clumps, or a few points doing all the work</td>
+<td>name the group or the points on the plot before trusting one
+line</td>
+<td>one coefficient can be a mixture of two patterns</td>
+</tr>
+<tr class="odd">
+<td>predictors live on different scales and you want to compare
+them</td>
+<td>standardize each predictor, then refit</td>
+<td>the coefficients change to outcome units per standard deviation. The
+larger magnitude is the larger partial association. The slope p-values
+stay the same, and so do the fitted values</td>
+</tr>
+</tbody>
+</table>
+<p>On <code>mpg ~ wt + hp</code>, that last row is the result in section
+4. Raw coefficients of about −3.88 and −0.032 are not comparable.
+Standardized coefficients of about −3.79 and −2.18 are. Weight has the
+larger association per standard deviation. The p-values for the two
+slopes match the raw fit.</p>
+<hr />
+</div>
 <div id="practice" class="section level2">
-<h2>7. Practice</h2>
+<h2>8. Practice</h2>
 <ol style="list-style-type: decimal">
 <li>Scatter of <code>mpg</code> against <code>hp</code> in
 <code>mtcars</code>, with a straight line and with

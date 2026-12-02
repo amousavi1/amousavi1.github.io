@@ -155,11 +155,15 @@ mt_z <- mtcars |>
 
 fit_raw <- lm(mpg ~ wt + hp, data = mt_z)
 fit_z <- lm(mpg ~ wt_z + hp_z, data = mt_z)
-coef(fit_raw)
-coef(fit_z)
+broom::tidy(fit_raw)
+broom::tidy(fit_z)
 ```
 
-The standardized coefficients are both in mpg per standard deviation. The intercept in `fit_z` is the fitted `mpg` when weight and horsepower are at their means. The fitted values of `fit_raw` and `fit_z` match. Standardizing changes the *reading* of the coefficients. It does not change the pattern the plane describes.
+Read the two tables above together. The estimates change. The p-values for `wt` and `hp` do not. Standardizing multiplies a coefficient and its standard error by the same factor, so the test of "this coefficient is zero" is the same test as before.
+
+What changes is the unit, and that unit is what makes a comparison fair. The raw estimates are about −3.88 mpg per thousand pounds and about −0.032 mpg per horsepower. The standardized estimates are about −3.79 and about −2.18, both in mpg per standard deviation. Weight has the larger partial association: a one-standard-deviation step in weight lines up with a bigger change in `mpg` than a one-standard-deviation step in horsepower, holding the other predictor fixed. That is a comparison of association size. It is not a causal ranking, and the p-values were never the way to make it.
+
+The intercept in `fit_z` is the fitted `mpg` when weight and horsepower are at their means. The fitted values of `fit_raw` and `fit_z` match. The plane is the same plane.
 
 3. **When the outcome itself spans orders of magnitude** (prices, counts, areas), a log of `y` is often the right scale. That is about the shape of the outcome, not about comparing predictors. Section 5 shows `log(mpg)` as the response when the residual spread fans out.
 
@@ -247,7 +251,21 @@ skimr::skim(penguins)
 
 ---
 
-## 7. Practice
+## 7. The menu on one page
+
+| What you see | What to do | What the result means |
+| --- | --- | --- |
+| a straight tilt, similar spread | `lm(y ~ x)` or `lm(y ~ x1 + x2)` | the coefficient is the change in `y` for one unit of that predictor, holding the others fixed. Read it with its unit, its interval, and the p-value for "this coefficient is zero" |
+| the cloud bends | `lm(y ~ splines::ns(x, df = 3))`, then `anova()` against the straight line | a small p-value is evidence that the bend is supported. Stop adding degrees of freedom when the residual plot is a flat cloud |
+| residuals fan out | refit with `log(y)` and look at the residual plot again | the outcome was on a stretched scale. The log is about the shape of `y` |
+| separate clumps, or a few points doing all the work | name the group or the points on the plot before trusting one line | one coefficient can be a mixture of two patterns |
+| predictors live on different scales and you want to compare them | standardize each predictor, then refit | the coefficients change to outcome units per standard deviation. The larger magnitude is the larger partial association. The slope p-values stay the same, and so do the fitted values |
+
+On `mpg ~ wt + hp`, that last row is the result in section 4. Raw coefficients of about −3.88 and −0.032 are not comparable. Standardized coefficients of about −3.79 and −2.18 are. Weight has the larger association per standard deviation. The p-values for the two slopes match the raw fit.
+
+---
+
+## 8. Practice
 
 1. Scatter of `mpg` against `hp` in `mtcars`, with a straight line and with `splines::ns(hp, df = 3)`. Fit both with `lm()`. Use `anova()` and state H0 in words. Look at `plot(fit_spline, which = 1)`.
 2. `fit <- lm(mpg ~ wt + hp, data = mtcars)`. Read `summary(fit)` and `confint(fit)`. Write one sentence for the `wt` coefficient that includes its unit. Then refit with `scale(wt)` and `scale(hp)` (or columns built the way section 4 does) and say which standardized coefficient is larger in magnitude.
