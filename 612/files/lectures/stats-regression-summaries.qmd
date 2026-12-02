@@ -181,7 +181,7 @@ plot(fit, which = 1)
 plot(fit, which = 2)
 ```
 
-`which = 1` is residuals versus fitted. `which = 2` is the normal QQ plot. The ggplot version of the first one:
+`which = 1` is residuals versus fitted. `which = 2` is the normal QQ plot. [Quantile-quantile plots, clearly explained (StatQuest)](https://www.youtube.com/watch?v=okjYjClSjOg) is that second plot. The ggplot version of the first one:
 
 ```{r}
 #| label: chunk-5

@@ -251,8 +251,10 @@ plot? (Zach’s Math Zone)</a> is a short picture of that plot.</p>
 <pre class="r"><code>plot(fit, which = 2)</code></pre>
 <p><img src="files/lectures/_figs/stats-regression-summaries/chunk-4-2.png" alt="" width="720" style="display: block; margin: auto;" /></p>
 <p><code>which = 1</code> is residuals versus fitted.
-<code>which = 2</code> is the normal QQ plot. The ggplot version of the
-first one:</p>
+<code>which = 2</code> is the normal QQ plot. <a
+href="https://www.youtube.com/watch?v=okjYjClSjOg">Quantile-quantile
+plots, clearly explained (StatQuest)</a> is that second plot. The ggplot
+version of the first one:</p>
 <pre class="r"><code>aug &lt;- broom::augment(fit)
 
 ggplot(aug, aes(x = .fitted, y = .resid)) +

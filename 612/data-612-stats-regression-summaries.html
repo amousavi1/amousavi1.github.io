@@ -111,7 +111,7 @@
                     <header>
                         <h1 id="page-title" class="page__title" itemprop="name">11.2 Statistics: Regression and Summaries</h1>
                     </header>
-                                                                                                    <section class="page__content" itemprop="text">
+                                                                                                                        <section class="page__content" itemprop="text">
                         <p class="lecture-meta">
                             <a href="data-612.html">DATA 412/612</a> &middot; <a href="data-612-week-11.html">Week 11</a> &middot;
                             <a href="files/stats-regression-summaries.pdf" target="_blank" rel="noopener">PDF</a>
@@ -366,8 +366,10 @@ plot? (Zach’s Math Zone)</a> is a short picture of that plot.</p>
 <pre><code class="language-r">plot(fit, which = 2)</code></pre>
 <p><img src="files/lectures/_figs/stats-regression-summaries/chunk-4-2.png" alt="" width="720" style="display: block; margin: auto;" /></p>
 <p><code>which = 1</code> is residuals versus fitted.
-<code>which = 2</code> is the normal QQ plot. The ggplot version of the
-first one:</p>
+<code>which = 2</code> is the normal QQ plot. <a
+href="https://www.youtube.com/watch?v=okjYjClSjOg">Quantile-quantile
+plots, clearly explained (StatQuest)</a> is that second plot. The ggplot
+version of the first one:</p>
 <pre><code class="language-r">aug &lt;- broom::augment(fit)
 
 ggplot(aug, aes(x = .fitted, y = .resid)) +
@@ -732,7 +734,7 @@ coefficient is larger in magnitude.</li>
         <div class="page__footer">
             <footer>
                 <div class="page__footer-copyright">&copy; 2026 Ahmad Mousavi</div>
-                <div class="page__footer-updated">Last updated: <time class="js-site-last-updated" datetime="2026-12-02T16:00:06-05:00">December 2, 2026, 4:00 PM EST</time></div>
+                <div class="page__footer-updated">Last updated: <time class="js-site-last-updated" datetime="2026-12-02T16:10:21-05:00">December 2, 2026, 4:10 PM EST</time></div>
             </footer>
         </div>
 
