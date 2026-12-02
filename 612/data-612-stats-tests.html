@@ -111,7 +111,7 @@
                     <header>
                         <h1 id="page-title" class="page__title" itemprop="name">11.1 Statistics: Tests</h1>
                     </header>
-                                                                                                                                            <section class="page__content" itemprop="text">
+                                                                                                                                                                <section class="page__content" itemprop="text">
                         <p class="lecture-meta">
                             <a href="data-612.html">DATA 412/612</a> &middot; <a href="data-612-week-11.html">Week 11</a> &middot;
                             <a href="files/stats-tests.pdf" target="_blank" rel="noopener">PDF</a>
@@ -161,17 +161,50 @@ data(&quot;case0201&quot;, package = &quot;Sleuth3&quot;)</code></pre>
 <code>Self</code> are two numeric columns.
 <code>t.test(Cross, Self)</code> is the two-vector form. The formula
 form needs a long table.</p>
-<div id="a-mean-versus-a-number-you-already-had-in-mind"
-class="section level3">
-<h3>A mean versus a number you already had in mind</h3>
+<p>A t-test is about a mean. There are three of them, and the pairing of
+the rows decides which one.</p>
+<ul>
+<li><strong>One-sample t-test.</strong> Compare the mean of a single
+group with a known or hypothesized value. Example: is the average height
+of plants in one field different from a standard 1.5 m?</li>
+<li><strong>Independent (two-sample) t-test.</strong> Compare the means
+of two separate, unrelated groups. Example: plants in Field A versus
+different plants in Field B.</li>
+<li><strong>Paired (dependent) t-test.</strong> Compare two means from
+the same units at different times or under different conditions.
+Example: the same plants measured before and after fertilizer.</li>
+</ul>
+<p>The plant numbers below are a small teaching table, written out so
+the shape of each test is visible. The later examples use
+<code>mtcars</code>, <code>penguins</code>, <code>iris</code>,
+<code>sleep</code>, and <code>shoes</code>.</p>
+<div id="one-sample-t-test" class="section level3">
+<h3>One-sample t-test</h3>
 <p>Use a <strong>one-sample t-test</strong> when there is one numeric
 column and the claim names a specific mean. H0: <em>the mean equals that
-number.</em> The call is <code>t.test(x, mu = 20)</code>. The number in
+number.</em> The call is <code>t.test(x, mu = 1.5)</code>. The number in
 <code>mu</code> has to come from the hypothesis, not from the sample
-mean you just computed. “Is mean <code>mpg</code> equal to 20?” is this
-test. “Is mean <code>mpg</code> different for two transmissions?” is the
-next one.</p>
-<p><strong>Example 1.</strong> <code>mtcars</code> has one column of
+mean you just computed. “Is mean height equal to 1.5 m?” is this test.
+“Is mean height different in Field A and Field B?” is the next one.</p>
+<p><strong>Example 1.</strong> Eight plants in one field. The standard
+height, named in advance, is 1.5 m. H0: <em>mean height is 1.5.</em></p>
+<pre><code class="language-r">plants &lt;- c(1.42, 1.55, 1.61, 1.38, 1.70, 1.49, 1.58, 1.46)
+t.test(plants, mu = 1.5)</code></pre>
+<pre><code>## 
+##  One Sample t-test
+## 
+## data:  plants
+## t = 0.63238, df = 7, p-value = 0.5472
+## alternative hypothesis: true mean is not equal to 1.5
+## 95 percent confidence interval:
+##  1.434943 1.612557
+## sample estimates:
+## mean of x 
+##   1.52375</code></pre>
+<p>The mean is about 1.52 m. The interval covers 1.5, and the p-value is
+about 0.55, so these plants are a weak case against the standard
+height.</p>
+<p><strong>Example 2.</strong> <code>mtcars</code> has one column of
 miles per gallon. The claim names 20 in advance. H0: <em>mean
 <code>mpg</code> is 20.</em></p>
 <pre><code class="language-r">tt_one &lt;- t.test(mtcars$mpg, mu = 20)
@@ -189,7 +222,7 @@ tt_one</code></pre>
 ##  20.09062</code></pre>
 <p>The p-value is about 0.93. The mean of <code>mpg</code> is compatible
 with 20, so these data are a weak case against H0.</p>
-<p><strong>Example 2.</strong> <code>iris</code> has one column of sepal
+<p><strong>Example 3.</strong> <code>iris</code> has one column of sepal
 length, in centimeters. The claim names 5.8 cm in advance. H0: <em>mean
 <code>Sepal.Length</code> is 5.8.</em></p>
 <pre><code class="language-r">tt_iris &lt;- t.test(iris$Sepal.Length, mu = 5.8)
@@ -205,18 +238,43 @@ tt_iris</code></pre>
 ## sample estimates:
 ## mean of x 
 ##  5.843333</code></pre>
-<div id="two-group-means-different-units" class="section level3">
-<h3>Two group means, different units</h3>
-<p>Use a <strong>two-sample t-test</strong> when the outcome is numeric
-and the grouping variable has <strong>exactly two</strong> levels, and
-the rows in the two groups are different units. H0: <em>the two means
-are equal.</em> The call is <code>t.test(y ~ group)</code>. The default
-is Welch. It does not assume the two groups have the same variance. That
-is the usual choice. <code>species</code> in <code>penguins</code> has
-three levels, so this test is legal only after you filter to the pair
-the hypothesis names and call <code>droplevels()</code>. Three or more
-groups belong to <code>aov()</code>, below.</p>
-<p><strong>Example 1.</strong> Automatic and manual cars are different
+<div id="independent-two-sample-t-test" class="section level3">
+<h3>Independent (two-sample) t-test</h3>
+<p>Use an <strong>independent t-test</strong> when the outcome is
+numeric and the grouping variable has <strong>exactly two</strong>
+levels, and the rows in the two groups are different units. H0: <em>the
+two means are equal.</em> The call is <code>t.test(y ~ group)</code>.
+The default is Welch. It does not assume the two groups have the same
+variance. That is the usual choice. <code>species</code> in
+<code>penguins</code> has three levels, so this test is legal only after
+you filter to the pair the hypothesis names and call
+<code>droplevels()</code>. Three or more groups belong to
+<code>aov()</code>, below.</p>
+<p><strong>Example 1.</strong> Field A and Field B hold different
+plants. H0: <em>mean height is the same in the two fields.</em></p>
+<pre><code class="language-r">fields &lt;- tibble(
+  field = rep(c(&quot;A&quot;, &quot;B&quot;), each = 6),
+  height = c(
+    1.40, 1.52, 1.47, 1.55, 1.43, 1.50,
+    1.72, 1.68, 1.80, 1.75, 1.66, 1.78
+  )
+)
+
+t.test(height ~ field, data = fields)</code></pre>
+<pre><code>## 
+##  Welch Two Sample t-test
+## 
+## data:  height by field
+## t = -7.8597, df = 9.9963, p-value = 1.377e-05
+## alternative hypothesis: true difference in means between group A and group B is not equal to 0
+## 95 percent confidence interval:
+##  -0.3251539 -0.1815128
+## sample estimates:
+## mean in group A mean in group B 
+##        1.478333        1.731667</code></pre>
+<p>Field A averages about 1.48 m and Field B about 1.73 m. The p-value
+is very small, so these data are evidence against equal means.</p>
+<p><strong>Example 2.</strong> Automatic and manual cars are different
 cars. The outcome is <code>mpg</code>, and <code>am</code> has two
 codes. H0: <em>mean <code>mpg</code> is the same for the two
 transmission codes.</em> Plot first.</p>
@@ -237,7 +295,7 @@ tt</code></pre>
 ## sample estimates:
 ## mean in group 0 mean in group 1 
 ##        17.14737        24.39231</code></pre>
-<p><strong>Example 2.</strong> Adelie and Gentoo are two species.
+<p><strong>Example 3.</strong> Adelie and Gentoo are two species.
 <code>species</code> also contains Chinstrap, so filter to the pair the
 hypothesis names and drop the unused level. H0: <em>mean bill length is
 the same for Adelie and Gentoo.</em></p>
@@ -271,17 +329,39 @@ installed.</p>
     pivot_longer(everything(), names_to = &quot;type&quot;, values_to = &quot;height&quot;) |&gt;
     t.test(height ~ type, data = _)
 }</code></pre>
-<div id="the-same-units-measured-twice" class="section level3">
-<h3>The same units measured twice</h3>
+<div id="paired-dependent-t-test" class="section level3">
+<h3>Paired (dependent) t-test</h3>
 <p>Use a <strong>paired t-test</strong> when each unit contributes two
-numbers, such as before and after, or two drugs on the same subject. H0:
-<em>the mean change is zero.</em> The call is
-<code>t.test(before, after, paired = TRUE)</code>. The pairing is the
-point. Dropping it treats the two columns as two unrelated groups and
-answers a different question. Pass the two measurements as two vectors.
-The formula form of <code>t.test()</code> does not accept
+numbers, such as the same plants before and after fertilizer, or the
+same subject under two drugs. H0: <em>the mean change is zero.</em> The
+call is <code>t.test(before, after, paired = TRUE)</code>. The pairing
+is the point. Dropping it treats the two columns as two unrelated groups
+and answers a different question. Pass the two measurements as two
+vectors. The formula form of <code>t.test()</code> does not accept
 <code>paired</code>.</p>
-<p><strong>Example 1.</strong> <code>sleep</code> records extra hours of
+<p><strong>Example 1.</strong> The same six plants are measured before
+fertilizer and again after. H0: <em>the mean change in height is
+zero.</em></p>
+<pre><code class="language-r">fert &lt;- tibble(
+  before = c(1.40, 1.52, 1.47, 1.55, 1.43, 1.50),
+  after = c(1.58, 1.66, 1.61, 1.74, 1.57, 1.69)
+)
+
+t.test(fert$before, fert$after, paired = TRUE)</code></pre>
+<pre><code>## 
+##  Paired t-test
+## 
+## data:  fert$before and fert$after
+## t = -15.495, df = 5, p-value = 2.033e-05
+## alternative hypothesis: true mean difference is not equal to 0
+## 95 percent confidence interval:
+##  -0.1904296 -0.1362370
+## sample estimates:
+## mean difference 
+##      -0.1633333</code></pre>
+<p>The mean of before minus after is about −0.16 m, so these plants are
+taller after fertilizer. The p-value is very small.</p>
+<p><strong>Example 2.</strong> <code>sleep</code> records extra hours of
 sleep for the same 10 people under two drugs. Each person contributes
 two numbers. H0: <em>the mean change in extra sleep is zero.</em></p>
 <pre><code class="language-r">tt_sleep &lt;- t.test(
@@ -301,7 +381,7 @@ tt_sleep</code></pre>
 ## sample estimates:
 ## mean difference 
 ##           -1.58</code></pre>
-<p><strong>Example 2.</strong> <code>shoes</code> in the
+<p><strong>Example 3.</strong> <code>shoes</code> in the
 <code>MASS</code> package records sole wear for materials A and B on the
 same 10 boys. H0: <em>the mean difference in wear is zero.</em></p>
 <pre><code class="language-r">tt_shoes &lt;- t.test(MASS::shoes$A, MASS::shoes$B, paired = TRUE)
@@ -552,21 +632,21 @@ anova(b1, b2)</code></pre>
 </thead>
 <tbody>
 <tr class="odd">
-<td>a mean versus a known number</td>
+<td>one group versus a known number (one-sample t-test)</td>
 <td>one numeric column</td>
-<td><code>t.test(x, mu = 20)</code></td>
-<td>the mean equals 20</td>
+<td><code>t.test(x, mu = 1.5)</code></td>
+<td>the mean equals 1.5</td>
 </tr>
 <tr class="even">
-<td>two group means, different units</td>
+<td>two unrelated groups (independent t-test)</td>
 <td>a number and a two-level group</td>
 <td><code>t.test(y ~ group)</code></td>
 <td>the two means are equal</td>
 </tr>
 <tr class="odd">
-<td>the same units measured twice</td>
+<td>the same units twice (paired t-test)</td>
 <td>two numeric columns, paired by row</td>
-<td><code>t.test(a, b, paired = TRUE)</code></td>
+<td><code>t.test(before, after, paired = TRUE)</code></td>
 <td>the mean change is 0</td>
 </tr>
 <tr class="even">

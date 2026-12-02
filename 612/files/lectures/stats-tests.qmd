@@ -56,11 +56,29 @@ data("case0201", package = "Sleuth3")
 
 `case0201` is wide: `Cross` and `Self` are two numeric columns. `t.test(Cross, Self)` is the two-vector form. The formula form needs a long table.
 
-### A mean versus a number you already had in mind
+A t-test is about a mean. There are three of them, and the pairing of the rows decides which one.
 
-Use a **one-sample t-test** when there is one numeric column and the claim names a specific mean. H0: *the mean equals that number.* The call is `t.test(x, mu = 20)`. The number in `mu` has to come from the hypothesis, not from the sample mean you just computed. "Is mean `mpg` equal to 20?" is this test. "Is mean `mpg` different for two transmissions?" is the next one.
+- **One-sample t-test.** Compare the mean of a single group with a known or hypothesized value. Example: is the average height of plants in one field different from a standard 1.5 m?
+- **Independent (two-sample) t-test.** Compare the means of two separate, unrelated groups. Example: plants in Field A versus different plants in Field B.
+- **Paired (dependent) t-test.** Compare two means from the same units at different times or under different conditions. Example: the same plants measured before and after fertilizer.
 
-**Example 1.** `mtcars` has one column of miles per gallon. The claim names 20 in advance. H0: *mean `mpg` is 20.*
+The plant numbers below are a small teaching table, written out so the shape of each test is visible. The later examples use `mtcars`, `penguins`, `iris`, `sleep`, and `shoes`.
+
+### One-sample t-test
+
+Use a **one-sample t-test** when there is one numeric column and the claim names a specific mean. H0: *the mean equals that number.* The call is `t.test(x, mu = 1.5)`. The number in `mu` has to come from the hypothesis, not from the sample mean you just computed. "Is mean height equal to 1.5 m?" is this test. "Is mean height different in Field A and Field B?" is the next one.
+
+**Example 1.** Eight plants in one field. The standard height, named in advance, is 1.5 m. H0: *mean height is 1.5.*
+
+```{r}
+#| label: chunk-plants-one
+plants <- c(1.42, 1.55, 1.61, 1.38, 1.70, 1.49, 1.58, 1.46)
+t.test(plants, mu = 1.5)
+```
+
+The mean is about 1.52 m. The interval covers 1.5, and the p-value is about 0.55, so these plants are a weak case against the standard height.
+
+**Example 2.** `mtcars` has one column of miles per gallon. The claim names 20 in advance. H0: *mean `mpg` is 20.*
 
 ```{r}
 #| label: chunk-one
@@ -70,7 +88,7 @@ tt_one
 
 The p-value is about 0.93. The mean of `mpg` is compatible with 20, so these data are a weak case against H0.
 
-**Example 2.** `iris` has one column of sepal length, in centimeters. The claim names 5.8 cm in advance. H0: *mean `Sepal.Length` is 5.8.*
+**Example 3.** `iris` has one column of sepal length, in centimeters. The claim names 5.8 cm in advance. H0: *mean `Sepal.Length` is 5.8.*
 
 ```{r}
 #| label: chunk-one-iris
@@ -78,11 +96,28 @@ tt_iris <- t.test(iris$Sepal.Length, mu = 5.8)
 tt_iris
 ```
 
-### Two group means, different units
+### Independent (two-sample) t-test
 
-Use a **two-sample t-test** when the outcome is numeric and the grouping variable has **exactly two** levels, and the rows in the two groups are different units. H0: *the two means are equal.* The call is `t.test(y ~ group)`. The default is Welch. It does not assume the two groups have the same variance. That is the usual choice. `species` in `penguins` has three levels, so this test is legal only after you filter to the pair the hypothesis names and call `droplevels()`. Three or more groups belong to `aov()`, below.
+Use an **independent t-test** when the outcome is numeric and the grouping variable has **exactly two** levels, and the rows in the two groups are different units. H0: *the two means are equal.* The call is `t.test(y ~ group)`. The default is Welch. It does not assume the two groups have the same variance. That is the usual choice. `species` in `penguins` has three levels, so this test is legal only after you filter to the pair the hypothesis names and call `droplevels()`. Three or more groups belong to `aov()`, below.
 
-**Example 1.** Automatic and manual cars are different cars. The outcome is `mpg`, and `am` has two codes. H0: *mean `mpg` is the same for the two transmission codes.* Plot first.
+**Example 1.** Field A and Field B hold different plants. H0: *mean height is the same in the two fields.*
+
+```{r}
+#| label: chunk-fields
+fields <- tibble(
+  field = rep(c("A", "B"), each = 6),
+  height = c(
+    1.40, 1.52, 1.47, 1.55, 1.43, 1.50,
+    1.72, 1.68, 1.80, 1.75, 1.66, 1.78
+  )
+)
+
+t.test(height ~ field, data = fields)
+```
+
+Field A averages about 1.48 m and Field B about 1.73 m. The p-value is very small, so these data are evidence against equal means.
+
+**Example 2.** Automatic and manual cars are different cars. The outcome is `mpg`, and `am` has two codes. H0: *mean `mpg` is the same for the two transmission codes.* Plot first.
 
 ```{r}
 #| label: chunk-3
@@ -97,7 +132,7 @@ tt <- t.test(mpg ~ factor(am), data = mtcars)
 tt
 ```
 
-**Example 2.** Adelie and Gentoo are two species. `species` also contains Chinstrap, so filter to the pair the hypothesis names and drop the unused level. H0: *mean bill length is the same for Adelie and Gentoo.*
+**Example 3.** Adelie and Gentoo are two species. `species` also contains Chinstrap, so filter to the pair the hypothesis names and drop the unused level. H0: *mean bill length is the same for Adelie and Gentoo.*
 
 ```{r}
 #| label: chunk-5
@@ -125,11 +160,25 @@ if (requireNamespace("Sleuth3", quietly = TRUE)) {
 }
 ```
 
-### The same units measured twice
+### Paired (dependent) t-test
 
-Use a **paired t-test** when each unit contributes two numbers, such as before and after, or two drugs on the same subject. H0: *the mean change is zero.* The call is `t.test(before, after, paired = TRUE)`. The pairing is the point. Dropping it treats the two columns as two unrelated groups and answers a different question. Pass the two measurements as two vectors. The formula form of `t.test()` does not accept `paired`.
+Use a **paired t-test** when each unit contributes two numbers, such as the same plants before and after fertilizer, or the same subject under two drugs. H0: *the mean change is zero.* The call is `t.test(before, after, paired = TRUE)`. The pairing is the point. Dropping it treats the two columns as two unrelated groups and answers a different question. Pass the two measurements as two vectors. The formula form of `t.test()` does not accept `paired`.
 
-**Example 1.** `sleep` records extra hours of sleep for the same 10 people under two drugs. Each person contributes two numbers. H0: *the mean change in extra sleep is zero.*
+**Example 1.** The same six plants are measured before fertilizer and again after. H0: *the mean change in height is zero.*
+
+```{r}
+#| label: chunk-fert
+fert <- tibble(
+  before = c(1.40, 1.52, 1.47, 1.55, 1.43, 1.50),
+  after = c(1.58, 1.66, 1.61, 1.74, 1.57, 1.69)
+)
+
+t.test(fert$before, fert$after, paired = TRUE)
+```
+
+The mean of before minus after is about −0.16 m, so these plants are taller after fertilizer. The p-value is very small.
+
+**Example 2.** `sleep` records extra hours of sleep for the same 10 people under two drugs. Each person contributes two numbers. H0: *the mean change in extra sleep is zero.*
 
 ```{r}
 #| label: chunk-paired
@@ -141,7 +190,7 @@ tt_sleep <- t.test(
 tt_sleep
 ```
 
-**Example 2.** `shoes` in the `MASS` package records sole wear for materials A and B on the same 10 boys. H0: *the mean difference in wear is zero.*
+**Example 3.** `shoes` in the `MASS` package records sole wear for materials A and B on the same 10 boys. H0: *the mean difference in wear is zero.*
 
 ```{r}
 #| label: chunk-shoes
@@ -284,9 +333,9 @@ anova(b1, b2)
 
 | The hypothesis is about | The data look like | The call | H0 in words |
 | --- | --- | --- | --- |
-| a mean versus a known number | one numeric column | `t.test(x, mu = 20)` | the mean equals 20 |
-| two group means, different units | a number and a two-level group | `t.test(y ~ group)` | the two means are equal |
-| the same units measured twice | two numeric columns, paired by row | `t.test(a, b, paired = TRUE)` | the mean change is 0 |
+| one group versus a known number (one-sample t-test) | one numeric column | `t.test(x, mu = 1.5)` | the mean equals 1.5 |
+| two unrelated groups (independent t-test) | a number and a two-level group | `t.test(y ~ group)` | the two means are equal |
+| the same units twice (paired t-test) | two numeric columns, paired by row | `t.test(before, after, paired = TRUE)` | the mean change is 0 |
 | three or more group means | a number and a factor with 3+ levels | `aov(y ~ group)` then `summary()` | all the means are equal |
 | two numeric variables moving together | two numeric columns | `cor.test(x, y)` | the correlation is 0 |
 | one or two proportions | counts of successes and sample sizes | `prop.test()` | the proportion equals the guess, or the two proportions are equal |
