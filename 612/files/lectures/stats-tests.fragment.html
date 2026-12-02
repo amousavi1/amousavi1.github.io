@@ -62,7 +62,15 @@ Example: the same plants measured before and after fertilizer.</li>
 <p>The plant numbers below are a small teaching table, written out so
 the shape of each test is visible. The later examples use
 <code>mtcars</code>, <code>penguins</code>, <code>iris</code>,
-<code>sleep</code>, and <code>shoes</code>.</p>
+<code>sleep</code>, and <code>shoes</code>. If the population standard
+deviation is already known, the mean test is a z-test, covered after the
+paired examples.</p>
+<p><a href="https://www.youtube.com/watch?v=pTmLQvMM-1M">Student’s
+t-test (Bozeman Science)</a> walks through these three t-tests. <a
+href="https://www.youtube.com/watch?v=zJ8e_wAWUzE&amp;t=681s">Hypothesis
+testing: z tests and t tests, one- and two-tailed (Organic Chemistry
+Tutor)</a> is the comparison with a z-test, including one-sided
+alternatives.</p>
 <div id="one-sample-t-test" class="section level3">
 <h3>One-sample t-test</h3>
 <p>Use a <strong>one-sample t-test</strong> when there is one numeric
@@ -285,6 +293,49 @@ tt_shoes</code></pre>
 ## mean difference 
 ##           -0.41</code></pre>
 </div>
+<div id="a-z-test" class="section level3">
+<h3>A z-test</h3>
+<p>A <strong>z-test</strong> for a mean uses the standard normal curve.
+It is the right test when the population standard deviation, σ, is known
+rather than estimated from the sample. For one group,</p>
+<p>z = (sample mean − μ0) / (σ / √n)</p>
+<p>A t-test is that same comparison when σ is unknown.
+<code>t.test()</code> puts the sample standard deviation in the
+denominator and uses a t distribution with n − 1 degrees of freedom.
+That is the call in the plant, <code>mtcars</code>, and
+<code>sleep</code> examples above. Use a z-test because σ is known, not
+because a p-value would look smaller.</p>
+<p>For a large sample the t curve sits close to the normal curve, so the
+two p-values nearly agree. The choice is still whether σ is known.</p>
+<p>A claim about a proportion, when the sample is large, is also read
+off a normal approximation. For one proportion, the chi-square statistic
+printed by <code>prop.test()</code> is the square of that z statistic.
+Plant height is not a proportion, so those eight numbers stay a t-test
+unless σ is given.</p>
+<p><strong>One-sided or two-sided.</strong> H0 does not change. The
+alternative does. The default in <code>t.test()</code> is two-sided: the
+mean differs from the claimed value, in either direction. If the
+hypothesis you wrote first says the mean is larger, or smaller, set
+<code>alternative = "greater"</code> or
+<code>alternative = "less"</code>. Choose that direction before you look
+at the data.</p>
+<p><strong>Example.</strong> The same eight plants, and H0 is still
+<em>mean height is 1.5 m</em>. This time the population standard
+deviation is known to be 0.10 m, so the test is a z-test. The two-sided
+p-value is the normal probability of a z at least this far from
+zero.</p>
+<pre class="r"><code>plants &lt;- c(1.42, 1.55, 1.61, 1.38, 1.70, 1.49, 1.58, 1.46)
+sigma &lt;- 0.10
+z &lt;- (mean(plants) - 1.5) / (sigma / sqrt(length(plants)))
+z</code></pre>
+<pre><code>## [1] 0.6717514</code></pre>
+<pre class="r"><code>2 * pnorm(-abs(z))</code></pre>
+<pre><code>## [1] 0.5017419</code></pre>
+<p>z is about 0.67 and the two-sided p-value is about 0.50. The t-test
+on the same plants, which estimated the standard deviation, had a
+p-value of about 0.55. Same conclusion: these plants are a weak case
+against a mean of 1.5 m.</p>
+</div>
 <div id="three-or-more-group-means" class="section level3">
 <h3>Three or more group means</h3>
 <p>Use <strong><code>aov()</code></strong> when the outcome is numeric
@@ -316,6 +367,11 @@ summary(fit_iris)</code></pre>
 ## Residuals   147  38.96   0.265                   
 ## ---
 ## Signif. codes:  0 &#39;***&#39; 0.001 &#39;**&#39; 0.01 &#39;*&#39; 0.05 &#39;.&#39; 0.1 &#39; &#39; 1</code></pre>
+<p><a href="https://www.youtube.com/watch?v=0EA5aPQpqYY">ANOVA using R
+(R Programming 101)</a> and <a
+href="https://www.youtube.com/watch?v=IkR3Rzrgiv4">ANOVA in R:
+<code>aov()</code> (Dr. Kidd)</a> run this same <code>aov()</code>
+summary.</p>
 </div>
 <div id="two-numeric-variables-moving-together" class="section level3">
 <h3>Two numeric variables moving together</h3>
@@ -448,6 +504,9 @@ chisq.test(table(peng_sex$species, peng_sex$sex))</code></pre>
 ## 
 ## data:  table(peng_sex$species, peng_sex$sex)
 ## X-squared = 0.048607, df = 2, p-value = 0.976</code></pre>
+<p><a href="https://www.youtube.com/watch?v=HKDqlYSLt68">Chi-square test
+(Organic Chemistry Tutor)</a> is a worked table of counts in this same
+form.</p>
 </div>
 <div id="whether-an-extra-predictor-helps" class="section level3">
 <h3>Whether an extra predictor helps</h3>
@@ -525,48 +584,55 @@ anova(b1, b2)</code></pre>
 <tbody>
 <tr class="odd">
 <td>one group versus a known number (one-sample t-test)</td>
-<td>one numeric column</td>
+<td>one numeric column, σ unknown</td>
 <td><code>t.test(x, mu = 1.5)</code></td>
 <td>the mean equals 1.5</td>
 </tr>
 <tr class="even">
+<td>one group versus a known number, and σ is known (z-test)</td>
+<td>one numeric column and a known population sd</td>
+<td><code>(mean(x) - mu) / (sigma / sqrt(n))</code>, then
+<code>pnorm()</code></td>
+<td>the mean equals that number</td>
+</tr>
+<tr class="odd">
 <td>two unrelated groups (independent t-test)</td>
 <td>a number and a two-level group</td>
 <td><code>t.test(y ~ group)</code></td>
 <td>the two means are equal</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>the same units twice (paired t-test)</td>
 <td>two numeric columns, paired by row</td>
 <td><code>t.test(before, after, paired = TRUE)</code></td>
 <td>the mean change is 0</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>three or more group means</td>
 <td>a number and a factor with 3+ levels</td>
 <td><code>aov(y ~ group)</code> then <code>summary()</code></td>
 <td>all the means are equal</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>two numeric variables moving together</td>
 <td>two numeric columns</td>
 <td><code>cor.test(x, y)</code></td>
 <td>the correlation is 0</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>one or two proportions</td>
 <td>counts of successes and sample sizes</td>
 <td><code>prop.test()</code></td>
 <td>the proportion equals the guess, or the two proportions are
 equal</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>two categorical variables</td>
 <td>a table of counts</td>
 <td><code>chisq.test(table)</code></td>
 <td>the two factors are independent</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>whether an extra predictor helps</td>
 <td>two nested <code>lm()</code> fits</td>
 <td><code>anova(small, big)</code></td>

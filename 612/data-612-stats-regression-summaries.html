@@ -111,7 +111,7 @@
                     <header>
                         <h1 id="page-title" class="page__title" itemprop="name">11.2 Statistics: Regression and Summaries</h1>
                     </header>
-                                                                                <section class="page__content" itemprop="text">
+                                                                                                    <section class="page__content" itemprop="text">
                         <p class="lecture-meta">
                             <a href="data-612.html">DATA 412/612</a> &middot; <a href="data-612-week-11.html">Week 11</a> &middot;
                             <a href="files/stats-regression-summaries.pdf" target="_blank" rel="noopener">PDF</a>
@@ -162,7 +162,10 @@ sections fit the line and then a curve.</p>
 <div id="a-linear-pattern" class="section level2">
 <h2>2. A linear pattern</h2>
 <p><code>lm(y ~ x1 + x2)</code> is ordinary least squares: a straight
-line (or a flat plane) that minimizes squared errors. Save the fit.</p>
+line (or a flat plane) that minimizes squared errors. Save the fit. <a
+href="https://www.youtube.com/watch?v=wsi0jg_gH28&amp;t=7s">Linear
+regression in R, step by step (StatQuest)</a> fits a line in R and reads
+the same summary.</p>
 <pre><code class="language-r">fit &lt;- lm(mpg ~ wt + hp, data = mtcars)</code></pre>
 <p>Four things you will actually use:</p>
 <pre><code class="language-r">summary(fit)</code></pre>
@@ -355,7 +358,9 @@ differ, not because a p-value looked nicer.</p>
 <div id="residual-plots" class="section level2">
 <h2>5. Residual plots</h2>
 <p>A residual is observed minus fitted. If the model is a good
-description, residuals look like unstructured noise around zero.</p>
+description, residuals look like unstructured noise around zero. <a
+href="https://www.youtube.com/watch?v=e1gYAnJQdhM">What is a residual
+plot? (Zach’s Math Zone)</a> is a short picture of that plot.</p>
 <pre><code class="language-r">plot(fit, which = 1)</code></pre>
 <p><img src="files/lectures/_figs/stats-regression-summaries/chunk-4-1.png" alt="" width="720" style="display: block; margin: auto;" /></p>
 <pre><code class="language-r">plot(fit, which = 2)</code></pre>
@@ -727,7 +732,7 @@ coefficient is larger in magnitude.</li>
         <div class="page__footer">
             <footer>
                 <div class="page__footer-copyright">&copy; 2026 Ahmad Mousavi</div>
-                <div class="page__footer-updated">Last updated: <time class="js-site-last-updated" datetime="2026-12-02T15:51:24-05:00">December 2, 2026, 3:51 PM EST</time></div>
+                <div class="page__footer-updated">Last updated: <time class="js-site-last-updated" datetime="2026-12-02T16:00:06-05:00">December 2, 2026, 4:00 PM EST</time></div>
             </footer>
         </div>
 

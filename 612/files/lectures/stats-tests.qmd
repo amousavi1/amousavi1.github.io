@@ -62,7 +62,9 @@ A t-test is about a mean. There are three of them, and the pairing of the rows d
 - **Independent (two-sample) t-test.** Compare the means of two separate, unrelated groups. Example: plants in Field A versus different plants in Field B.
 - **Paired (dependent) t-test.** Compare two means from the same units at different times or under different conditions. Example: the same plants measured before and after fertilizer.
 
-The plant numbers below are a small teaching table, written out so the shape of each test is visible. The later examples use `mtcars`, `penguins`, `iris`, `sleep`, and `shoes`.
+The plant numbers below are a small teaching table, written out so the shape of each test is visible. The later examples use `mtcars`, `penguins`, `iris`, `sleep`, and `shoes`. If the population standard deviation is already known, the mean test is a z-test, covered after the paired examples.
+
+[Student's t-test (Bozeman Science)](https://www.youtube.com/watch?v=pTmLQvMM-1M) walks through these three t-tests. [Hypothesis testing: z tests and t tests, one- and two-tailed (Organic Chemistry Tutor)](https://www.youtube.com/watch?v=zJ8e_wAWUzE&t=681s) is the comparison with a z-test, including one-sided alternatives.
 
 ### One-sample t-test
 
@@ -198,6 +200,33 @@ tt_shoes <- t.test(MASS::shoes$A, MASS::shoes$B, paired = TRUE)
 tt_shoes
 ```
 
+### A z-test
+
+A **z-test** for a mean uses the standard normal curve. It is the right test when the population standard deviation, σ, is known rather than estimated from the sample. For one group,
+
+z = (sample mean − μ0) / (σ / √n)
+
+A t-test is that same comparison when σ is unknown. `t.test()` puts the sample standard deviation in the denominator and uses a t distribution with n − 1 degrees of freedom. That is the call in the plant, `mtcars`, and `sleep` examples above. Use a z-test because σ is known, not because a p-value would look smaller.
+
+For a large sample the t curve sits close to the normal curve, so the two p-values nearly agree. The choice is still whether σ is known.
+
+A claim about a proportion, when the sample is large, is also read off a normal approximation. For one proportion, the chi-square statistic printed by `prop.test()` is the square of that z statistic. Plant height is not a proportion, so those eight numbers stay a t-test unless σ is given.
+
+**One-sided or two-sided.** H0 does not change. The alternative does. The default in `t.test()` is two-sided: the mean differs from the claimed value, in either direction. If the hypothesis you wrote first says the mean is larger, or smaller, set `alternative = "greater"` or `alternative = "less"`. Choose that direction before you look at the data.
+
+**Example.** The same eight plants, and H0 is still *mean height is 1.5 m*. This time the population standard deviation is known to be 0.10 m, so the test is a z-test. The two-sided p-value is the normal probability of a z at least this far from zero.
+
+```{r}
+#| label: chunk-z
+plants <- c(1.42, 1.55, 1.61, 1.38, 1.70, 1.49, 1.58, 1.46)
+sigma <- 0.10
+z <- (mean(plants) - 1.5) / (sigma / sqrt(length(plants)))
+z
+2 * pnorm(-abs(z))
+```
+
+z is about 0.67 and the two-sided p-value is about 0.50. The t-test on the same plants, which estimated the standard deviation, had a p-value of about 0.55. Same conclusion: these plants are a weak case against a mean of 1.5 m.
+
 ### Three or more group means
 
 Use **`aov()`** when the outcome is numeric and the factor has three or more levels. H0: *all of the means are equal.* The call is `aov(y ~ group)`, then `summary()`. A small p-value is evidence that the means are not all equal. It does not name which group differs from which. Running a two-sample t-test on every pair, then keeping the smallest p-value, is a different procedure and makes those p-values mean something else.
@@ -217,6 +246,8 @@ summary(fit_aov)
 fit_iris <- aov(Sepal.Length ~ Species, data = iris)
 summary(fit_iris)
 ```
+
+[ANOVA using R (R Programming 101)](https://www.youtube.com/watch?v=0EA5aPQpqYY) and [ANOVA in R: `aov()` (Dr. Kidd)](https://www.youtube.com/watch?v=IkR3Rzrgiv4) run this same `aov()` summary.
 
 ### Two numeric variables moving together
 
@@ -295,6 +326,8 @@ peng_sex <- penguins |>
 chisq.test(table(peng_sex$species, peng_sex$sex))
 ```
 
+[Chi-square test (Organic Chemistry Tutor)](https://www.youtube.com/watch?v=HKDqlYSLt68) is a worked table of counts in this same form.
+
 ### Whether an extra predictor helps
 
 Use **`anova()`** on two nested `lm()` fits when the smaller model is a special case of the larger one. H0: *the extra terms are zero.* The call is `anova(small, big)`. `aov()` is the fit for group means. `anova()` is the comparison of two models. The names are easy to swap, and they are not the same function. A single coefficient inside `summary(lm())` is its own test. That row asks whether that coefficient is zero, holding the other predictors fixed. Note 11.2 reads that output, including curves and predictors whose units are far apart.
@@ -333,7 +366,8 @@ anova(b1, b2)
 
 | The hypothesis is about | The data look like | The call | H0 in words |
 | --- | --- | --- | --- |
-| one group versus a known number (one-sample t-test) | one numeric column | `t.test(x, mu = 1.5)` | the mean equals 1.5 |
+| one group versus a known number (one-sample t-test) | one numeric column, σ unknown | `t.test(x, mu = 1.5)` | the mean equals 1.5 |
+| one group versus a known number, and σ is known (z-test) | one numeric column and a known population sd | `(mean(x) - mu) / (sigma / sqrt(n))`, then `pnorm()` | the mean equals that number |
 | two unrelated groups (independent t-test) | a number and a two-level group | `t.test(y ~ group)` | the two means are equal |
 | the same units twice (paired t-test) | two numeric columns, paired by row | `t.test(before, after, paired = TRUE)` | the mean change is 0 |
 | three or more group means | a number and a factor with 3+ levels | `aov(y ~ group)` then `summary()` | all the means are equal |

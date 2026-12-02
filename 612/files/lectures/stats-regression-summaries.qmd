@@ -61,7 +61,7 @@ Miles per gallon falls quickly at low horsepower and then flattens. A single str
 
 ## 2. A linear pattern
 
-`lm(y ~ x1 + x2)` is ordinary least squares: a straight line (or a flat plane) that minimizes squared errors. Save the fit.
+`lm(y ~ x1 + x2)` is ordinary least squares: a straight line (or a flat plane) that minimizes squared errors. Save the fit. [Linear regression in R, step by step (StatQuest)](https://www.youtube.com/watch?v=wsi0jg_gH28&t=7s) fits a line in R and reads the same summary.
 
 ```{r}
 #| label: chunk-fit
@@ -173,7 +173,7 @@ Do this before you compare magnitudes. Do it because the units differ, not becau
 
 ## 5. Residual plots
 
-A residual is observed minus fitted. If the model is a good description, residuals look like unstructured noise around zero.
+A residual is observed minus fitted. If the model is a good description, residuals look like unstructured noise around zero. [What is a residual plot? (Zach's Math Zone)](https://www.youtube.com/watch?v=e1gYAnJQdhM) is a short picture of that plot.
 
 ```{r}
 #| label: chunk-4
