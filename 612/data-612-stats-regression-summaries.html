@@ -3,7 +3,7 @@
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <title>11.2 Statistics: Regression and Summaries - DATA 412/612 - Ahmad Mousavi</title>
+        <title>11.1 A path for a new dataset - DATA 412/612 - Ahmad Mousavi</title>
         <link rel="icon" href="../website-only/favicon.ico?v=3" sizes="any" />
         <link rel="icon" type="image/png" sizes="32x32" href="../website-only/assets/images/favicon-32.png?v=3" />
         <link rel="apple-touch-icon" href="../website-only/assets/images/apple-touch-icon.png?v=3" />
@@ -109,65 +109,248 @@
             <article class="page" itemscope itemtype="https://schema.org/LearningResource">
                 <div class="page__inner-wrap">
                     <header>
-                        <h1 id="page-title" class="page__title" itemprop="name">11.2 Statistics: Regression and Summaries</h1>
+                        <h1 id="page-title" class="page__title" itemprop="name">11.1 A path for a new dataset</h1>
                     </header>
-                                                                                                                        <section class="page__content" itemprop="text">
+                                                                                                                                            <section class="page__content" itemprop="text">
                         <p class="lecture-meta">
                             <a href="data-612.html">DATA 412/612</a> &middot; <a href="data-612-week-11.html">Week 11</a> &middot;
                             <a href="files/stats-regression-summaries.pdf" target="_blank" rel="noopener">PDF</a>
                          &middot; <a href="files/lectures/stats-regression-summaries.qmd">Source (.qmd)</a></p>
-<p>Plot the pattern first. Fit a line when the cloud is straight, a
-spline when it bends, and put predictors on a common scale before you
-compare their coefficients.</p>
-<div id="find-the-pattern-on-a-plot" class="section level2">
-<h2>1. Find the pattern on a plot</h2>
-<p>A model is a sentence about a pattern you have already seen. Start
-with the scatter.</p>
+<p>Use this note as the checklist for a project. The question is: you
+have a new table, and you may end up fitting a model. Do the steps in
+order. <a href="data-612-eda-strategy.html">6.3 Exploratory data
+analysis</a> is the longer version of the looking. <a
+href="data-612-stats-tests.html">11.2 Comparisons: tests</a> is the
+catalog for a question that is a comparison of means, a proportion, or a
+table of counts, rather than a model of a numeric outcome.</p>
+<p>The running example is <code>mtcars</code>. <code>mpg</code> is miles
+per gallon, <code>wt</code> is weight in thousands of pounds,
+<code>disp</code> is engine size, <code>hp</code> is horsepower, and
+<code>am</code> is the transmission (0 automatic, 1 manual).</p>
+<div id="review-what-week-6-already-did" class="section level2">
+<h2>1. Review what Week 6 already did</h2>
+<p>Once the file is in and the types look right, look before you model.
+Week 6 uses <code>diamonds</code> for the full set of plots. The order
+is the same on any table:</p>
+<ol style="list-style-type: decimal">
+<li>one variable at a time: type, range, a bar or a histogram, and the
+count of missing values</li>
+<li>every pair that might matter: a scatter, a boxplot, or a table of
+counts</li>
+<li>a third variable, as color or as facets</li>
+<li>missingness and points that sit off the pattern</li>
+</ol>
+<p>Name the pattern before you fit anything: straight, bent, grouped, or
+no pattern. Do not delete an odd point until you know whether it is a
+data error or a real case. The mosaic plots and the import details stay
+in note 6.3.</p>
+<p>On <code>mtcars</code>, do that pass for the columns a fuel-economy
+question might use. There are no missing values.</p>
 <pre><code class="language-r">library(tidyverse)
-library(palmerpenguins)
 
-ggplot(mtcars, aes(x = wt, y = mpg)) +
+summary(mtcars[c(&quot;mpg&quot;, &quot;wt&quot;, &quot;disp&quot;, &quot;hp&quot;)])</code></pre>
+<pre><code>##       mpg              wt             disp             hp       
+##  Min.   :10.40   Min.   :1.513   Min.   : 71.1   Min.   : 52.0  
+##  1st Qu.:15.43   1st Qu.:2.581   1st Qu.:120.8   1st Qu.: 96.5  
+##  Median :19.20   Median :3.325   Median :196.3   Median :123.0  
+##  Mean   :20.09   Mean   :3.217   Mean   :230.7   Mean   :146.7  
+##  3rd Qu.:22.80   3rd Qu.:3.610   3rd Qu.:326.0   3rd Qu.:180.0  
+##  Max.   :33.90   Max.   :5.424   Max.   :472.0   Max.   :335.0</code></pre>
+<p><code>mpg</code> against <code>wt</code> is a straight downward tilt.
+<code>mpg</code> against <code>hp</code> falls quickly and then
+flattens. Those two pictures decide the models later: a line in weight,
+a curve in horsepower.</p>
+<pre><code class="language-r">ggplot(mtcars, aes(x = wt, y = mpg)) +
   geom_point() +
   geom_smooth(method = lm, se = FALSE) +
   theme_bw()</code></pre>
 <p><img src="files/lectures/_figs/stats-regression-summaries/chunk-1-1.png" alt="" width="720" style="display: block; margin: auto;" /></p>
-<p><code>wt</code> is weight in thousands of pounds. <code>hp</code> is
-horsepower. <code>mpg</code> is miles per gallon. All three are in
-<code>mtcars</code>, which is built in. <code>palmerpenguins</code> is
-the other table this note uses. If <code>Sleuth3</code> is installed you
-can load a Sleuth regression table the same way as in 11.1. The examples
-below stay on <code>mtcars</code> and <code>penguins</code> so they run
-without extra files.</p>
-<p>Ask four questions of the cloud:</p>
-<ul>
-<li>Is the cloud a straight tilt, or does it bend?</li>
-<li>Is the vertical spread about the same all the way across, or does it
-fan out?</li>
-<li>Are there separate clumps (a group hiding inside the scatter)?</li>
-<li>Are a few points doing all the work?</li>
-</ul>
-<p><code>geom_smooth()</code> with no <code>method</code> draws a curve
-through the cloud. Use that as a picture of the pattern. The reported
-model comes after you decide whether a line is enough.</p>
 <pre><code class="language-r">ggplot(mtcars, aes(x = hp, y = mpg)) +
   geom_point() +
   geom_smooth(se = FALSE) +
   theme_bw()</code></pre>
 <p><img src="files/lectures/_figs/stats-regression-summaries/chunk-pattern-1.png" alt="" width="720" style="display: block; margin: auto;" /></p>
-<p>Miles per gallon falls quickly at low horsepower and then flattens. A
-single straight line is a rough summary of that cloud. The next two
-sections fit the line and then a curve.</p>
-<hr />
+<p><code>geom_smooth()</code> with no <code>method</code> is a loess
+curve. Use it to see a bend. The model you report comes after that
+picture.</p>
+<p>A third variable: transmission, as color on the weight plot. The
+manual cars sit toward the light end of the cloud.</p>
+<pre><code class="language-r">ggplot(mtcars, aes(x = wt, y = mpg, color = factor(am))) +
+  geom_point() +
+  theme_bw()</code></pre>
+<p><img src="files/lectures/_figs/stats-regression-summaries/chunk-third-1.png" alt="" width="720" style="display: block; margin: auto;" /></p>
 </div>
-<div id="a-linear-pattern" class="section level2">
-<h2>2. A linear pattern</h2>
-<p><code>lm(y ~ x1 + x2)</code> is ordinary least squares: a straight
-line (or a flat plane) that minimizes squared errors. Save the fit. <a
+<div id="name-the-outcome" class="section level2">
+<h2>2. Name the outcome</h2>
+<p>A model needs one column as the outcome and a short list of
+candidates. Here the outcome is <code>mpg</code>. The candidates, from
+the question “what goes with fuel economy in this table,” are
+<code>wt</code>, <code>disp</code>, <code>hp</code>, and
+<code>am</code>. A column that you cannot explain in that sentence does
+not enter the list.</p>
+</div>
+<div id="choose-the-predictors" class="section level2">
+<h2>3. Choose the predictors</h2>
+<p>Several candidates can tell the same story. Variable selection, in
+this course, is three decisions.</p>
+<ol style="list-style-type: decimal">
+<li>Start from the question. A column is a candidate because it belongs
+in the sentence you want to write.</li>
+<li>Among the numeric candidates, look for redundancy. Two columns that
+move together are two measurements of one thing. Keep the one that
+matches the question.</li>
+<li>After a first fit, ask whether one extra candidate still helps. That
+is <code>anova()</code> on two nested models.</li>
+</ol>
+<p><code>cor()</code> is the redundancy check. It is correlation among
+the candidates, not a test yet.</p>
+<pre><code class="language-r">round(cor(mtcars[c(&quot;wt&quot;, &quot;disp&quot;, &quot;hp&quot;)]), 2)</code></pre>
+<pre><code>##        wt disp   hp
+## wt   1.00 0.89 0.66
+## disp 0.89 1.00 0.79
+## hp   0.66 0.79 1.00</code></pre>
+<p>Weight and engine size move together (correlation about 0.89). Both
+say “this car is large.” Horsepower moves with them too, but less
+tightly with weight (about 0.66). Keep <code>wt</code> for size, because
+the question can be stated in pounds. Leave <code>disp</code> out.
+Keeping both would split one size story across two coefficients.</p>
+<p>The nested comparison is the second check. The smaller model is a
+special case of the larger one. H0: <em>the extra term is zero.</em></p>
+<pre><code class="language-r">anova(
+  lm(mpg ~ wt, data = mtcars),
+  lm(mpg ~ wt + disp, data = mtcars)
+)</code></pre>
+<pre><code>## Analysis of Variance Table
+## 
+## Model 1: mpg ~ wt
+## Model 2: mpg ~ wt + disp
+##   Res.Df    RSS Df Sum of Sq      F  Pr(&gt;F)  
+## 1     30 278.32                              
+## 2     29 246.68  1    31.639 3.7195 0.06362 .
+## ---
+## Signif. codes:  0 &#39;***&#39; 0.001 &#39;**&#39; 0.01 &#39;*&#39; 0.05 &#39;.&#39; 0.1 &#39; &#39; 1</code></pre>
+<p>Once weight is in the model, engine size does not clearly help (p
+about 0.06). Horsepower does:</p>
+<pre><code class="language-r">anova(
+  lm(mpg ~ wt, data = mtcars),
+  lm(mpg ~ wt + hp, data = mtcars)
+)</code></pre>
+<pre><code>## Analysis of Variance Table
+## 
+## Model 1: mpg ~ wt
+## Model 2: mpg ~ wt + hp
+##   Res.Df    RSS Df Sum of Sq      F   Pr(&gt;F)   
+## 1     30 278.32                                
+## 2     29 195.05  1    83.274 12.381 0.001451 **
+## ---
+## Signif. codes:  0 &#39;***&#39; 0.001 &#39;**&#39; 0.01 &#39;*&#39; 0.05 &#39;.&#39; 0.1 &#39; &#39; 1</code></pre>
+<p>p is about 0.001. The candidates that remain are <code>wt</code> and
+<code>hp</code>.</p>
+<p>Transmission is a useful caution. <code>mpg</code> and
+<code>am</code> move together (correlation about 0.60), and the colored
+scatter shows a difference. After weight is in the model, transmission
+adds nothing:</p>
+<pre><code class="language-r">anova(
+  lm(mpg ~ wt, data = mtcars),
+  lm(mpg ~ wt + factor(am), data = mtcars)
+)</code></pre>
+<pre><code>## Analysis of Variance Table
+## 
+## Model 1: mpg ~ wt
+## Model 2: mpg ~ wt + factor(am)
+##   Res.Df    RSS Df Sum of Sq     F Pr(&gt;F)
+## 1     30 278.32                          
+## 2     29 278.32  1 0.0022403 2e-04 0.9879</code></pre>
+<p>p is about 0.99. The manual cars in this table are mostly the light
+cars, so the transmission gap was a weight gap. A column can look
+important alone and still be redundant once the right predictor is
+present.</p>
+<p>Stepwise regression and AIC are automatic searches: the function
+tries adding and dropping columns to improve a score. Leave them out of
+the project. They follow this sample, and they hide the question you
+started with. The selection here is the question, the correlations, and
+one nested comparison.</p>
+</div>
+<div id="predictors-on-different-scales" class="section level2">
+<h2>4. Predictors on different scales</h2>
+<p><code>wt</code> runs from about 1.5 to about 5.4. <code>hp</code>
+runs from about 50 to about 340. This is a different problem from
+redundancy. Both columns stay. Their raw coefficients are just in
+different units:</p>
+<ul>
+<li>the <code>wt</code> coefficient is the change in <code>mpg</code>
+for <strong>one thousand pounds</strong></li>
+<li>the <code>hp</code> coefficient is the change in <code>mpg</code>
+for <strong>one horsepower</strong></li>
+</ul>
+<p>One horsepower is a tiny step next to a thousand pounds, so the
+<code>hp</code> coefficient looks close to zero even when horsepower
+matters. Ranking the raw coefficients, or comparing their p-values to
+decide which variable is “more important,” misreads the units.</p>
+<p>Three honest ways to talk about them:</p>
+<ol style="list-style-type: decimal">
+<li><strong>Say the unit.</strong> “About −3.9 mpg per thousand pounds,
+holding horsepower fixed. About −0.03 mpg per horsepower, holding weight
+fixed.” You can also rescale a predictor so one unit is a step you care
+about: <code>I(hp / 10)</code> makes the coefficient “per 10
+horsepower.”</li>
+<li><strong>Standardize, then compare.</strong> Subtract the mean and
+divide by the standard deviation. Each coefficient is then the change in
+<code>mpg</code> for a one-standard-deviation step in that
+predictor.</li>
+</ol>
+<pre><code class="language-r">mt_z &lt;- mtcars |&gt;
+  mutate(
+    wt_z = scale(wt)[, 1],
+    hp_z = scale(hp)[, 1]
+  )
+
+fit_raw &lt;- lm(mpg ~ wt + hp, data = mt_z)
+fit_z &lt;- lm(mpg ~ wt_z + hp_z, data = mt_z)
+broom::tidy(fit_raw)</code></pre>
+<pre><code>## # A tibble: 3 × 5
+##   term        estimate std.error statistic  p.value
+##   &lt;chr&gt;          &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;    &lt;dbl&gt;
+## 1 (Intercept)  37.2      1.60        23.3  2.57e-20
+## 2 wt           -3.88     0.633       -6.13 1.12e- 6
+## 3 hp           -0.0318   0.00903     -3.52 1.45e- 3</code></pre>
+<pre><code class="language-r">broom::tidy(fit_z)</code></pre>
+<pre><code>## # A tibble: 3 × 5
+##   term        estimate std.error statistic  p.value
+##   &lt;chr&gt;          &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;    &lt;dbl&gt;
+## 1 (Intercept)    20.1      0.458     43.8  4.69e-28
+## 2 wt_z           -3.79     0.619     -6.13 1.12e- 6
+## 3 hp_z           -2.18     0.619     -3.52 1.45e- 3</code></pre>
+<p>Read the two tables together. The estimates change. The p-values for
+<code>wt</code> and <code>hp</code> do not. Standardizing multiplies a
+coefficient and its standard error by the same factor, so the test of
+“this coefficient is zero” is the same test as before.</p>
+<p>The raw estimates are about −3.88 mpg per thousand pounds and about
+−0.032 mpg per horsepower. The standardized estimates are about −3.79
+and −2.18, both in mpg per standard deviation. Weight has the larger
+partial association. That is a comparison of association size. It is not
+a causal ranking.</p>
+<p>The intercept in <code>fit_z</code> is the fitted <code>mpg</code>
+when weight and horsepower are at their means. The fitted values of
+<code>fit_raw</code> and <code>fit_z</code> match. The plane is the same
+plane.</p>
+<ol start="3" style="list-style-type: decimal">
+<li><strong>When the outcome itself spans orders of magnitude</strong>
+(prices, counts, areas), a log of <code>y</code> is often the right
+scale. That is about the shape of the outcome. Section 6 shows
+<code>log(mpg)</code> when the residual spread fans out.</li>
+</ol>
+<p>Standardize when you want to compare predictors. Do it because the
+units differ.</p>
+</div>
+<div id="fit-the-line" class="section level2">
+<h2>5. Fit the line</h2>
+<p><code>lm(y ~ x1 + x2)</code> is ordinary least squares: a plane that
+minimizes squared errors. <a
 href="https://www.youtube.com/watch?v=wsi0jg_gH28&amp;t=7s">Linear
-regression in R, step by step (StatQuest)</a> fits a line in R and reads
-the same summary.</p>
+regression in R, step by step (StatQuest)</a> reads the same
+summary.</p>
 <pre><code class="language-r">fit &lt;- lm(mpg ~ wt + hp, data = mtcars)</code></pre>
-<p>Four things you will actually use:</p>
 <pre><code class="language-r">summary(fit)</code></pre>
 <pre><code>## 
 ## Call:
@@ -203,160 +386,32 @@ the same summary.</p>
 ## 1 (Intercept)  37.2      1.60        23.3  2.57e-20  34.0      40.5   
 ## 2 wt           -3.88     0.633       -6.13 1.12e- 6  -5.17     -2.58  
 ## 3 hp           -0.0318   0.00903     -3.52 1.45e- 3  -0.0502   -0.0133</code></pre>
-<p><code>summary()</code> is the printed report: coefficients, standard
-errors, t statistics, p-values, and R-squared. <code>coef()</code> is
-just the estimates. <code>confint()</code> is the interval for each
-coefficient. <code>broom::tidy()</code> puts the same numbers in a
-tibble you can pipe.</p>
 <p>Install <code>broom</code> once in the console if it is missing. Do
 not put <code>install.packages()</code> in the Quarto file.</p>
-<p>Read one coefficient in words. For <code>mpg ~ wt + hp</code>, the
-<code>wt</code> number is the change in fitted <code>mpg</code>
-associated with one extra thousand pounds of weight, <strong>holding
-<code>hp</code> fixed</strong>. The p-value on that row is evidence
-against “this coefficient is zero.” It is the same kind of p-value as in
-note 11.1: surprise under that H0, not a quality stamp for the whole
-model, and not the size of the effect. The size is the coefficient
-itself, and the interval around it.</p>
+<p>Read one row in three numbers.</p>
+<ul>
+<li>The <strong>estimate</strong> is the size, in the unit of that
+predictor. The <code>wt</code> number is the change in fitted
+<code>mpg</code> for one extra thousand pounds, holding <code>hp</code>
+fixed.</li>
+<li>The <strong>interval</strong> is the range of coefficients still
+compatible with this table.</li>
+<li>The <strong>p-value</strong> is the surprise under H0: <em>this
+coefficient is zero.</em> A small p-value is evidence against that
+claim. It is not the probability that the claim is true, and it is not
+the size of the effect. A large p-value is a weak case against H0. It
+does not prove the coefficient is zero.</li>
+</ul>
 <p>R-squared is the share of variance in <code>mpg</code> that this
 plane lines up with. A high R-squared with a bent residual plot is still
-a bad description. The residual plot is in section 5.</p>
-<hr />
-</div>
-<div id="a-nonlinear-pattern-splines" class="section level2">
-<h2>3. A nonlinear pattern: splines</h2>
-<p>When the scatter bends, a line leaves a systematic curve in the
-residuals. A spline is a curve built from polynomial pieces that meet
-smoothly. It stays inside <code>lm()</code>, so the summaries from
-section 2 still work.</p>
-<p><code>splines::ns(x, df = 3)</code> builds a natural spline of
-<code>x</code> with 3 degrees of freedom. More degrees of freedom allow
-more bends. Start at 3 or 4. Add a degree of freedom only when the
-residual plot still shows a bend.</p>
-<pre><code class="language-r">fit_line &lt;- lm(mpg ~ hp, data = mtcars)
-fit_spline &lt;- lm(mpg ~ splines::ns(hp, df = 3), data = mtcars)</code></pre>
-<p>Draw both on the same scatter. The grey line is the linear fit. The
-blue curve is the spline.</p>
-<pre><code class="language-r">ggplot(mtcars, aes(x = hp, y = mpg)) +
-  geom_point() +
-  geom_smooth(method = lm, se = FALSE, color = &quot;grey40&quot;) +
-  geom_smooth(
-    method = lm,
-    formula = y ~ splines::ns(x, df = 3),
-    se = FALSE,
-    color = &quot;steelblue&quot;
-  ) +
-  theme_bw()</code></pre>
-<p><img src="files/lectures/_figs/stats-regression-summaries/chunk-spline-plot-1.png" alt="" width="720" style="display: block; margin: auto;" /></p>
-<p>The line is nested in the spline (a straight line is a spline that
-was not allowed to bend). <code>anova()</code> asks whether the extra
-bend is supported. H0: <em>a straight line in <code>hp</code> is enough
-for <code>mpg</code>.</em></p>
-<pre><code class="language-r">anova(fit_line, fit_spline)</code></pre>
-<pre><code>## Analysis of Variance Table
-## 
-## Model 1: mpg ~ hp
-## Model 2: mpg ~ splines::ns(hp, df = 3)
-##   Res.Df    RSS Df Sum of Sq     F    Pr(&gt;F)    
-## 1     30 447.67                                 
-## 2     28 269.05  2    178.63 9.295 0.0008019 ***
-## ---
-## Signif. codes:  0 &#39;***&#39; 0.001 &#39;**&#39; 0.01 &#39;*&#39; 0.05 &#39;.&#39; 0.1 &#39; &#39; 1</code></pre>
-<p>A small p-value here is evidence that the bend is real in this table.
-It is not a reason to keep raising <code>df</code> until the p-value
-shrinks. Check the residuals of <code>fit_spline</code> (section 5). If
-they are a flat cloud, stop.</p>
-<p><code>splines::bs()</code> is the other base-R spline (a B-spline).
-<code>ns()</code> is the one to reach for first: it is linear beyond the
-outer data points, so the ends do not swing as hard. Either one is a
-formula term, not a separate modeling function.</p>
-<p>The smooth drawn by <code>geom_smooth()</code> with no method is a
-loess curve. It is a good way to <em>see</em> a bend. Report
-<code>lm()</code> with <code>ns()</code> when you need coefficients, a
-comparison, and a p-value.</p>
-<hr />
-</div>
-<div id="predictors-on-completely-different-scales"
-class="section level2">
-<h2>4. Predictors on completely different scales</h2>
-<p><code>wt</code> in this table runs from about 1.5 to about 5.4.
-<code>hp</code> runs from about 50 to about 340. In
-<code>mpg ~ wt + hp</code> the two coefficients are not in the same
-currency:</p>
-<ul>
-<li>the <code>wt</code> coefficient is the change in <code>mpg</code>
-for <strong>one thousand pounds</strong></li>
-<li>the <code>hp</code> coefficient is the change in <code>mpg</code>
-for <strong>one horsepower</strong></li>
-</ul>
-<p>One horsepower is a tiny step next to a thousand pounds, so the
-<code>hp</code> coefficient looks close to zero even when horsepower
-matters. Ranking the raw coefficients, or comparing their p-values to
-decide which variable is “more important,” misreads the units.</p>
-<p>Three honest ways to talk about them:</p>
-<ol style="list-style-type: decimal">
-<li><strong>Say the unit.</strong> “About −3.9 mpg per thousand pounds,
-holding horsepower fixed. About −0.03 mpg per horsepower, holding weight
-fixed.” You can also rescale a predictor so one unit is a step you care
-about: <code>I(hp / 10)</code> makes the coefficient “per 10
-horsepower.”</li>
-<li><strong>Standardize, then compare.</strong> Subtract the mean and
-divide by the standard deviation. Each coefficient is then the change in
-<code>mpg</code> for a one-standard-deviation step in that predictor.
-Those steps are comparable.</li>
-</ol>
-<pre><code class="language-r">mt_z &lt;- mtcars |&gt;
-  mutate(
-    wt_z = scale(wt)[, 1],
-    hp_z = scale(hp)[, 1]
-  )
-
-fit_raw &lt;- lm(mpg ~ wt + hp, data = mt_z)
-fit_z &lt;- lm(mpg ~ wt_z + hp_z, data = mt_z)
-broom::tidy(fit_raw)</code></pre>
-<pre><code>## # A tibble: 3 × 5
-##   term        estimate std.error statistic  p.value
-##   &lt;chr&gt;          &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;    &lt;dbl&gt;
-## 1 (Intercept)  37.2      1.60        23.3  2.57e-20
-## 2 wt           -3.88     0.633       -6.13 1.12e- 6
-## 3 hp           -0.0318   0.00903     -3.52 1.45e- 3</code></pre>
-<pre><code class="language-r">broom::tidy(fit_z)</code></pre>
-<pre><code>## # A tibble: 3 × 5
-##   term        estimate std.error statistic  p.value
-##   &lt;chr&gt;          &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;    &lt;dbl&gt;
-## 1 (Intercept)    20.1      0.458     43.8  4.69e-28
-## 2 wt_z           -3.79     0.619     -6.13 1.12e- 6
-## 3 hp_z           -2.18     0.619     -3.52 1.45e- 3</code></pre>
-<p>Read the two tables above together. The estimates change. The
-p-values for <code>wt</code> and <code>hp</code> do not. Standardizing
-multiplies a coefficient and its standard error by the same factor, so
-the test of “this coefficient is zero” is the same test as before.</p>
-<p>What changes is the unit, and that unit is what makes a comparison
-fair. The raw estimates are about −3.88 mpg per thousand pounds and
-about −0.032 mpg per horsepower. The standardized estimates are about
-−3.79 and about −2.18, both in mpg per standard deviation. Weight has
-the larger partial association: a one-standard-deviation step in weight
-lines up with a bigger change in <code>mpg</code> than a
-one-standard-deviation step in horsepower, holding the other predictor
-fixed. That is a comparison of association size. It is not a causal
-ranking, and the p-values were never the way to make it.</p>
-<p>The intercept in <code>fit_z</code> is the fitted <code>mpg</code>
-when weight and horsepower are at their means. The fitted values of
-<code>fit_raw</code> and <code>fit_z</code> match. The plane is the same
-plane.</p>
-<ol start="3" style="list-style-type: decimal">
-<li><strong>When the outcome itself spans orders of magnitude</strong>
-(prices, counts, areas), a log of <code>y</code> is often the right
-scale. That is about the shape of the outcome, not about comparing
-predictors. Section 5 shows <code>log(mpg)</code> as the response when
-the residual spread fans out.</li>
-</ol>
-<p>Do this before you compare magnitudes. Do it because the units
-differ, not because a p-value looked nicer.</p>
-<hr />
+a bad description.</p>
+<p>Note 11.2 uses the same three numbers for a comparison of groups. The
+hypothesis procedure there (write H0, plot, then test) is the one to
+follow when the project question is a comparison rather than this
+line.</p>
 </div>
 <div id="residual-plots" class="section level2">
-<h2>5. Residual plots</h2>
+<h2>6. Residual plots</h2>
 <p>A residual is observed minus fitted. If the model is a good
 description, residuals look like unstructured noise around zero. <a
 href="https://www.youtube.com/watch?v=e1gYAnJQdhM">What is a residual
@@ -368,8 +423,7 @@ plot? (Zach’s Math Zone)</a> is a short picture of that plot.</p>
 <p><code>which = 1</code> is residuals versus fitted.
 <code>which = 2</code> is the normal QQ plot. <a
 href="https://www.youtube.com/watch?v=okjYjClSjOg">Quantile-quantile
-plots, clearly explained (StatQuest)</a> is that second plot. The ggplot
-version of the first one:</p>
+plots, clearly explained (StatQuest)</a> is that second plot.</p>
 <pre><code class="language-r">aug &lt;- broom::augment(fit)
 
 ggplot(aug, aes(x = .fitted, y = .resid)) +
@@ -378,271 +432,74 @@ ggplot(aug, aes(x = .fitted, y = .resid)) +
   geom_smooth(se = FALSE) +
   theme_bw()</code></pre>
 <p><img src="files/lectures/_figs/stats-regression-summaries/chunk-5-1.png" alt="" width="720" style="display: block; margin: auto;" /></p>
-<p>If the residual cloud <strong>fans out</strong> (small spread on the
-left, wide on the right), the variance is not constant. A transform of
-the response is the first thing to try, often <code>log(y)</code>:</p>
+<p>If the residual cloud <strong>fans out</strong>, try a transform of
+the response, often <code>log(y)</code>, and look again:</p>
 <pre><code class="language-r">fit_log &lt;- lm(log(mpg) ~ wt + hp, data = mtcars)
 plot(fit_log, which = 1)</code></pre>
 <p><img src="files/lectures/_figs/stats-regression-summaries/chunk-6-1.png" alt="" width="720" style="display: block; margin: auto;" /></p>
-<p>Refit, then look at the residual plot again. A curve left in the
-residuals is a reason to try the spline from section 3. A fan is a
-reason to try a transform. A p-value is neither of those reasons.</p>
-<p>The same residual plot for the spline:</p>
+<p>A curve left in the residuals is a reason to try the spline in
+section 7. A fan is a reason to try a transform.</p>
+</div>
+<div id="a-bend-splines" class="section level2">
+<h2>7. A bend: splines</h2>
+<p>The horsepower scatter bends, so a line in <code>hp</code> alone
+leaves a curve behind. A spline is a curve built from polynomial pieces
+that meet smoothly. It stays inside <code>lm()</code>.</p>
+<p><code>splines::ns(x, df = 3)</code> builds a natural spline with 3
+degrees of freedom. More degrees of freedom allow more bends. Start at 3
+or 4. Add a degree of freedom only when the residual plot still shows a
+bend.</p>
+<pre><code class="language-r">fit_line &lt;- lm(mpg ~ hp, data = mtcars)
+fit_spline &lt;- lm(mpg ~ splines::ns(hp, df = 3), data = mtcars)</code></pre>
+<p>The grey line is the linear fit. The blue curve is the spline.</p>
+<pre><code class="language-r">ggplot(mtcars, aes(x = hp, y = mpg)) +
+  geom_point() +
+  geom_smooth(method = lm, se = FALSE, color = &quot;grey40&quot;) +
+  geom_smooth(
+    method = lm,
+    formula = y ~ splines::ns(x, df = 3),
+    se = FALSE,
+    color = &quot;steelblue&quot;
+  ) +
+  theme_bw()</code></pre>
+<p><img src="files/lectures/_figs/stats-regression-summaries/chunk-spline-plot-1.png" alt="" width="720" style="display: block; margin: auto;" /></p>
+<p>The line is nested in the spline. H0: <em>a straight line in
+<code>hp</code> is enough for <code>mpg</code>.</em></p>
+<pre><code class="language-r">anova(fit_line, fit_spline)</code></pre>
+<pre><code>## Analysis of Variance Table
+## 
+## Model 1: mpg ~ hp
+## Model 2: mpg ~ splines::ns(hp, df = 3)
+##   Res.Df    RSS Df Sum of Sq     F    Pr(&gt;F)    
+## 1     30 447.67                                 
+## 2     28 269.05  2    178.63 9.295 0.0008019 ***
+## ---
+## Signif. codes:  0 &#39;***&#39; 0.001 &#39;**&#39; 0.01 &#39;*&#39; 0.05 &#39;.&#39; 0.1 &#39; &#39; 1</code></pre>
+<p>A small p-value is evidence that the bend is real in this table. It
+is not a reason to keep raising <code>df</code>. Check the residuals of
+the spline. If they are a flat cloud, stop.</p>
 <pre><code class="language-r">plot(fit_spline, which = 1)</code></pre>
 <p><img src="files/lectures/_figs/stats-regression-summaries/chunk-spline-resid-1.png" alt="" width="720" style="display: block; margin: auto;" /></p>
-<hr />
+<p><code>splines::bs()</code> is the other base-R spline. Reach for
+<code>ns()</code> first: it is linear beyond the outer data points, so
+the ends do not swing as hard. The loess curve from section 1 is how you
+see the bend. Report <code>lm()</code> with <code>ns()</code> when you
+need a comparison and a p-value.</p>
 </div>
-<div id="numerical-summaries" class="section level2">
-<h2>6. Numerical summaries</h2>
-<p><code>summary()</code> on a data frame is the base-R scan: min,
-quartiles, mean, max, and a count of <code>NA</code>s for each column.
-This is also where you notice that two columns live on different ranges
-before you put them in one model.</p>
-<pre><code class="language-r">summary(mtcars[c(&quot;mpg&quot;, &quot;wt&quot;, &quot;hp&quot;)])</code></pre>
-<pre><code>##       mpg              wt              hp       
-##  Min.   :10.40   Min.   :1.513   Min.   : 52.0  
-##  1st Qu.:15.43   1st Qu.:2.581   1st Qu.: 96.5  
-##  Median :19.20   Median :3.325   Median :123.0  
-##  Mean   :20.09   Mean   :3.217   Mean   :146.7  
-##  3rd Qu.:22.80   3rd Qu.:3.610   3rd Qu.:180.0  
-##  Max.   :33.90   Max.   :5.424   Max.   :335.0</code></pre>
-<pre><code class="language-r">summary(penguins)</code></pre>
-<pre><code>##       species          island    bill_length_mm  bill_depth_mm  
-##  Adelie   :152   Biscoe   :168   Min.   :32.10   Min.   :13.10  
-##  Chinstrap: 68   Dream    :124   1st Qu.:39.23   1st Qu.:15.60  
-##  Gentoo   :124   Torgersen: 52   Median :44.45   Median :17.30  
-##                                  Mean   :43.92   Mean   :17.15  
-##                                  3rd Qu.:48.50   3rd Qu.:18.70  
-##                                  Max.   :59.60   Max.   :21.50  
-##                                  NAs    :2       NAs    :2      
-##  flipper_length_mm  body_mass_g       sex           year     
-##  Min.   :172.0     Min.   :2700   female:165   Min.   :2007  
-##  1st Qu.:190.0     1st Qu.:3550   male  :168   1st Qu.:2007  
-##  Median :197.0     Median :4050   NAs   : 11   Median :2008  
-##  Mean   :200.9     Mean   :4202                Mean   :2008  
-##  3rd Qu.:213.0     3rd Qu.:4750                3rd Qu.:2009  
-##  Max.   :231.0     Max.   :6300                Max.   :2009  
-##  NAs    :2         NAs    :2</code></pre>
-<p>For a tibble of chosen summaries, use <code>across()</code> with a
-named list. <code>{.col}_{.fn}</code> builds the output names.
-<code>na.rm</code> belongs on the function, so pass a formula
-<code>~ mean(.x, na.rm = TRUE)</code> rather than the bare
-<code>mean</code>:</p>
-<pre><code class="language-r">penguins |&gt;
-  summarize(
-    across(
-      where(is.numeric),
-      list(
-        mean = ~ mean(.x, na.rm = TRUE),
-        sd = ~ sd(.x, na.rm = TRUE)
-      ),
-      .names = &quot;{.col}_{.fn}&quot;
-    )
-  )</code></pre>
-<pre><code>## # A tibble: 1 × 10
-##   bill_length_mm_mean bill_length_mm_sd bill_depth_mm_mean bill_depth_mm_sd
-##                 &lt;dbl&gt;             &lt;dbl&gt;              &lt;dbl&gt;            &lt;dbl&gt;
-## 1                43.9              5.46               17.2             1.97
-## # ℹ 6 more variables: flipper_length_mm_mean &lt;dbl&gt;, flipper_length_mm_sd &lt;dbl&gt;,
-## #   body_mass_g_mean &lt;dbl&gt;, body_mass_g_sd &lt;dbl&gt;, year_mean &lt;dbl&gt;,
-## #   year_sd &lt;dbl&gt;</code></pre>
-<p><code>list(mean = mean, sd = sd)</code> is the same idea without
-<code>na.rm</code>. On <code>penguins</code> that will propagate
-<code>NA</code>s. Prefer the formula form.</p>
-<p><code>skimr::skim()</code> is a compact one-function scan (types,
-missingness, mean, sd, quantiles). Install <code>skimr</code> once if
-you want it. It does not replace a plot.</p>
-<pre><code class="language-r">skimr::skim(penguins)</code></pre>
-<table>
-<caption>Data summary</caption>
-<tbody>
-<tr class="odd">
-<td align="left">Name</td>
-<td align="left">penguins</td>
-</tr>
-<tr class="even">
-<td align="left">Number of rows</td>
-<td align="left">344</td>
-</tr>
-<tr class="odd">
-<td align="left">Number of columns</td>
-<td align="left">8</td>
-</tr>
-<tr class="even">
-<td align="left">_______________________</td>
-<td align="left"></td>
-</tr>
-<tr class="odd">
-<td align="left">Column type frequency:</td>
-<td align="left"></td>
-</tr>
-<tr class="even">
-<td align="left">factor</td>
-<td align="left">3</td>
-</tr>
-<tr class="odd">
-<td align="left">numeric</td>
-<td align="left">5</td>
-</tr>
-<tr class="even">
-<td align="left">________________________</td>
-<td align="left"></td>
-</tr>
-<tr class="odd">
-<td align="left">Group variables</td>
-<td align="left">None</td>
-</tr>
-</tbody>
-</table>
-<p><strong>Variable type: factor</strong></p>
-<table>
-<colgroup>
-<col width="16%" />
-<col width="12%" />
-<col width="16%" />
-<col width="9%" />
-<col width="10%" />
-<col width="33%" />
-</colgroup>
-<thead>
-<tr class="header">
-<th align="left">skim_variable</th>
-<th align="right">n_missing</th>
-<th align="right">complete_rate</th>
-<th align="left">ordered</th>
-<th align="right">n_unique</th>
-<th align="left">top_counts</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td align="left">species</td>
-<td align="right">0</td>
-<td align="right">1.00</td>
-<td align="left">FALSE</td>
-<td align="right">3</td>
-<td align="left">Ade: 152, Gen: 124, Chi: 68</td>
-</tr>
-<tr class="even">
-<td align="left">island</td>
-<td align="right">0</td>
-<td align="right">1.00</td>
-<td align="left">FALSE</td>
-<td align="right">3</td>
-<td align="left">Bis: 168, Dre: 124, Tor: 52</td>
-</tr>
-<tr class="odd">
-<td align="left">sex</td>
-<td align="right">11</td>
-<td align="right">0.97</td>
-<td align="left">FALSE</td>
-<td align="right">2</td>
-<td align="left">mal: 168, fem: 165</td>
-</tr>
-</tbody>
-</table>
-<p><strong>Variable type: numeric</strong></p>
-<table style="width:100%;">
-<colgroup>
-<col width="17%" />
-<col width="9%" />
-<col width="13%" />
-<col width="7%" />
-<col width="6%" />
-<col width="6%" />
-<col width="7%" />
-<col width="7%" />
-<col width="6%" />
-<col width="6%" />
-<col width="5%" />
-</colgroup>
-<thead>
-<tr class="header">
-<th align="left">skim_variable</th>
-<th align="right">n_missing</th>
-<th align="right">complete_rate</th>
-<th align="right">mean</th>
-<th align="right">sd</th>
-<th align="right">p0</th>
-<th align="right">p25</th>
-<th align="right">p50</th>
-<th align="right">p75</th>
-<th align="right">p100</th>
-<th align="left">hist</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td align="left">bill_length_mm</td>
-<td align="right">2</td>
-<td align="right">0.99</td>
-<td align="right">43.92</td>
-<td align="right">5.46</td>
-<td align="right">32.1</td>
-<td align="right">39.23</td>
-<td align="right">44.45</td>
-<td align="right">48.5</td>
-<td align="right">59.6</td>
-<td align="left">▃▇▇▆▁</td>
-</tr>
-<tr class="even">
-<td align="left">bill_depth_mm</td>
-<td align="right">2</td>
-<td align="right">0.99</td>
-<td align="right">17.15</td>
-<td align="right">1.97</td>
-<td align="right">13.1</td>
-<td align="right">15.60</td>
-<td align="right">17.30</td>
-<td align="right">18.7</td>
-<td align="right">21.5</td>
-<td align="left">▅▅▇▇▂</td>
-</tr>
-<tr class="odd">
-<td align="left">flipper_length_mm</td>
-<td align="right">2</td>
-<td align="right">0.99</td>
-<td align="right">200.92</td>
-<td align="right">14.06</td>
-<td align="right">172.0</td>
-<td align="right">190.00</td>
-<td align="right">197.00</td>
-<td align="right">213.0</td>
-<td align="right">231.0</td>
-<td align="left">▂▇▃▅▂</td>
-</tr>
-<tr class="even">
-<td align="left">body_mass_g</td>
-<td align="right">2</td>
-<td align="right">0.99</td>
-<td align="right">4201.75</td>
-<td align="right">801.95</td>
-<td align="right">2700.0</td>
-<td align="right">3550.00</td>
-<td align="right">4050.00</td>
-<td align="right">4750.0</td>
-<td align="right">6300.0</td>
-<td align="left">▃▇▆▃▂</td>
-</tr>
-<tr class="odd">
-<td align="left">year</td>
-<td align="right">0</td>
-<td align="right">1.00</td>
-<td align="right">2008.03</td>
-<td align="right">0.82</td>
-<td align="right">2007.0</td>
-<td align="right">2007.00</td>
-<td align="right">2008.00</td>
-<td align="right">2009.0</td>
-<td align="right">2009.0</td>
-<td align="left">▇▁▇▁▇</td>
-</tr>
-</tbody>
-</table>
-<hr />
+<div id="a-group-when-the-question-is-a-comparison"
+class="section level2">
+<h2>8. A group, when the question is a comparison</h2>
+<p>If the project question is “do these groups differ?” and there is no
+line to fit, use note 11.2. That note is the t-test, the z-test,
+<code>aov()</code> for three or more means, a proportion, and
+chi-square.</p>
+<p>If a group column is one more candidate in a model you are already
+fitting, code it as a factor and use the same nested
+<code>anova()</code> as in section 3. <code>factor(am)</code> in section
+3 was that case: it did not help once weight was included.</p>
 </div>
-<div id="the-menu-on-one-page" class="section level2">
-<h2>7. The menu on one page</h2>
+<div id="the-checklist" class="section level2">
+<h2>9. The checklist</h2>
 <table>
 <colgroup>
 <col width="33%" />
@@ -651,80 +508,87 @@ you want it. It does not replace a plot.</p>
 </colgroup>
 <thead>
 <tr class="header">
-<th>What you see</th>
-<th>What to do</th>
-<th>What the result means</th>
+<th>Where you are</th>
+<th>What you do</th>
+<th>What you keep</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>a straight tilt, similar spread</td>
-<td><code>lm(y ~ x)</code> or <code>lm(y ~ x1 + x2)</code></td>
-<td>the coefficient is the change in <code>y</code> for one unit of that
-predictor, holding the others fixed. Read it with its unit, its
-interval, and the p-value for “this coefficient is zero”</td>
+<td>a new table</td>
+<td>Week 6 order: one variable, pairs, a third variable, missing values.
+Link in section 1</td>
+<td>a named pattern: straight, bent, grouped, or none</td>
 </tr>
 <tr class="even">
+<td>before any model</td>
+<td>name the outcome and the candidates that belong in the question</td>
+<td>a short list, not every column</td>
+</tr>
+<tr class="odd">
+<td>two candidates move together</td>
+<td><code>cor()</code> on the candidates. Keep the column the question
+can state. Then <code>anova(small, big)</code> for one extra column</td>
+<td>one of the redundant columns. Stepwise and AIC stay unused</td>
+</tr>
+<tr class="even">
+<td>a straight cloud, similar spread</td>
+<td><code>lm(y ~ x1 + x2)</code>. Read the estimate, the interval, and
+the p-value for “this coefficient is zero”</td>
+<td>the coefficient in its real unit</td>
+</tr>
+<tr class="odd">
+<td>the columns you kept use different units and you want to compare
+them</td>
+<td>standardize, then refit</td>
+<td>the larger standardized magnitude is the larger partial association.
+Slope p-values and fitted values stay the same. On
+<code>mpg ~ wt + hp</code>, raw coefficients of about −3.88 and −0.032
+become about −3.79 and −2.18</td>
+</tr>
+<tr class="even">
+<td>residuals fan out</td>
+<td>refit with <code>log(y)</code> and look again</td>
+<td>a description of the outcome’s scale</td>
+</tr>
+<tr class="odd">
 <td>the cloud bends</td>
 <td><code>lm(y ~ splines::ns(x, df = 3))</code>, then
-<code>anova()</code> against the straight line</td>
-<td>a small p-value is evidence that the bend is supported. Stop adding
-degrees of freedom when the residual plot is a flat cloud</td>
-</tr>
-<tr class="odd">
-<td>residuals fan out</td>
-<td>refit with <code>log(y)</code> and look at the residual plot
-again</td>
-<td>the outcome was on a stretched scale. The log is about the shape of
-<code>y</code></td>
+<code>anova()</code> against the line, then the residual plot</td>
+<td>the curve when the residual plot goes flat. Stop adding degrees of
+freedom</td>
 </tr>
 <tr class="even">
-<td>separate clumps, or a few points doing all the work</td>
-<td>name the group or the points on the plot before trusting one
-line</td>
-<td>one coefficient can be a mixture of two patterns</td>
-</tr>
-<tr class="odd">
-<td>predictors live on different scales and you want to compare
-them</td>
-<td>standardize each predictor, then refit</td>
-<td>the coefficients change to outcome units per standard deviation. The
-larger magnitude is the larger partial association. The slope p-values
-stay the same, and so do the fitted values</td>
+<td>the question is only whether groups differ</td>
+<td>note 11.2</td>
+<td>the estimate, the interval, and the p-value against a written
+H0</td>
 </tr>
 </tbody>
 </table>
-<p>On <code>mpg ~ wt + hp</code>, that last row is the result in section
-4. Raw coefficients of about −3.88 and −0.032 are not comparable.
-Standardized coefficients of about −3.79 and −2.18 are. Weight has the
-larger association per standard deviation. The p-values for the two
-slopes match the raw fit.</p>
-<hr />
 </div>
 <div id="practice" class="section level2">
-<h2>8. Practice</h2>
+<h2>10. Practice</h2>
 <ol style="list-style-type: decimal">
-<li>Scatter of <code>mpg</code> against <code>hp</code> in
-<code>mtcars</code>, with a straight line and with
-<code>splines::ns(hp, df = 3)</code>. Fit both with <code>lm()</code>.
-Use <code>anova()</code> and state H0 in words. Look at
-<code>plot(fit_spline, which = 1)</code>.</li>
-<li><code>fit &lt;- lm(mpg ~ wt + hp, data = mtcars)</code>. Read
-<code>summary(fit)</code> and <code>confint(fit)</code>. Write one
+<li>In <code>mtcars</code>, correlation of <code>wt</code>,
+<code>disp</code>, and <code>hp</code>. Which pair is redundant for a
+question about the size of the car? Fit <code>mpg ~ wt</code> and
+<code>mpg ~ wt + disp</code>. State H0 for the <code>anova()</code> and
+say whether engine size still helps.</li>
+<li>Scatter of <code>mpg</code> against <code>hp</code>, with a straight
+line and with <code>splines::ns(hp, df = 3)</code>. Fit both with
+<code>lm()</code>. Use <code>anova()</code> and state H0 in words. Look
+at <code>plot(fit_spline, which = 1)</code>.</li>
+<li><code>fit &lt;- lm(mpg ~ wt + hp, data = mtcars)</code>. Write one
 sentence for the <code>wt</code> coefficient that includes its unit.
-Then refit with <code>scale(wt)</code> and <code>scale(hp)</code> (or
-columns built the way section 4 does) and say which standardized
-coefficient is larger in magnitude.</li>
-<li><code>across()</code> summaries of every numeric column in
-<code>penguins</code> or <code>mtcars</code>: mean and sd,
-<code>.names = "{.col}_{.fn}"</code>, <code>na.rm</code> via
-<code>~ mean(.x, na.rm = TRUE)</code>.</li>
+Refit with the standardized columns from section 4 and say which
+standardized coefficient is larger in magnitude.</li>
 </ol>
 </div>
 <nav class="course-page-nav" aria-label="Page">
-                            <a class="course-page-nav__prev" href="data-612-stats-tests.html"><span aria-hidden="true">←</span> 11.1 Statistics: Tests</a>
+                            <a class="course-page-nav__prev" href="data-612-lab-10-solutions.html"><span aria-hidden="true">←</span> Lab 10 solutions</a>
                         <a class="course-page-nav__week" href="data-612-week-11.html">Week 11</a>
-                            <a class="course-page-nav__next" href="data-612-lab-11-stats.html">Lab 11: Tests and Models <span aria-hidden="true">→</span></a>
+                            <a class="course-page-nav__next" href="data-612-stats-tests.html">11.2 Comparisons: tests <span aria-hidden="true">→</span></a>
                         </nav>
                     </section>
                 </div>
@@ -734,7 +598,7 @@ coefficient is larger in magnitude.</li>
         <div class="page__footer">
             <footer>
                 <div class="page__footer-copyright">&copy; 2026 Ahmad Mousavi</div>
-                <div class="page__footer-updated">Last updated: <time class="js-site-last-updated" datetime="2026-12-02T16:56:19-05:00">December 2, 2026, 4:56 PM EST</time></div>
+                <div class="page__footer-updated">Last updated: <time class="js-site-last-updated" datetime="2026-12-02T19:27:50-05:00">December 2, 2026, 7:27 PM EST</time></div>
             </footer>
         </div>
 

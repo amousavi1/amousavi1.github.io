@@ -21,7 +21,7 @@ library(tidyverse)
 
 A t-test, an ANOVA, a linear model, and a column summary.
 
-Work in a **Quarto** document. Do **11.1** and **11.2** first. Prefer `mtcars`, `palmerpenguins`, or `iris` so the lab runs without extra files. `Sleuth3` is optional.
+Work in a **Quarto** document. Do the project path (**11.1**) and the comparison tests (**11.2**) first. Prefer `mtcars`, `palmerpenguins`, or `iris` so the lab runs without extra files. `Sleuth3` is optional.
 
 ```{r}
 #| label: chunk-1

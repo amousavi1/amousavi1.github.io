@@ -1,8 +1,14 @@
 
 
 
-<p>Each test is explained first. Its two examples, and their code, come
-immediately after that explanation. The one-page menu is at the end.</p>
+<p>A project that fits a model of a numeric outcome starts in <a
+href="data-612-stats-regression-summaries.html">11.1 A path for a new
+dataset</a>. Use this note when the question is a comparison: one mean,
+two means, three or more means, a proportion, or a table of counts. Each
+test is explained first. Its examples, and their code, come immediately
+after that explanation. The one-page menu is at the end. The nested
+<code>anova()</code> at the end of section 2 is the same comparison the
+project path uses when you add one predictor.</p>
 <div id="what-to-do-when-you-have-a-hypothesis" class="section level2">
 <h2>1. What to do when you have a hypothesis</h2>
 <p>A hypothesis is a claim you can check with data. The function call is
@@ -518,7 +524,7 @@ means. <code>anova()</code> is the comparison of two models. The names
 are easy to swap, and they are not the same function. A single
 coefficient inside <code>summary(lm())</code> is its own test. That row
 asks whether that coefficient is zero, holding the other predictors
-fixed. Note 11.2 reads that output, including curves and predictors
+fixed. Note 11.1 reads that output, including curves and predictors
 whose units are far apart.</p>
 <p><strong>Example 1.</strong> Two nested models for <code>mpg</code>.
 The second adds horsepower to a model that already has weight. H0:

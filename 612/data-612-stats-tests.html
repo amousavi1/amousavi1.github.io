@@ -3,7 +3,7 @@
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <title>11.1 Statistics: Tests - DATA 412/612 - Ahmad Mousavi</title>
+        <title>11.2 Comparisons: tests - DATA 412/612 - Ahmad Mousavi</title>
         <link rel="icon" href="../website-only/favicon.ico?v=3" sizes="any" />
         <link rel="icon" type="image/png" sizes="32x32" href="../website-only/assets/images/favicon-32.png?v=3" />
         <link rel="apple-touch-icon" href="../website-only/assets/images/apple-touch-icon.png?v=3" />
@@ -109,15 +109,21 @@
             <article class="page" itemscope itemtype="https://schema.org/LearningResource">
                 <div class="page__inner-wrap">
                     <header>
-                        <h1 id="page-title" class="page__title" itemprop="name">11.1 Statistics: Tests</h1>
+                        <h1 id="page-title" class="page__title" itemprop="name">11.2 Comparisons: tests</h1>
                     </header>
-                                                                                                                                                                                    <section class="page__content" itemprop="text">
+                                                                                                                                                                                                        <section class="page__content" itemprop="text">
                         <p class="lecture-meta">
                             <a href="data-612.html">DATA 412/612</a> &middot; <a href="data-612-week-11.html">Week 11</a> &middot;
                             <a href="files/stats-tests.pdf" target="_blank" rel="noopener">PDF</a>
                          &middot; <a href="files/lectures/stats-tests.qmd">Source (.qmd)</a></p>
-<p>Each test is explained first. Its two examples, and their code, come
-immediately after that explanation. The one-page menu is at the end.</p>
+<p>A project that fits a model of a numeric outcome starts in <a
+href="data-612-stats-regression-summaries.html">11.1 A path for a new
+dataset</a>. Use this note when the question is a comparison: one mean,
+two means, three or more means, a proportion, or a table of counts. Each
+test is explained first. Its examples, and their code, come immediately
+after that explanation. The one-page menu is at the end. The nested
+<code>anova()</code> at the end of section 2 is the same comparison the
+project path uses when you add one predictor.</p>
 <div id="what-to-do-when-you-have-a-hypothesis" class="section level2">
 <h2>1. What to do when you have a hypothesis</h2>
 <p>A hypothesis is a claim you can check with data. The function call is
@@ -628,7 +634,7 @@ means. <code>anova()</code> is the comparison of two models. The names
 are easy to swap, and they are not the same function. A single
 coefficient inside <code>summary(lm())</code> is its own test. That row
 asks whether that coefficient is zero, holding the other predictors
-fixed. Note 11.2 reads that output, including curves and predictors
+fixed. Note 11.1 reads that output, including curves and predictors
 whose units are far apart.</p>
 <p><strong>Example 1.</strong> Two nested models for <code>mpg</code>.
 The second adds horsepower to a model that already has weight. H0:
@@ -811,9 +817,9 @@ p-value in one sentence.</li>
 </ol>
 </div>
 <nav class="course-page-nav" aria-label="Page">
-                            <a class="course-page-nav__prev" href="data-612-lab-10-solutions.html"><span aria-hidden="true">←</span> Lab 10 solutions</a>
+                            <a class="course-page-nav__prev" href="data-612-stats-regression-summaries.html"><span aria-hidden="true">←</span> 11.1 A path for a new dataset</a>
                         <a class="course-page-nav__week" href="data-612-week-11.html">Week 11</a>
-                            <a class="course-page-nav__next" href="data-612-stats-regression-summaries.html">11.2 Statistics: Regression and Summaries <span aria-hidden="true">→</span></a>
+                            <a class="course-page-nav__next" href="data-612-lab-11-stats.html">Lab 11: Tests and Models <span aria-hidden="true">→</span></a>
                         </nav>
                     </section>
                 </div>
@@ -823,7 +829,7 @@ p-value in one sentence.</li>
         <div class="page__footer">
             <footer>
                 <div class="page__footer-copyright">&copy; 2026 Ahmad Mousavi</div>
-                <div class="page__footer-updated">Last updated: <time class="js-site-last-updated" datetime="2026-12-02T16:56:19-05:00">December 2, 2026, 4:56 PM EST</time></div>
+                <div class="page__footer-updated">Last updated: <time class="js-site-last-updated" datetime="2026-12-02T19:27:50-05:00">December 2, 2026, 7:27 PM EST</time></div>
             </footer>
         </div>
 
