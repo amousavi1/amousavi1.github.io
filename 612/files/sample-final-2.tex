@@ -15,16 +15,16 @@
   frame=single,
   xleftmargin=0.4em,
   xrightmargin=0.4em,
-  aboveskip=0.5em,
-  belowskip=0.5em
+  aboveskip=0.45em,
+  belowskip=0.45em
 }
 
 \pagestyle{empty}
 \setlength{\parskip}{0.32em}
 \setlength{\parindent}{0pt}
-\setlist[enumerate,1]{leftmargin=1.4em, itemsep=0.65em, topsep=0.25em}
-\setlist[enumerate,2]{leftmargin=1.5em, itemsep=0.28em, topsep=0.2em, label=\alph*.}
-\setlist[itemize]{leftmargin=1.3em, itemsep=0.12em, topsep=0.15em}
+\setlist[enumerate,1]{leftmargin=1.4em, itemsep=0.55em, topsep=0.25em}
+\setlist[enumerate,2]{leftmargin=1.5em, itemsep=0.22em, topsep=0.15em, label=\alph*.}
+\setlist[itemize]{leftmargin=1.3em, itemsep=0.1em, topsep=0.12em}
 
 \begin{document}
 
@@ -35,59 +35,79 @@ DATA 412/612
 
 \vspace{0.2em}
 
-Practice exam, questions only.
+Practice exam, questions only. 50 points.
 
 Put your answers in an R Markdown document and keep the code visible
-except where a chunk option below says to hide it.
+(\texttt{knitr::opts\_chunk\$set(echo = TRUE)} in the setup chunk).
 You may use your notes and the course website.
 You may not use Google, any other website, or an LLM.
 Do not discuss the exam with anyone else.
-Load the tidyverse.
+Load the tidyverse. The files for this exam are
+\texttt{files/data/refn.RData},
+\texttt{files/data/college\_score.csv}, and
+\texttt{files/data/subscrab.csv}
+on \texttt{https://amousavi1.github.io/612/}.
 
 \begin{enumerate}
-\item \textbf{A loop and a map} (8 pts).
-\texttt{bases} is \texttt{c(2, 3, 4)}.
-With a pre-allocated \texttt{for} loop, fill a numeric vector with
-the square of each entry.
-Then do the same job with \texttt{map\_dbl()}.
-The two results should match.
+\item \textbf{Films} (10 pts).
+\texttt{refn.RData} holds one data frame, \texttt{refn}:
+\texttt{film}, \texttt{genre}, \texttt{rt}, \texttt{date}, \texttt{weekday}.
 
-\item \textbf{\texttt{pmap}} (6 pts).
-Using the same means and standard deviations as
-\texttt{mu = c(0, 10)} and \texttt{sigma = c(1, 2)}, draw 4 normal
-values from each pair with \texttt{pmap()} and a list of arguments.
-Set the seed to \texttt{612} first.
+\begin{enumerate}
+\item (1 pt) Read it with \texttt{load()}. The object is named \texttt{refn}.
+\item (5 pts) \texttt{genre} is a factor.
+Add \texttt{crime thriller} and \texttt{crime drama}.
+Set \texttt{Fear X} and \texttt{Only God Forgives} to \texttt{crime thriller}.
+Set every other \texttt{crime} film to \texttt{crime drama}.
+Drop the unused \texttt{crime} level.
+Print the data frame and the levels of \texttt{genre}.
+\item (4 pts) Plot \texttt{rt} against \texttt{weekday}, with Saturday
+at the left and Sunday at the right.
+\end{enumerate}
 
-\item \textbf{\texttt{keep} and \texttt{discard}} (6 pts).
-From \texttt{mpg}, \texttt{keep} the numeric columns and report how
-many there are.
-Then \texttt{discard} every column that is not a character column,
-and print the names that remain.
+\item \textbf{College Scorecard} (30 pts).
+Read \texttt{college\_score.csv}.
+\texttt{ICLEVEL} is 1, 2, or 3 (4-year, 2-year, less than 2-year).
+\texttt{COSTT4\_A} is the average cost of attendance.
+\texttt{MN\_EARN\_WNE\_P6} is mean earnings 6 years after entry.
+\texttt{AGE\_ENTRY} is the average age at entry.
+\texttt{INSTNM} is the institution name.
+Besides the tidyverse, you may use \texttt{head()}, \texttt{rank()},
+and \texttt{is.na()}.
 
-\item \textbf{Tidy, then test} (12 pts).
-Reshape \texttt{wide} to a \texttt{year} column and a \texttt{sales}
-column. \texttt{year} is numeric. Drop the missing sales.
-Turn \texttt{store} into a factor ordered by total sales, largest
-first.
-Run a two-sample \texttt{t.test()} of \texttt{sales} for store
-\texttt{A} against store \texttt{B}. State the null hypothesis in
-one sentence.
+\begin{enumerate}
+\item (2 pts) Read the file and repair any column name or type that is wrong.
+\item (4 pts) Plot average cost against mean earnings, with institution
+level distinguished. Say whether the association looks the same at each level.
+\item (4 pts) Plot the distribution of \texttt{AGE\_ENTRY}.
+\item (4 pts) The 10 institutions with the lowest \texttt{AGE\_ENTRY},
+and those ages.
+\item (4 pts) Rank institutions with \texttt{rank()}.
+Highest \texttt{SAT\_AVG} is rank 1.
+Lowest \texttt{ADM\_RATE} is rank 1.
+Highest \texttt{MN\_EARN\_WNE\_P6} is rank 1.
+\item (4 pts) Average those three ranks into \texttt{RANK}.
+Report the 10 institutions with the lowest \texttt{RANK}.
+\item (4 pts) \texttt{RANK} for \texttt{American University}.
+\item (4 pts) How many institution names contain the text
+\texttt{American University}?
+Keep those rows in a data frame called \texttt{americandf}.
+\end{enumerate}
 
-\begin{lstlisting}
-wide <- tibble(
-  store = c("A", "B", "A"),
-  y2022 = c(5, 9, NA),
-  y2023 = c(7, 4, 6)
-)
-\end{lstlisting}
+\item \textbf{Scrabble words} (10 pts).
+\texttt{subscrab.csv} has a column \texttt{word}.
+Use the tidyverse. Do not use \texttt{str\_view()}.
 
-\item \textbf{The report around that test} (8 pts).
-Put the test in a chunk labeled \texttt{store-test} with
-\texttt{echo = TRUE}.
-Put the reshape in a setup-style chunk with \texttt{include = FALSE}.
-Send the store totals to \texttt{knitr::kable()} with a caption.
-In YAML, set a bibliography file \texttt{refs.bib}, and in the text
-cite \texttt{wickham2017r4ds} in parentheses.
+\begin{enumerate}
+\item (2 pts) How many words?
+\item (4 pts) Count double letters in each word.
+\texttt{AA} inside a word is one double letter.
+\texttt{AALIIS} has two. \texttt{ALAIIS} has one.
+\item (2 pts) Plot how many words have each count of double letters.
+\item (2 pts) Take the words with the largest number of double letters.
+How many of those are tied for the longest length,
+how many doubles do they have, and what is that length?
+\end{enumerate}
 \end{enumerate}
 
 \end{document}

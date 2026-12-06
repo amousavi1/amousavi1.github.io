@@ -15,16 +15,16 @@
   frame=single,
   xleftmargin=0.4em,
   xrightmargin=0.4em,
-  aboveskip=0.5em,
-  belowskip=0.5em
+  aboveskip=0.45em,
+  belowskip=0.45em
 }
 
 \pagestyle{empty}
 \setlength{\parskip}{0.32em}
 \setlength{\parindent}{0pt}
-\setlist[enumerate,1]{leftmargin=1.4em, itemsep=0.65em, topsep=0.25em}
-\setlist[enumerate,2]{leftmargin=1.5em, itemsep=0.28em, topsep=0.2em, label=\alph*.}
-\setlist[itemize]{leftmargin=1.3em, itemsep=0.12em, topsep=0.15em}
+\setlist[enumerate,1]{leftmargin=1.4em, itemsep=0.55em, topsep=0.25em}
+\setlist[enumerate,2]{leftmargin=1.5em, itemsep=0.22em, topsep=0.15em, label=\alph*.}
+\setlist[itemize]{leftmargin=1.3em, itemsep=0.1em, topsep=0.12em}
 
 \begin{document}
 
@@ -35,50 +35,85 @@ DATA 412/612
 
 \vspace{0.2em}
 
-Practice exam, questions only.
+Practice exam, questions only. 50 points.
 
 Put your answers in an R Markdown document and keep the code visible
 (\texttt{knitr::opts\_chunk\$set(echo = TRUE)} in the setup chunk).
 You may use your notes and the course website.
 You may not use Google, any other website, or an LLM.
 Do not discuss the exam with anyone else.
-Load the tidyverse.
+Load the tidyverse. The files for this exam are
+\texttt{files/data/refn.RData},
+\texttt{files/data/college\_score.csv}, and
+\texttt{files/data/subscrab.csv}
+on \texttt{https://amousavi1.github.io/612/}.
 
 \begin{enumerate}
-\item \textbf{Lists} (6 pts).
-Build a named list \texttt{fit} with components \texttt{n = 10} and
-\texttt{center = c(1, 2)}.
-Extract \texttt{center} so the result is the numeric vector, not a
-length-one list.
-Then replace \texttt{n} with \texttt{12} without rebuilding the list.
+\item \textbf{Films} (10 pts).
+\texttt{refn.RData} holds one data frame, \texttt{refn}, with
+\texttt{film}, \texttt{genre} (a factor), \texttt{rt},
+\texttt{date}, and \texttt{weekday} (a factor).
 
-\item \textbf{\texttt{map}} (8 pts).
-Keep only the numeric columns of \texttt{mpg} and, with
-\texttt{map\_dbl()}, return the mean of each.
-Pass \texttt{na.rm = TRUE}.
-The function argument must be a function, not a call.
+\begin{enumerate}
+\item (1 pt) Read it with \texttt{load()}.
+\item (5 pts) Add levels \texttt{crime thriller} and \texttt{crime drama}
+to \texttt{genre}.
+Label \texttt{Fear X} and \texttt{Only God Forgives} as
+\texttt{crime thriller}, and the other \texttt{crime} films as
+\texttt{crime drama}.
+Then drop the \texttt{crime} level.
+Print the data frame.
+\item (4 pts) Plot \texttt{rt} against \texttt{weekday}.
+Order the weekdays Saturday through Sunday, left to right.
+\end{enumerate}
 
-\item \textbf{\texttt{map2}} (8 pts).
-\texttt{mu} is \texttt{c(0, 10, 20)} and \texttt{sigma} is
-\texttt{c(1, 1, 2)}.
-Use \texttt{map2()} and \texttt{rnorm} to draw 5 values from each
-pair. Set the seed to \texttt{612} first.
-Return a list of three numeric vectors.
+\item \textbf{College Scorecard} (30 pts).
+\texttt{college\_score.csv} is a subset of the College Scorecard.
+Columns include \texttt{INSTNM}, \texttt{ADM\_RATE}, \texttt{SAT\_AVG},
+\texttt{UGDS}, \texttt{COSTT4\_A}, \texttt{AVGFACSAL},
+\texttt{GRAD\_DEBT\_MDN}, \texttt{AGE\_ENTRY}, \texttt{ICLEVEL}
+(1 = 4-year, 2 = 2-year, 3 = less than 2-year), and
+\texttt{MN\_EARN\_WNE\_P6} (mean earnings 6 years after entry).
+Besides the tidyverse, the only functions you may use are
+\texttt{head()}, \texttt{rank()}, and \texttt{is.na()}.
 
-\item \textbf{Split, then map} (10 pts).
-Split \texttt{mpg} by \texttt{drv}.
-On each piece, fit \texttt{hwy} on \texttt{displ} and return the
-slope on \texttt{displ}.
-The result should be a named numeric vector, one slope per drive.
+\begin{enumerate}
+\item (2 pts) Read the file. Fix any name or type that would break the parts below.
+\item (4 pts) Is there an association between average cost of attendance
+and mean earnings, within each institution level?
+Make a plot that answers that.
+\item (4 pts) Plot the distribution of average age at entry.
+\item (4 pts) Which 10 institutions have the lowest average age at entry,
+and what are those ages?
+\item (4 pts) With \texttt{rank()}, add three columns.
+\texttt{SAT\_AVG\_RANK}: highest SAT average gets 1.
+\texttt{ADM\_RATE\_RANK}: lowest admission rate gets 1.
+\texttt{EARN\_RANK}: highest \texttt{MN\_EARN\_WNE\_P6} gets 1.
+\item (4 pts) \texttt{RANK} is the mean of those three ranks.
+Which 10 institutions have the lowest \texttt{RANK}, and what is it?
+\item (4 pts) What is \texttt{RANK} for the institution named
+\texttt{American University}?
+\item (4 pts) Build \texttt{americandf}: rows whose \texttt{INSTNM}
+contains \texttt{American University}.
+How many rows is that?
+\end{enumerate}
 
-\item \textbf{One pipeline from earlier weeks} (8 pts).
-Load \texttt{nycflights13}.
-Add the airline name onto \texttt{flights}.
-For each name, report the number of flights and the mean arrival
-delay, ignoring missing delays.
-Keep names with at least 1000 flights.
-Make a bar plot of that mean delay, with the names ordered by the
-mean. Title the plot.
+\item \textbf{Scrabble words} (10 pts).
+\texttt{subscrab.csv} has one column, \texttt{word}.
+Stay in the tidyverse. Do not call \texttt{str\_view()}.
+
+\begin{enumerate}
+\item (2 pts) How many words are in the file?
+\item (4 pts) For each word, count the double letters.
+A double letter is two identical letters in a row.
+\texttt{AALIIS} has two (\texttt{AA} and \texttt{II}).
+\texttt{ALAIIS} has one (\texttt{II}).
+\item (2 pts) Plot the distribution of that count.
+\item (2 pts) Among the words with the most double letters,
+how many are the longest?
+How many doubles do they have, and how long are they?
+More than one word.
+\end{enumerate}
 \end{enumerate}
 
 \end{document}
