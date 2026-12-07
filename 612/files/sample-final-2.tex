@@ -4,7 +4,6 @@
 \usepackage{microtype}
 \usepackage{enumitem}
 \usepackage{listings}
-\usepackage{graphicx}
 \usepackage[T1]{fontenc}
 
 \lstset{
@@ -30,179 +29,234 @@
 \begin{document}
 
 \begin{center}
-{\LARGE\bfseries Final exam --- Sample 2}\\[0.35em]
+{\LARGE\bfseries Final exam}\\[0.35em]
 DATA 412/612
 \end{center}
 
 \vspace{0.2em}
 
-Practice exam, questions only. 50 points. Three hours.
+You have 2 hours and 30 minutes.
+Questions 1 to 4 are 100 points.
+Question 5 is 10 points of extra credit.
 
-Put your answers in an R Markdown document and keep the code visible
+Put your name at the top of your R Markdown document.
+
+Keep the code visible
 (\texttt{knitr::opts\_chunk\$set(echo = TRUE)} in the setup chunk).
-You may use your notes and the course website.
-You may not use Google, any other website, or an LLM.
-Do not discuss the exam with anyone else.
-Use the tidyverse, not base R, where possible.
-The files for this exam are on the course data table:
-\texttt{refn.RData}, \texttt{college\_score.csv}, and \texttt{subscrab.csv}.
+Render to PDF.
 
-\begin{enumerate}
-\item \textbf{Nicolas Winding Refn} (10 pts).
-Nicolas Winding Refn is a Danish film director, most known for his
-2011 neo-noir film \emph{Drive}.
-The data frame in \texttt{refn.RData} contains the following variables.
 \begin{itemize}
-\item \texttt{film}: the name of the film.
-\item \texttt{genre}: the genre of the film (a factor).
-\item \texttt{rt}: the Rotten Tomatoes score of the film.
-\item \texttt{date}: the release date (a Date).
-\item \texttt{weekday}: the day of the week the film was released (a factor).
+\item You may use your notes and the R help files inside RStudio.
+\item The only website you may use is \texttt{https://amousavi1.github.io/612/data-612.html}.
+\item You may not use Google, any other website, or an LLM.
+\item You may not communicate with anyone else.
+\item Use the tidyverse where a tidyverse verb exists.
+\item Either pipe is fine: \texttt{|>} or \texttt{\%>\%}.
+\item Partial credit is given for code that runs. If you are stuck, go to the next part.
 \end{itemize}
 
+Load the tidyverse.
+For question 3, also load \texttt{nycflights13}.
+\texttt{mpg} comes with \texttt{ggplot2}.
+
 \begin{enumerate}
-\item (1 pt) Read these data into R using \texttt{load()}.
-Use it the way you use a readr function, with a relative path:
-\texttt{load("refn.RData")} once that file is in the working directory.
+\item \textbf{Branches} (20 pts).
+Enter this table. Do not change the numbers.
 
 \begin{lstlisting}
-## # A tibble: 6 x 5
-##   film      genre date       weekday    rt
-##   <chr>     <fct> <date>     <ord>   <dbl>
-## 1 Pusher    crime 1996-08-30 Fri        82
-## 2 Bleeder   crime 1999-08-06 Fri        NA
-## 3 Fear X    crime 2003-01-19 Sun        59
-## 4 Pusher II crime 2004-12-25 Sat       100
-## 5 Pusher 3  crime 2005-08-22 Mon        92
-## 6 Bronson   crime 2008-10-17 Fri        76
+branches <- tribble(
+  ~branch, ~SP2024, ~FA2024, ~SP2025,
+  "Adams",    40L,     55L,     NA,
+  "Baker",     NA,     30L,    36L,
+  "Clark",     NA,      NA,     NA,
+  "Davis",    22L,     24L,    28L
+)
+
+slips <- tribble(
+  ~branch, ~slip,
+  "Adams", "40/800",
+  "Baker", "30/900",
+  "Davis", "22/500",
+  "Clark", "18/600"
+)
 \end{lstlisting}
 
-\item (5 pts) The \texttt{crime} genre can be split into crime thriller
-and crime drama.
-Use forcats to add these levels to \texttt{genre} (which should be a factor),
-then label \emph{Fear X} and \emph{Only God Forgives} as crime thriller
-and the rest of the crime films as crime drama.
-Finally, remove the \texttt{crime} level from \texttt{genre}.
-Print the new data frame.
-Use \texttt{fct\_expand()} and \texttt{fct\_recode()}.
-It should look like this:
+\begin{enumerate}
+\item (8 pts) \texttt{SP2024}, \texttt{FA2024}, and \texttt{SP2025} are three terms of one variable.
+Lengthen those columns.
+Put the term in \texttt{term}.
+Strip the letters \texttt{SP} and \texttt{FA}, and store \texttt{term} as an integer.
+Put the cells in \texttt{loans}.
+Drop rows where \texttt{loans} is missing.
+Save that table as \texttt{loans\_long}, and print it.
+
+In one sentence, name the branch that disappears, and say why.
+
+\item (6 pts) Use \texttt{loans\_long}.
+Each row is already one branch in one term, so do not lengthen \texttt{branches} again.
+Make one row per branch.
+\texttt{n} is how many terms that branch still has.
+\texttt{mean\_loans} is the mean of \texttt{loans} for that branch.
+Arrange by \texttt{mean\_loans}, highest first.
+
+\item (6 pts) In \texttt{slips}, the column \texttt{slip} holds loans and members in one cell, separated by \texttt{/}.
+Split \texttt{slip} into \texttt{loans} and \texttt{members}.
+Both must be numbers, not text.
+Add \texttt{per\_thousand}, equal to loans per 1000 members.
+Arrange by \texttt{per\_thousand}, highest first.
+Break a tie by \texttt{branch}, A to Z.
+Keep \texttt{branch}, \texttt{loans}, \texttt{members}, and \texttt{per\_thousand}.
+\end{enumerate}
+
+\item \textbf{Mileage} (25 pts).
+Use \texttt{mpg}.
+
+\begin{enumerate}
+\item (10 pts) One pipeline.
+Keep 1999 cars in class \texttt{compact} or \texttt{subcompact} with \texttt{cty} at least 20.
+How many cars is that?
+Show the five with the highest \texttt{cty}.
+Break remaining ties by \texttt{hwy}, highest first.
+Keep \texttt{manufacturer}, \texttt{model}, \texttt{year}, \texttt{cyl}, \texttt{cty}, and \texttt{hwy}.
+
+\item (15 pts) From \texttt{mpg}, plot city mileage against highway mileage.
+\begin{itemize}
+\item Points: map \texttt{drv} to color inside \texttt{geom\_point()} only, and set an alpha so overlapping points stay visible.
+\item One straight smooth in black, dashed, with no gray band.
+The smooth is not colored by \texttt{drv}.
+\item Facet by \texttt{year}.
+\item Use \texttt{theme\_bw()}.
+Label the axes \texttt{Highway mpg} and \texttt{City mpg}.
+\end{itemize}
+In two sentences, say what happens to city mileage as highway mileage increases, and whether that pattern shows up in both years.
+Name one difference you can see between the panels.
+\end{enumerate}
+
+\item \textbf{May flights} (25 pts).
+Load \texttt{nycflights13}.
+
+\begin{enumerate}
+\item (10 pts) Use \texttt{flights} and \texttt{airlines}.
+One pipeline.
+\begin{itemize}
+\item Keep May (\texttt{month} is 5).
+\item Add the airline \texttt{name}. Match the tables on \texttt{carrier}.
+\item For each carrier, count the May flights and average \texttt{dep\_delay}.
+Call the count \texttt{n} and the average \texttt{mean\_dep}.
+Count every May flight, including a flight whose delay is missing.
+Skip missing delays only when you take the average.
+\item Keep carriers with \texttt{n} of at least 400.
+\item Arrange by \texttt{mean\_dep}, highest first, and show five rows.
+\item Keep \texttt{carrier}, \texttt{name}, \texttt{n}, and \texttt{mean\_dep}.
+\end{itemize}
+
+\item (8 pts) How many airports are the destination of at least one May flight?
+Use a filtering join.
+Take rows from \texttt{airports}, and match them to May rows of \texttt{flights}.
+The airport code is \texttt{faa}.
+The flight destination is \texttt{dest}.
+The result should be airports, without the flight columns added on.
+Print the number of airports.
+
+In one sentence, say what an \texttt{inner\_join()} would do in this part that the filtering join does not.
+
+\item (7 pts) Start from March flights that departed EWR.
+Join \texttt{weather} by \texttt{origin}, \texttt{year}, \texttt{month}, \texttt{day}, and \texttt{hour}.
+Keep flights whose \texttt{visib} is strictly below 2.
+How many flights remain?
+What is their mean \texttt{arr\_delay}?
+Ignore missing delays only inside the mean.
+Print both numbers.
+
+In one sentence, say what goes wrong if that join uses only \texttt{origin}.
+\end{enumerate}
+
+\item \textbf{Stalls} (30 pts).
+Enter this table. Do not change the text.
 
 \begin{lstlisting}
-## # A tibble: 10 x 5
-##    film              genre          date       weekday    rt
-##    <chr>             <fct>          <date>     <ord>   <dbl>
-##  1 Pusher            crime drama    1996-08-30 Fri        82
-##  2 Bleeder           crime drama    1999-08-06 Fri        NA
-##  3 Fear X            crime thriller 2003-01-19 Sun        59
-##  4 Pusher II         crime drama    2004-12-25 Sat       100
-##  5 Pusher 3          crime drama    2005-08-22 Mon        92
-##  6 Bronson           crime drama    2008-10-17 Fri        76
-##  7 Valhalla Rising   action         2009-09-04 Fri        70
-##  8 Drive             action         2011-05-20 Fri        92
-##  9 Only God Forgives crime thriller 2013-05-22 Wed        41
-## 10 The Neon Demon    horror         2016-05-20 Fri        58
-## [1] "crime drama" "action" "horror" "crime thriller"
+stalls <- tibble(
+  line = c(
+    "stall S-18 near post P2, fee 9 usd, note: open",
+    "stall S-4 near post P15, fee 3 cad, note: hold",
+    "zone Z-1 near post P2, fee 9 usd, note: open",
+    "notice: drop stall S-00",
+    "stall S-70 near post R8, fee 2.5 usd, note: open"
+  )
+)
 \end{lstlisting}
 
-\item (4 pts) Reproduce this plot.
-Note the reverse order of the days.
-The stored order runs Sunday through Saturday.
-The plot runs Saturday through Sunday, left to right.
-
-\begin{center}
-\includegraphics[width=0.92\textwidth]{graphics/sample-final-rt-weekday.png}
-\end{center}
-\end{enumerate}
-
-\item \textbf{College Scorecard} (30 pts).
-The data in \texttt{college\_score.csv} contain a subset of the variables
-in the 2017--2018 College Scorecard.
-These data contain information on colleges in the United States.
-The variables included are:
-\begin{itemize}
-\item \texttt{UNITID} and \texttt{OPEID}: identifiers for the colleges.
-\item \texttt{INSTNM}: institution name.
-\item \texttt{ADM\_RATE}: the admission rate.
-\item \texttt{SAT\_AVG}: average SAT equivalent score of students admitted.
-\item \texttt{UGDS}: enrollment of undergraduate certificate- or degree-seeking students.
-\item \texttt{COSTT4\_A}: average cost of attendance (academic-year institutions).
-\item \texttt{AVGFACSAL}: average faculty salary.
-\item \texttt{GRAD\_DEBT\_MDN}: the median debt for students who have completed.
-\item \texttt{AGE\_ENTRY}: average age of entry.
-\item \texttt{ICLEVEL}: level of institution
-(1 = 4-year, 2 = 2-year, 3 = less than 2-year).
-\item \texttt{MN\_EARN\_WNE\_P10}: mean earnings of students working and not
-enrolled 10 years after entry (from 2003--2004, adjusted for inflation to 2017).
-\end{itemize}
-
-In this question, the only non-tidyverse functions you may use are
-\texttt{head()}, \texttt{rank()}, and \texttt{is.na()}.
+A stall code looks like \texttt{S-18}.
+A post code is one capital letter and the digits after it, such as \texttt{P2} or \texttt{P15}.
+A fee is a number and a unit, \texttt{usd} or \texttt{cad}.
 
 \begin{enumerate}
-\item (2 pts) Read these data into R.
-Fix any issues with the variables you notice that may affect the questions below.
+\item (8 pts) From each \texttt{line}, extract the stall code.
+Keep a code only when \texttt{ near post} comes right after it.
+The zone line and the notice line should be \texttt{NA}.
+One \texttt{str\_extract()}.
+Use a positive lookahead.
+The letters \texttt{ near post} are a check.
+They must not be part of the text you return.
 
-\item (4 pts) Does there appear to be an association between the average cost
-of attendance and the mean earnings of students 10 years after enrollment
-for each level of the institution?
-Make an appropriate plot to justify your response.
-You will be evaluated on the appropriateness of the plot and the aesthetics of the plot.
+In one sentence, say what the lookahead checks, and why \texttt{ near post} is not in the match.
 
-\item (4 pts) Plot the distribution of the average age of entry.
-You will be evaluated on the appropriateness of the plot and the aesthetics of the plot.
+\item (7 pts) Extract the fee number, and only when the unit is \texttt{usd}.
+Return the number, not the unit.
+\texttt{3 cad} and the notice line should be \texttt{NA}.
+One \texttt{str\_extract()}.
+Use a positive lookahead.
 
-\item (4 pts) What are the 10 institutions that have the lowest average age
-of entry, and what is their average age?
+\item (7 pts) Extract the post code.
+A post code is one capital letter and every digit after it, and it stops at the comma.
+Leave out a post that is followed by \texttt{, fee 3}.
+The hold line should be \texttt{NA}.
+One \texttt{str\_extract()}.
+Use a negative lookahead.
+The match has to be the whole post code.
+A pattern that stops one digit early, and returns \texttt{P1} from \texttt{P15}, is wrong.
 
-\item (4 pts) Create the following variables (use \texttt{rank()}):
+\item (8 pts) Enter this table. Do not change the numbers.
+
+\begin{lstlisting}
+desks <- tibble(
+  desk = c("r", "t", "r", "k", "t", "r", "k", "t", "k", "r"),
+  mins = c(14, 8, 10, 16, 9, 20, 12, 6, 18, 8),
+  flag = c("in", "in", "in", "in", "in", "out", "in", "in", "in", "in")
+)
+\end{lstlisting}
+
+Drop rows whose \texttt{flag} is \texttt{"out"}.
+Recode \texttt{desk} with \texttt{fct\_recode()}:
+\texttt{r} becomes \texttt{Red}, \texttt{t} becomes \texttt{Tan}, and \texttt{k} becomes \texttt{Khaki}.
+Do this inside \texttt{mutate()}.
+Reorder \texttt{desk} by the mean of \texttt{mins}, lowest mean first.
+Use \texttt{fct\_reorder()} inside \texttt{mutate()}.
+Do not use \texttt{arrange()}.
+Draw a horizontal bar chart of the mean minutes for each desk.
+The desk with the highest mean should be the top bar.
+Do not sort the rows with \texttt{arrange()} to get that order.
+The level order has to do it.
+\end{enumerate}
+
+\item \textbf{A function} (10 extra credit).
+Write a function \texttt{per\_thousand(loans, members)}.
+
 \begin{itemize}
-\item \texttt{SAT\_AVG\_RANK}: the rank of the institution by average SAT score.
-The institution with the highest \texttt{SAT\_AVG} gets 1, the second highest gets 2, and so on.
-\item \texttt{ADM\_RATE\_RANK}: the rank of the institution by admission rate.
-The institution with the lowest admission rate gets 1, the second lowest gets 2, and so on.
-\item \texttt{MN\_EARN\_WNE\_P10\_RANK}: the rank of the institution by mean
-earnings six years post-graduation.
-The institution with the highest \texttt{MN\_EARN\_WNE\_P10\_RANK} gets 1,
-the second highest gets 2, and so on.
+\item If \texttt{loans} or \texttt{members} is not numeric, or the two lengths differ,
+stop with the message \texttt{loans and members must be numeric and the same length}.
+\item Drop every position where \texttt{loans} or \texttt{members} is not finite.
+\item If no positions remain, return \texttt{numeric(0)}.
+\item Otherwise return loans per 1000 members at the positions that remain.
 \end{itemize}
 
-\item (4 pts) Create a variable called \texttt{RANK} that contains the average
-of the three rankings from part 5.
-Which 10 institutions are the best in terms of \texttt{RANK}
-(the lowest average rank), and what is their rank?
+Write the function, then run it on these two pairs.
+The last call is meant to stop. Leave that error visible.
 
-\item (4 pts) What is American University's average rank?
-
-\item (4 pts) Many universities have ``American University'' in the name,
-for example ``American University of Puerto Rico'' and
-``National American University-Ellsworth AFB Extension''.
-Create a data frame called \texttt{americandf} that contains just the rows
-for universities with ``American University'' in the name.
-How many are there?
-\end{enumerate}
-
-\item \textbf{Scrabble words} (10 pts).
-Use only functions from the tidyverse.
-Do not use \texttt{str\_view()} or \texttt{str\_view\_all()} on these data.
-
-\begin{enumerate}
-\item (2 pts) The data frame in \texttt{subscrab.csv} contains a subset of
-the acceptable 2015 Scrabble words.
-Load this data frame into R.
-How many words are in this list?
-
-\item (4 pts) Find the number of double letters in each word.
-A double letter is a string of length two that has the same letter in each position.
-For example, \texttt{AALIIS} has two double letters (\texttt{AA} and \texttt{II}),
-and \texttt{ALAIIS} has one (\texttt{II}).
-
-\item (2 pts) Plot the distribution of the number of double letters.
-You will be evaluated on the appropriateness of the plot and the aesthetics of the plot.
-
-\item (2 pts) Of the words that have the most double letters, how many are the longest?
-How many doubles do they have, and what is their length?
-You should get more than one word.
-\end{enumerate}
+\begin{itemize}
+\item \texttt{c(40, NA, 22)} and \texttt{c(800, 900, 500)}
+\item \texttt{c(40, 22)} and \texttt{"800"}
+\end{itemize}
 \end{enumerate}
 
 \end{document}

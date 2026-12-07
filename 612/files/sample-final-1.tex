@@ -30,25 +30,38 @@
 \begin{document}
 
 \begin{center}
-{\LARGE\bfseries Final exam --- Sample 1}\\[0.35em]
+{\LARGE\bfseries Final exam}\\[0.35em]
 DATA 412/612
 \end{center}
 
 \vspace{0.2em}
 
-Practice exam, questions only. 50 points. Two hours and thirty minutes.
+You have 2 hours and 30 minutes.
+Questions 1 to 3 are 100 points.
+Question 4 is 10 points of extra credit.
 
-Put your answers in an R Markdown document and keep the code visible
+Put your name at the top of your R Markdown document.
+
+Keep the code visible
 (\texttt{knitr::opts\_chunk\$set(echo = TRUE)} in the setup chunk).
-You may use your notes and the course website.
-You may not use Google, any other website, or an LLM.
-Do not discuss the exam with anyone else.
-Use the tidyverse, not base R, where possible.
+Render to PDF.
+
+\begin{itemize}
+\item You may use your notes and the R help files inside RStudio.
+\item The only website you may use is \texttt{https://amousavi1.github.io/612/data-612.html}.
+\item You may not use Google, any other website, or an LLM.
+\item You may not communicate with anyone else.
+\item Use the tidyverse where a tidyverse verb exists.
+\item Either pipe is fine: \texttt{|>} or \texttt{\%>\%}.
+\item Partial credit is given for code that runs. If you are stuck, go to the next part.
+\end{itemize}
+
 The files for this exam are on the course data table:
-\texttt{refn.RData}, \texttt{college\_score.csv}, and \texttt{subscrab.csv}.
+\texttt{refn.RData}, \texttt{college\_score.csv},
+and \texttt{subscrab.csv}.
 
 \begin{enumerate}
-\item \textbf{Nicolas Winding Refn} (10 pts).
+\item \textbf{Nicolas Winding Refn} (20 pts).
 Nicolas Winding Refn is a Danish film director, most known for his
 2011 neo-noir film \emph{Drive}.
 The data frame in \texttt{refn.RData} contains the following variables.
@@ -61,8 +74,7 @@ The data frame in \texttt{refn.RData} contains the following variables.
 \end{itemize}
 
 \begin{enumerate}
-\item (1 pt) Read these data into R using \texttt{load()}.
-Showing you how to do this costs 1 point if you are unable to.
+\item (2 pts) Read these data into R using \texttt{load()}.
 
 \begin{lstlisting}
 ## # A tibble: 6 x 5
@@ -76,7 +88,7 @@ Showing you how to do this costs 1 point if you are unable to.
 ## 6 Bronson   crime 2008-10-17 Fri        76
 \end{lstlisting}
 
-\item (5 pts) The \texttt{crime} genre can be split into crime thriller
+\item (10 pts) The \texttt{crime} genre can be split into crime thriller
 and crime drama.
 Use forcats to add these levels to \texttt{genre} (which should be a factor),
 then label \emph{Fear X} and \emph{Only God Forgives} as crime thriller
@@ -102,7 +114,7 @@ It should look like this:
 ## [1] "crime drama" "action" "horror" "crime thriller"
 \end{lstlisting}
 
-\item (4 pts) Reproduce this plot.
+\item (8 pts) Reproduce this plot.
 Note the order of the days.
 
 \begin{center}
@@ -110,7 +122,7 @@ Note the order of the days.
 \end{center}
 \end{enumerate}
 
-\item \textbf{College Scorecard} (30 pts).
+\item \textbf{College Scorecard} (60 pts).
 The data in \texttt{college\_score.csv} contain a subset of the variables
 in the 2017--2018 College Scorecard.
 These data contain information on colleges in the United States.
@@ -135,22 +147,22 @@ In this question, the only non-tidyverse functions you may use are
 \texttt{head()}, \texttt{rank()}, and \texttt{is.na()}.
 
 \begin{enumerate}
-\item (2 pts) Read these data into R.
+\item (4 pts) Read these data into R.
 Fix any issues with the variables you notice that may affect the questions below.
 
-\item (4 pts) Does there appear to be an association between the average cost
+\item (8 pts) Does there appear to be an association between the average cost
 of attendance and the mean earnings of students 10 years after enrollment
 for each level of the institution?
 Make an appropriate plot to justify your response.
 You will be evaluated on the appropriateness of the plot and the aesthetics of the plot.
 
-\item (4 pts) Plot the distribution of the average age of entry.
+\item (8 pts) Plot the distribution of the average age of entry.
 You will be evaluated on the appropriateness of the plot and the aesthetics of the plot.
 
-\item (4 pts) What are the 10 institutions that have the lowest average age
+\item (8 pts) What are the 10 institutions that have the lowest average age
 of entry, and what is their average age?
 
-\item (4 pts) Create the following variables (use \texttt{rank()}):
+\item (8 pts) Create the following variables (use \texttt{rank()}):
 \begin{itemize}
 \item \texttt{SAT\_AVG\_RANK}: the rank of the institution by average SAT score.
 The institution with the highest \texttt{SAT\_AVG} gets 1, the second highest gets 2, and so on.
@@ -162,14 +174,14 @@ The institution with the highest \texttt{MN\_EARN\_WNE\_P10\_RANK} gets 1,
 the second highest gets 2, and so on.
 \end{itemize}
 
-\item (4 pts) Create a variable called \texttt{RANK} that contains the average
+\item (8 pts) Create a variable called \texttt{RANK} that contains the average
 of the three rankings from part 5.
 Which 10 institutions are the best in terms of \texttt{RANK}
 (the lowest average rank), and what is their rank?
 
-\item (4 pts) What is American University's average rank?
+\item (8 pts) What is American University's average rank?
 
-\item (4 pts) Many universities have ``American University'' in the name,
+\item (8 pts) Many universities have ``American University'' in the name,
 for example ``American University of Puerto Rico'' and
 ``National American University-Ellsworth AFB Extension''.
 Create a data frame called \texttt{americandf} that contains just the rows
@@ -177,28 +189,49 @@ for universities with ``American University'' in the name.
 How many are there?
 \end{enumerate}
 
-\item \textbf{Scrabble words} (10 pts).
+\item \textbf{Scrabble words} (20 pts).
 Use only functions from the tidyverse.
 Do not use \texttt{str\_view()} or \texttt{str\_view\_all()} on these data.
 
 \begin{enumerate}
-\item (2 pts) The data frame in \texttt{subscrab.csv} contains a subset of
+\item (4 pts) The data frame in \texttt{subscrab.csv} contains a subset of
 the acceptable 2015 Scrabble words.
 Load this data frame into R.
 How many words are in this list?
 
-\item (4 pts) Find the number of double letters in each word.
+\item (8 pts) Find the number of double letters in each word.
 A double letter is a string of length two that has the same letter in each position.
 For example, \texttt{AALIIS} has two double letters (\texttt{AA} and \texttt{II}),
 and \texttt{ALAIIS} has one (\texttt{II}).
 
-\item (2 pts) Plot the distribution of the number of double letters.
+\item (4 pts) Plot the distribution of the number of double letters.
 You will be evaluated on the appropriateness of the plot and the aesthetics of the plot.
 
-\item (2 pts) Of the words that have the most double letters, how many are the longest?
+\item (4 pts) Of the words that have the most double letters, how many are the longest?
 How many doubles do they have, and what is their length?
 You should get more than one word.
 \end{enumerate}
+
+\item \textbf{A function} (10 extra credit).
+Write a function of two arguments, \texttt{x} and \texttt{y}.
+
+\begin{itemize}
+\item If \texttt{x} or \texttt{y} is not numeric, or the two lengths differ,
+stop with the message \texttt{x and y must be numeric and the same length}.
+\item Drop every position where \texttt{x} or \texttt{y} is not finite.
+\texttt{NA}, \texttt{NaN}, \texttt{Inf}, and \texttt{-Inf} are not finite.
+\item If fewer than 2 positions remain, return \texttt{NA\_real\_}.
+\item Otherwise return the mean of the remaining \texttt{x} minus the mean of the remaining \texttt{y}.
+\end{itemize}
+
+Write the function, then run it on these three pairs.
+The last call is meant to stop. Leave that error visible.
+
+\begin{itemize}
+\item \texttt{c(1, NA, 4, Inf)} and \texttt{c(2, 3, 6, 1)}
+\item \texttt{c(1, NA\_real\_)} and \texttt{c(NA\_real\_, 4)}
+\item \texttt{c(1, 2)} and \texttt{"a"}
+\end{itemize}
 \end{enumerate}
 
 \end{document}
