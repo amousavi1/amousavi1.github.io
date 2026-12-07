@@ -1,0 +1,293 @@
+---
+title: "Final exam — Sample 1"
+subtitle: "Put your name here"
+author: "DATA 412/612"
+date: ""
+format:
+  pdf:
+    embed-resources: true
+    keep-tex: false
+execute:
+  echo: true
+  warning: true
+---
+
+You have 2 hours and 30 minutes. Questions 1 to 3 are 100 points. Question 4 is 10 points of extra credit.
+
+Put your name in the subtitle at the top of this file. Write each answer in the chunk under that part. Render to PDF. Submit this `.qmd` and the PDF before the 2 hours and 30 minutes are up.
+
+- You may use your notes and the R help files inside RStudio.
+- The only website you may use is <https://amousavi1.github.io/612/data-612.html>.
+- You may not use Google, any other website, or an LLM.
+- You may not communicate with anyone else.
+- Use the tidyverse where a tidyverse verb exists.
+- `library(tidyverse)` is enough. stringr and forcats are in it.
+- Either pipe is fine: `|>` or `%>%`.
+- Partial credit is given for code that runs. If you are stuck, go to the next part.
+
+The files for this exam are on the course data table: `refn.RData`, `college_score.csv`, and `subscrab.csv`.
+
+```{r}
+#| label: setup
+#| include: false
+
+library(tidyverse)
+```
+
+# 1. Nicolas Winding Refn (20 points)
+
+Nicolas Winding Refn is a Danish film director, most known for his 2011 neo-noir film *Drive*. The data frame in `refn.RData` contains these variables.
+
+- `film`: the name of the film.
+- `genre`: the genre of the film (a factor).
+- `rt`: the Rotten Tomatoes score of the film.
+- `date`: the release date (a Date).
+- `weekday`: the day of the week the film was released (a factor).
+
+## (a) Read the file (2 points)
+
+Read these data into R using `load()`.
+
+```{r}
+#| label: q1a
+
+
+```
+
+The first rows look like this.
+
+```
+## # A tibble: 6 x 5
+##   film      genre date       weekday    rt
+##   <chr>     <fct> <date>     <ord>   <dbl>
+## 1 Pusher    crime 1996-08-30 Fri        82
+## 2 Bleeder   crime 1999-08-06 Fri        NA
+## 3 Fear X    crime 2003-01-19 Sun        59
+## 4 Pusher II crime 2004-12-25 Sat       100
+## 5 Pusher 3  crime 2005-08-22 Mon        92
+## 6 Bronson   crime 2008-10-17 Fri        76
+```
+
+## (b) Crime thriller and crime drama (10 points)
+
+The `crime` genre can be split into crime thriller and crime drama. Use forcats to add these levels to `genre` (which should be a factor), then label *Fear X* and *Only God Forgives* as crime thriller and the rest of the crime films as crime drama. Finally, remove the `crime` level from `genre`. Print the new data frame.
+
+It should look like this.
+
+```
+## # A tibble: 10 x 5
+##    film              genre          date       weekday    rt
+##    <chr>             <fct>          <date>     <ord>   <dbl>
+##  1 Pusher            crime drama    1996-08-30 Fri        82
+##  2 Bleeder           crime drama    1999-08-06 Fri        NA
+##  3 Fear X            crime thriller 2003-01-19 Sun        59
+##  4 Pusher II         crime drama    2004-12-25 Sat       100
+##  5 Pusher 3          crime drama    2005-08-22 Mon        92
+##  6 Bronson           crime drama    2008-10-17 Fri        76
+##  7 Valhalla Rising   action         2009-09-04 Fri        70
+##  8 Drive             action         2011-05-20 Fri        92
+##  9 Only God Forgives crime thriller 2013-05-22 Wed        41
+## 10 The Neon Demon    horror         2016-05-20 Fri        58
+## [1] "crime drama" "action" "horror" "crime thriller"
+```
+
+```{r}
+#| label: q1b
+
+
+```
+
+## (c) The weekday plot (8 points)
+
+Reproduce this plot. Note the order of the days.
+
+```{r}
+#| label: q1-plot
+#| echo: false
+#| fig-align: center
+#| out-width: "92%"
+
+knitr::include_graphics("graphics/sample-final-rt-weekday.png")
+```
+
+```{r}
+#| label: q1c
+#| fig-width: 6.2
+#| fig-height: 3.6
+
+
+```
+
+# 2. College Scorecard (60 points)
+
+The data in `college_score.csv` contain a subset of the variables in the 2017--2018 College Scorecard. These data contain information on colleges in the United States. The variables included are:
+
+- `UNITID` and `OPEID`: identifiers for the colleges.
+- `INSTNM`: institution name.
+- `ADM_RATE`: the admission rate.
+- `SAT_AVG`: average SAT equivalent score of students admitted.
+- `UGDS`: enrollment of undergraduate certificate- or degree-seeking students.
+- `COSTT4_A`: average cost of attendance (academic-year institutions).
+- `AVGFACSAL`: average faculty salary.
+- `GRAD_DEBT_MDN`: the median debt for students who have completed.
+- `AGE_ENTRY`: average age of entry.
+- `ICLEVEL`: level of institution (1 = 4-year, 2 = 2-year, 3 = less than 2-year).
+- `MN_EARN_WNE_P10`: mean earnings of students working and not enrolled 10 years after entry (from 2003--2004, adjusted for inflation to 2017).
+
+In this question, the only non-tidyverse functions you may use are `head()`, `rank()`, and `is.na()`.
+
+## (a) Read and repair (4 points)
+
+Read these data into R. Fix any issues with the variables you notice that may affect the questions below.
+
+```{r}
+#| label: q2a
+
+
+```
+
+## (b) Cost and earnings (8 points)
+
+Does there appear to be an association between the average cost of attendance and the mean earnings of students 10 years after enrollment for each level of the institution? Make an appropriate plot to justify your response. You will be evaluated on the appropriateness of the plot and the aesthetics of the plot.
+
+```{r}
+#| label: q2b
+#| fig-width: 7
+#| fig-height: 4
+
+
+```
+
+## (c) Age of entry (8 points)
+
+Plot the distribution of the average age of entry. You will be evaluated on the appropriateness of the plot and the aesthetics of the plot.
+
+```{r}
+#| label: q2c
+#| fig-width: 6
+#| fig-height: 3.6
+
+
+```
+
+## (d) Youngest institutions (8 points)
+
+What are the 10 institutions that have the lowest average age of entry, and what is their average age?
+
+```{r}
+#| label: q2d
+
+
+```
+
+## (e) Three ranks (8 points)
+
+Create the following variables. Use `rank()`.
+
+- `SAT_AVG_RANK`: the rank of the institution by average SAT score. The institution with the highest `SAT_AVG` gets 1, the second highest gets 2, and so on.
+- `ADM_RATE_RANK`: the rank of the institution by admission rate. The institution with the lowest admission rate gets 1, the second lowest gets 2, and so on.
+- `MN_EARN_WNE_P10_RANK`: the rank of the institution by mean earnings six years post-graduation. The institution with the highest `MN_EARN_WNE_P10_RANK` gets 1, the second highest gets 2, and so on.
+
+```{r}
+#| label: q2e
+
+
+```
+
+## (f) Average rank (8 points)
+
+Create a variable called `RANK` that contains the average of the three rankings from part (e). Which 10 institutions are the best in terms of `RANK` (the lowest average rank), and what is their rank?
+
+```{r}
+#| label: q2f
+
+
+```
+
+## (g) American University (8 points)
+
+What is American University's average rank?
+
+```{r}
+#| label: q2g
+
+
+```
+
+## (h) Names that contain American University (8 points)
+
+Many universities have "American University" in the name, for example "American University of Puerto Rico" and "National American University-Ellsworth AFB Extension". Create a data frame called `americandf` that contains just the rows for universities with "American University" in the name. How many are there?
+
+```{r}
+#| label: q2h
+
+
+```
+
+# 3. Scrabble words (20 points)
+
+Use only functions from the tidyverse. Do not use `str_view()` or `str_view_all()` on these data.
+
+## (a) How many words (4 points)
+
+The data frame in `subscrab.csv` contains a subset of the acceptable 2015 Scrabble words. Load this data frame into R. How many words are in this list?
+
+```{r}
+#| label: q3a
+
+
+```
+
+## (b) Double letters (8 points)
+
+Find the number of double letters in each word. A double letter is a string of length two that has the same letter in each position. For example, `AALIIS` has two double letters (`AA` and `II`), and `ALAIIS` has one (`II`).
+
+```{r}
+#| label: q3b
+
+
+```
+
+## (c) The distribution (4 points)
+
+Plot the distribution of the number of double letters. You will be evaluated on the appropriateness of the plot and the aesthetics of the plot.
+
+```{r}
+#| label: q3c
+#| fig-width: 6
+#| fig-height: 3.6
+
+
+```
+
+## (d) The longest of the most (4 points)
+
+Of the words that have the most double letters, how many are the longest? How many doubles do they have, and what is their length? You should get more than one word.
+
+```{r}
+#| label: q3d
+
+
+```
+
+# 4. A function (10 extra credit)
+
+Write a function of two arguments, `x` and `y`.
+
+- If `x` or `y` is not numeric, or the two lengths differ, stop with the message `x and y must be numeric and the same length`.
+- Drop every position where `x` or `y` is not finite. `NA`, `NaN`, `Inf`, and `-Inf` are not finite.
+- If fewer than 2 positions remain, return `NA_real_`.
+- Otherwise return the mean of the remaining `x` minus the mean of the remaining `y`.
+
+Write the function, then run it on these three pairs. This chunk already has `#| error: true`, so the last call can stop and the document still renders. Leave that error visible.
+
+- `c(1, NA, 4, Inf)` and `c(2, 3, 6, 1)`
+- `c(1, NA_real_)` and `c(NA_real_, 4)`
+- `c(1, 2)` and `"a"`
+
+```{r}
+#| label: q4
+#| error: true
+
+
+```

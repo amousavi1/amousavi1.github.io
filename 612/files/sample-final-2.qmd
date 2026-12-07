@@ -1,0 +1,301 @@
+---
+title: "Final exam — Sample 2"
+subtitle: "Put your name here"
+author: "DATA 412/612"
+date: ""
+format:
+  pdf:
+    embed-resources: true
+    keep-tex: false
+execute:
+  echo: true
+  warning: true
+---
+
+You have 2 hours and 30 minutes. Questions 1 to 4 are 100 points. Question 5 is 10 points of extra credit.
+
+Put your name in the subtitle at the top of this file. Write each answer in the chunk under that part. Render to PDF. Submit this `.qmd` and the PDF before the 2 hours and 30 minutes are up.
+
+- You may use your notes and the R help files inside RStudio.
+- The only website you may use is <https://amousavi1.github.io/612/data-612.html>.
+- You may not use Google, any other website, or an LLM.
+- You may not communicate with anyone else.
+- Use the tidyverse where a tidyverse verb exists.
+- `library(tidyverse)` is enough for questions 1, 2, 4, and 5. `mpg` comes with ggplot2. For question 3, also load `nycflights13`.
+- Either pipe is fine: `|>` or `%>%`.
+- Partial credit is given for code that runs. If you are stuck, go to the next part.
+
+```{r}
+#| label: setup
+#| include: false
+
+library(tidyverse)
+```
+
+# 1. Branches (20 points)
+
+The chunk below is complete. Use `branches` and `slips`. Do not edit the chunk.
+
+```{r}
+#| label: q1-data
+
+branches <- tribble(
+  ~branch, ~SP2024, ~FA2024, ~SP2025,
+  "Adams",    40L,     55L,     NA,
+  "Baker",     NA,     30L,    36L,
+  "Clark",     NA,      NA,     NA,
+  "Davis",    22L,     24L,    28L
+)
+
+slips <- tribble(
+  ~branch, ~slip,
+  "Adams", "40/800",
+  "Baker", "30/900",
+  "Davis", "22/500",
+  "Clark", "18/600"
+)
+
+branches
+slips
+```
+
+## (a) One row per branch and term (8 points)
+
+`SP2024`, `FA2024`, and `SP2025` are three terms of one variable. Lengthen those columns.
+
+- Put the term in `term`. Strip the letters `SP` and `FA`, and store `term` as an integer.
+- Put the cells in `loans`.
+- Drop rows where `loans` is missing.
+
+Save that table as `loans_long`, and print it.
+
+```{r}
+#| label: q1a
+
+
+```
+
+In one sentence, name the branch that disappears, and say why.
+
+## (b) A mean for each branch that remains (6 points)
+
+Use `loans_long`. Each row is already one branch in one term, so do not lengthen `branches` again.
+
+Make one row per branch. `n` is how many terms that branch still has. `mean_loans` is the mean of `loans` for that branch. Arrange by `mean_loans`, highest first.
+
+```{r}
+#| label: q1b
+
+
+```
+
+## (c) A rate from one cell (6 points)
+
+In `slips`, the column `slip` holds loans and members in one cell, separated by `/`.
+
+Split `slip` into `loans` and `members`. Both must be numbers, not text. Add `per_thousand`, equal to loans per 1000 members. Arrange by `per_thousand`, highest first. Break a tie by `branch`, A to Z. Keep `branch`, `loans`, `members`, and `per_thousand`.
+
+```{r}
+#| label: q1c
+
+
+```
+
+# 2. Mileage (25 points)
+
+Use `mpg`.
+
+## (a) A filtered list (10 points)
+
+One pipeline. Keep 1999 cars in class `compact` or `subcompact` with `cty` at least 20. How many cars is that? Show the five with the highest `cty`. Break remaining ties by `hwy`, highest first. Keep `manufacturer`, `model`, `year`, `cyl`, `cty`, and `hwy`.
+
+```{r}
+#| label: q2a
+
+
+```
+
+## (b) One picture (15 points)
+
+From `mpg`, plot city mileage against highway mileage.
+
+- Points: map `drv` to color inside `geom_point()` only, and set an alpha so overlapping points stay visible.
+- One straight smooth in black, dashed, with no gray band. The smooth is not colored by `drv`.
+- Facet by `year`.
+- Use `theme_bw()`. Label the axes `Highway mpg` and `City mpg`.
+
+```{r}
+#| label: q2b
+#| fig-width: 7
+#| fig-height: 4
+
+
+```
+
+In two sentences, say what happens to city mileage as highway mileage increases, and whether that pattern shows up in both years. Name one difference you can see between the panels.
+
+# 3. May flights (25 points)
+
+Load `nycflights13` in these chunks.
+
+## (a) Five May carriers (10 points)
+
+Use `flights` and `airlines`. One pipeline.
+
+- Keep May (`month` is 5).
+- Add the airline `name`. Match the tables on `carrier`.
+- For each carrier, count the May flights and average `dep_delay`. Call the count `n` and the average `mean_dep`. Count every May flight, including a flight whose delay is missing. Skip missing delays only when you take the average.
+- Keep carriers with `n` of at least 400.
+- Arrange by `mean_dep`, highest first, and show five rows.
+- Keep `carrier`, `name`, `n`, and `mean_dep`.
+
+```{r}
+#| label: q3a
+
+
+```
+
+## (b) May destinations (8 points)
+
+How many airports are the destination of at least one May flight?
+
+Use a filtering join. Take rows from `airports`, and match them to May rows of `flights`. The airport code is `faa`. The flight destination is `dest`. The result should be airports, without the flight columns added on.
+
+Print the number of airports.
+
+```{r}
+#| label: q3b
+
+
+```
+
+In one sentence, say what an `inner_join()` would do in this part that the filtering join does not.
+
+## (c) Low visibility at EWR (7 points)
+
+Start from March flights that departed EWR. Join `weather` by `origin`, `year`, `month`, `day`, and `hour`. Keep flights whose `visib` is strictly below 2.
+
+How many flights remain? What is their mean `arr_delay`? Ignore missing delays only inside the mean. Print both numbers.
+
+```{r}
+#| label: q3c
+
+
+```
+
+In one sentence, say what goes wrong if that join uses only `origin`.
+
+# 4. Stalls (30 points)
+
+The chunk below is complete. Use `stalls`. Do not edit the chunk.
+
+A stall code looks like `S-18`. A post code is one capital letter and the digits after it, such as `P2` or `P15`. A fee is a number and a unit, `usd` or `cad`.
+
+```{r}
+#| label: q4-data
+
+stalls <- tibble(
+  line = c(
+    "stall S-18 near post P2, fee 9 usd, note: open",
+    "stall S-4 near post P15, fee 3 cad, note: hold",
+    "zone Z-1 near post P2, fee 9 usd, note: open",
+    "notice: drop stall S-00",
+    "stall S-70 near post R8, fee 2.5 usd, note: open"
+  )
+)
+
+stalls
+```
+
+## (a) Stall codes (8 points)
+
+From each `line`, extract the stall code. Keep a code only when ` near post` comes right after it. The zone line and the notice line should be `NA`.
+
+One `str_extract()`. Use a positive lookahead. The letters ` near post` are a check. They must not be part of the text you return.
+
+```{r}
+#| label: q4a
+
+
+```
+
+In one sentence, say what the lookahead checks, and why ` near post` is not in the match.
+
+## (b) Fees in dollars (7 points)
+
+Extract the fee number, and only when the unit is `usd`. Return the number, not the unit. `3 cad` and the notice line should be `NA`.
+
+One `str_extract()`. Use a positive lookahead.
+
+```{r}
+#| label: q4b
+
+
+```
+
+## (c) Posts that are not a 3 cad hold (7 points)
+
+Extract the post code. A post code is one capital letter and every digit after it, and it stops at the comma.
+
+Leave out a post that is followed by `, fee 3`. The hold line should be `NA`.
+
+One `str_extract()`. Use a negative lookahead. The match has to be the whole post code. A pattern that stops one digit early, and returns `P1` from `P15`, is wrong.
+
+```{r}
+#| label: q4c
+
+
+```
+
+## (d) Desks (8 points)
+
+The chunk below is complete. Use `desks`. Do not edit the chunk.
+
+```{r}
+#| label: q4d-data
+
+desks <- tibble(
+  desk = c("r", "t", "r", "k", "t", "r", "k", "t", "k", "r"),
+  mins = c(14, 8, 10, 16, 9, 20, 12, 6, 18, 8),
+  flag = c("in", "in", "in", "in", "in", "out", "in", "in", "in", "in")
+)
+
+desks
+```
+
+Drop rows whose `flag` is `"out"`.
+
+Recode `desk` with `fct_recode()`: `r` becomes `Red`, `t` becomes `Tan`, and `k` becomes `Khaki`. Do this inside `mutate()`.
+
+Reorder `desk` by the mean of `mins`, lowest mean first. Use `fct_reorder()` inside `mutate()`. Do not use `arrange()`.
+
+Draw a horizontal bar chart of the mean minutes for each desk. The desk with the highest mean should be the top bar. Do not sort the rows with `arrange()` to get that order. The level order has to do it.
+
+```{r}
+#| label: q4d
+#| fig-width: 6
+#| fig-height: 3.2
+
+
+```
+
+# 5. A function (10 extra credit)
+
+Write a function `per_thousand(loans, members)`.
+
+- If `loans` or `members` is not numeric, or the two lengths differ, stop with the message `loans and members must be numeric and the same length`.
+- Drop every position where `loans` or `members` is not finite.
+- If no positions remain, return `numeric(0)`.
+- Otherwise return loans per 1000 members at the positions that remain.
+
+Write the function, then run it on these two pairs. This chunk already has `#| error: true`, so the last call can stop and the document still renders. Leave that error visible.
+
+- `c(40, NA, 22)` and `c(800, 900, 500)`
+- `c(40, 22)` and `"800"`
+
+```{r}
+#| label: q5
+#| error: true
+
+
+```
