@@ -111,7 +111,7 @@
                     <header>
                         <h1 id="page-title" class="page__title" itemprop="name">7.1 tidyr: Tidy Data and pivot_longer()</h1>
                     </header>
-                                                                                                    <section class="page__content" itemprop="text">
+                                                                                                                        <section class="page__content" itemprop="text">
                         <p class="lecture-meta">
                             <a href="data-612.html">DATA 412/612</a> &middot; <a href="data-612-week-7.html">Week 7</a> &middot;
                             <a href="files/tidyr-tidy-longer.pdf" target="_blank" rel="noopener">PDF</a>
@@ -204,6 +204,20 @@ variable, so those names are values in disguise. You cannot
 <p>The result has one row per country-year. <code>year</code> is
 character because it came from names. Section 6 turns that text into an
 integer inside the pivot.</p>
+<p><code>gather()</code> is the older spelling of the same lengthening.
+<code>key</code> is <code>names_to</code>. <code>value</code> is
+<code>values_to</code>. Prefer <code>pivot_longer()</code>.</p>
+<pre><code class="language-r">table4a |&gt;
+  gather(`1999`, `2000`, key = &quot;year&quot;, value = &quot;cases&quot;)</code></pre>
+<pre><code>## # A tibble: 6 × 3
+##   country     year   cases
+##   &lt;chr&gt;       &lt;chr&gt;  &lt;dbl&gt;
+## 1 Afghanistan 1999     745
+## 2 Brazil      1999   37737
+## 3 China       1999  212258
+## 4 Afghanistan 2000    2666
+## 5 Brazil      2000   80488
+## 6 China       2000  213766</code></pre>
 <p><code>cols</code> uses the same helpers as <code>select()</code>.
 <code>cols = -country</code> is the usual shortcut when every other
 column should lengthen.</p>
@@ -482,6 +496,24 @@ North was <code>NA</code>. East in 2023 and West in 2022 drop out for
 the same reason. Use this when a missing cell means that combination was
 never measured. Leave the <code>NA</code> in when the value is unknown
 but the row should stay.</p>
+<p><code>drop_na()</code> does that drop after the table already exists.
+Name the column to drop only when that column is missing. With no
+arguments, a row drops when any column is missing.</p>
+<pre><code class="language-r">sales |&gt;
+  pivot_longer(
+    cols = starts_with(&quot;FY&quot;),
+    names_to = &quot;year&quot;,
+    values_to = &quot;revenue&quot;,
+    names_prefix = &quot;FY&quot;
+  ) |&gt;
+  drop_na(revenue)</code></pre>
+<pre><code>## # A tibble: 4 × 3
+##   region year  revenue
+##   &lt;chr&gt;  &lt;chr&gt;   &lt;int&gt;
+## 1 East   2021      100
+## 2 East   2022      120
+## 3 West   2021       80
+## 4 West   2023       95</code></pre>
 <hr />
 </div>
 <div id="practice" class="section level2">
@@ -517,7 +549,7 @@ you leave out <code>names_transform</code>.</li>
         <div class="page__footer">
             <footer>
                 <div class="page__footer-copyright">&copy; 2026 Ahmad Mousavi</div>
-                <div class="page__footer-updated">Last updated: <time class="js-site-last-updated" datetime="2026-12-08T15:09:14-05:00">December 8, 2026, 3:09 PM EST</time></div>
+                <div class="page__footer-updated">Last updated: <time class="js-site-last-updated" datetime="2026-12-08T18:09:40-05:00">December 8, 2026, 6:09 PM EST</time></div>
             </footer>
         </div>
 

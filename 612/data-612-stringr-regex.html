@@ -111,7 +111,7 @@
                     <header>
                         <h1 id="page-title" class="page__title" itemprop="name">9.2 stringr: Regular Expressions</h1>
                     </header>
-                                                                                <section class="page__content" itemprop="text">
+                                                                                                    <section class="page__content" itemprop="text">
                         <p class="lecture-meta">
                             <a href="data-612.html">DATA 412/612</a> &middot; <a href="data-612-week-9.html">Week 9</a> &middot;
                             <a href="files/stringr-regex.pdf" target="_blank" rel="noopener">PDF</a>
@@ -153,8 +153,13 @@ str_view(words, &quot;ie&quot;)</code></pre>
 ## [781] │ soc&lt;ie&gt;ty
 ## [872] │ t&lt;ie&gt;
 ## [918] │ v&lt;ie&gt;w</code></pre>
-<p><code>str_view()</code> shows the match. It is the fastest way to
-test a pattern.</p>
+<p><code>str_view()</code> shows the first match.
+<code>str_view_all()</code> shows every match.</p>
+<pre><code class="language-r">str_view_all(c(&quot;banana&quot;, &quot;band&quot;), &quot;an&quot;)</code></pre>
+<pre><code>## [1] │ b&lt;an&gt;&lt;an&gt;a
+## [2] │ b&lt;an&gt;d</code></pre>
+<p><code>banana</code> contains <code>an</code> twice. <code>band</code>
+contains it once.</p>
 <hr />
 </div>
 <div id="the-language-in-pieces" class="section level2">
@@ -594,7 +599,7 @@ them).</p>
         <div class="page__footer">
             <footer>
                 <div class="page__footer-copyright">&copy; 2026 Ahmad Mousavi</div>
-                <div class="page__footer-updated">Last updated: <time class="js-site-last-updated" datetime="2026-12-08T15:09:14-05:00">December 8, 2026, 3:09 PM EST</time></div>
+                <div class="page__footer-updated">Last updated: <time class="js-site-last-updated" datetime="2026-12-08T18:09:40-05:00">December 8, 2026, 6:09 PM EST</time></div>
             </footer>
         </div>
 

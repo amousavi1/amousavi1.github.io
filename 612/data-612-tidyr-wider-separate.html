@@ -111,7 +111,7 @@
                     <header>
                         <h1 id="page-title" class="page__title" itemprop="name">7.2 tidyr: pivot_wider(), separate(), unite()</h1>
                     </header>
-                                                                                <section class="page__content" itemprop="text">
+                                                                                                    <section class="page__content" itemprop="text">
                         <p class="lecture-meta">
                             <a href="data-612.html">DATA 412/612</a> &middot; <a href="data-612-week-7.html">Week 7</a> &middot;
                             <a href="files/tidyr-wider-separate.pdf" target="_blank" rel="noopener">PDF</a>
@@ -189,6 +189,20 @@ before you widen.</p>
 string or a position. <code>convert = TRUE</code> runs
 <code>type.convert()</code> so the pieces become numbers when they look
 like numbers.</p>
+<p><code>separate_wider_delim()</code> is the same split when the
+separator is a fixed string. The pieces stay text. <code>delim</code> is
+the separator, and <code>names</code> names the new columns.</p>
+<pre><code class="language-r">table3 |&gt;
+  separate_wider_delim(rate, delim = &quot;/&quot;, names = c(&quot;cases&quot;, &quot;population&quot;))</code></pre>
+<pre><code>## # A tibble: 6 × 4
+##   country      year cases  population
+##   &lt;chr&gt;       &lt;dbl&gt; &lt;chr&gt;  &lt;chr&gt;     
+## 1 Afghanistan  1999 745    19987071  
+## 2 Afghanistan  2000 2666   20595360  
+## 3 Brazil       1999 37737  172006362 
+## 4 Brazil       2000 80488  174504898 
+## 5 China        1999 212258 1272915272
+## 6 China        2000 213766 1280428583</code></pre>
 <p>Too many pieces: <code>extra = "merge"</code> or <code>"drop"</code>.
 Too few: <code>fill = "right"</code> or <code>"left"</code>.</p>
 <hr />
@@ -271,7 +285,7 @@ two columns again with a comma.</li>
         <div class="page__footer">
             <footer>
                 <div class="page__footer-copyright">&copy; 2026 Ahmad Mousavi</div>
-                <div class="page__footer-updated">Last updated: <time class="js-site-last-updated" datetime="2026-12-08T15:09:14-05:00">December 8, 2026, 3:09 PM EST</time></div>
+                <div class="page__footer-updated">Last updated: <time class="js-site-last-updated" datetime="2026-12-08T18:09:40-05:00">December 8, 2026, 6:09 PM EST</time></div>
             </footer>
         </div>
 

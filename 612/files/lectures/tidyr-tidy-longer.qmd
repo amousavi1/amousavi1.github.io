@@ -86,6 +86,15 @@ table4a |>
 
 The result has one row per country-year. `year` is character because it came from names. Section 6 turns that text into an integer inside the pivot.
 
+`gather()` is the older spelling of the same lengthening. `key` is `names_to`. `value` is `values_to`. Prefer `pivot_longer()`.
+
+```{r}
+#| label: chunk-gather
+#| warning: true
+table4a |>
+  gather(`1999`, `2000`, key = "year", value = "cases")
+```
+
 `cols` uses the same helpers as `select()`. `cols = -country` is the usual shortcut when every other column should lengthen.
 
 ```{r}
@@ -261,6 +270,20 @@ sales |>
 ```
 
 Four rows remain. North disappears, because every revenue cell for North was `NA`. East in 2023 and West in 2022 drop out for the same reason. Use this when a missing cell means that combination was never measured. Leave the `NA` in when the value is unknown but the row should stay.
+
+`drop_na()` does that drop after the table already exists. Name the column to drop only when that column is missing. With no arguments, a row drops when any column is missing.
+
+```{r}
+#| label: chunk-drop-na
+sales |>
+  pivot_longer(
+    cols = starts_with("FY"),
+    names_to = "year",
+    values_to = "revenue",
+    names_prefix = "FY"
+  ) |>
+  drop_na(revenue)
+```
 
 ---
 

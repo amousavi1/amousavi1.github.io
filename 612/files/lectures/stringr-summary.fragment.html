@@ -380,10 +380,6 @@ final item, and skips the extra comma when there are only two</td>
 <div id="sorting-order-viewing-encoding" class="section level2">
 <h2>9. Sorting, order, viewing, encoding</h2>
 <table>
-<colgroup>
-<col width="50%" />
-<col width="50%" />
-</colgroup>
 <thead>
 <tr class="header">
 <th>Function</th>
@@ -405,17 +401,21 @@ final item, and skips the extra comma when there are only two</td>
 </tr>
 <tr class="even">
 <td><code>str_view(x, p)</code></td>
-<td>Visually highlight matches (great for debugging regex)</td>
+<td>Visually highlight the first match</td>
 </tr>
 <tr class="odd">
+<td><code>str_view_all(x, p)</code></td>
+<td>Visually highlight every match</td>
+</tr>
+<tr class="even">
 <td><code>str_conv(x, enc)</code></td>
 <td>Convert encoding</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>str_escape(x)</code></td>
 <td>Escape regex special characters</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>str_unique(x)</code></td>
 <td>Unique strings</td>
 </tr>

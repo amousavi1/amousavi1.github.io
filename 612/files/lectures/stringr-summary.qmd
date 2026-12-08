@@ -119,7 +119,8 @@ Backreferences in replacements use `\\1`: `str_replace("John Smith", "(\\w+) (\\
 | `str_sort(x)` | Sort strings (locale-aware) |
 | `str_order(x)` | Return sort order indices |
 | `str_rank(x)` | Rank strings |
-| `str_view(x, p)` | Visually highlight matches (great for debugging regex) |
+| `str_view(x, p)` | Visually highlight the first match | `str_view("banana", "an")` |
+| `str_view_all(x, p)` | Visually highlight every match | `str_view_all("banana", "an")` |
 | `str_conv(x, enc)` | Convert encoding |
 | `str_escape(x)` | Escape regex special characters |
 | `str_unique(x)` | Unique strings |

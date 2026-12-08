@@ -111,7 +111,7 @@
                     <header>
                         <h1 id="page-title" class="page__title" itemprop="name">6.2 readr: Parsers</h1>
                     </header>
-                                                                                <section class="page__content" itemprop="text">
+                                                                                                    <section class="page__content" itemprop="text">
                         <p class="lecture-meta">
                             <a href="data-612.html">DATA 412/612</a> &middot; <a href="data-612-week-6.html">Week 6</a> &middot;
                             <a href="files/readr-parsers.pdf" target="_blank" rel="noopener">PDF</a>
@@ -221,7 +221,31 @@ estate &lt;- read_csv(
   &quot;data/estate.csv&quot;,
   col_types = cols(price = col_double(), ac = col_logical())
 )</code></pre>
-<p><code>problems(estate)</code> lists rows that did not parse.</p>
+<p><code>col_character()</code> keeps a column as text.
+<code>col_double()</code> and <code>col_logical()</code> are the same
+idea for numbers and true/false. <code>spec()</code> prints the
+specification <code>read_csv()</code> used. The import message that says
+to see <code>spec(...)</code> means this object.</p>
+<pre><code class="language-r">tiny &lt;- read_csv(
+  I(&quot;price,street,ok
+2.5,Oak,true
+&quot;),
+  col_types = cols(
+    price = col_double(),
+    street = col_character(),
+    ok = col_logical()
+  ),
+  show_col_types = FALSE
+)
+spec(tiny)</code></pre>
+<pre><code>## cols(
+##   price = col_double(),
+##   street = col_character(),
+##   ok = col_logical()
+## )</code></pre>
+<p><code>I()</code> tells <code>read_csv()</code> that the string is the
+file contents, not a path. <code>problems(estate)</code> lists rows that
+did not parse.</p>
 <hr />
 </div>
 <div id="practice" class="section level2">
@@ -245,7 +269,7 @@ estate &lt;- read_csv(
         <div class="page__footer">
             <footer>
                 <div class="page__footer-copyright">&copy; 2026 Ahmad Mousavi</div>
-                <div class="page__footer-updated">Last updated: <time class="js-site-last-updated" datetime="2026-12-08T15:09:14-05:00">December 8, 2026, 3:09 PM EST</time></div>
+                <div class="page__footer-updated">Last updated: <time class="js-site-last-updated" datetime="2026-12-08T18:09:40-05:00">December 8, 2026, 6:09 PM EST</time></div>
             </footer>
         </div>
 

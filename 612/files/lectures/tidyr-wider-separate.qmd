@@ -74,6 +74,14 @@ table3 |>
 
 `into` names the new columns. `sep` can be a string or a position. `convert = TRUE` runs `type.convert()` so the pieces become numbers when they look like numbers.
 
+`separate_wider_delim()` is the same split when the separator is a fixed string. The pieces stay text. `delim` is the separator, and `names` names the new columns.
+
+```{r}
+#| label: chunk-wider-delim
+table3 |>
+  separate_wider_delim(rate, delim = "/", names = c("cases", "population"))
+```
+
 Too many pieces: `extra = "merge"` or `"drop"`. Too few: `fill = "right"` or `"left"`.
 
 ---

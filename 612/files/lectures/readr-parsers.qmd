@@ -102,7 +102,23 @@ estate <- read_csv(
 )
 ```
 
-`problems(estate)` lists rows that did not parse.
+`col_character()` keeps a column as text. `col_double()` and `col_logical()` are the same idea for numbers and true/false. `spec()` prints the specification `read_csv()` used. The import message that says to see `spec(...)` means this object.
+
+```{r}
+#| label: chunk-spec
+tiny <- read_csv(
+  I("price,street,ok\n2.5,Oak,true\n"),
+  col_types = cols(
+    price = col_double(),
+    street = col_character(),
+    ok = col_logical()
+  ),
+  show_col_types = FALSE
+)
+spec(tiny)
+```
+
+`I()` tells `read_csv()` that the string is the file contents, not a path. `problems(estate)` lists rows that did not parse.
 
 ---
 

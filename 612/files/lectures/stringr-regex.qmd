@@ -38,7 +38,14 @@ library(tidyverse)
 str_view(words, "ie")
 ```
 
-`str_view()` shows the match. It is the fastest way to test a pattern.
+`str_view()` shows the first match. `str_view_all()` shows every match.
+
+```{r}
+#| label: chunk-view-all
+str_view_all(c("banana", "band"), "an")
+```
+
+`banana` contains `an` twice. `band` contains it once.
 
 ---
 

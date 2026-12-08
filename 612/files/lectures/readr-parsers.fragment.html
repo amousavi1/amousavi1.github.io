@@ -106,7 +106,29 @@ estate &lt;- read_csv(
   &quot;data/estate.csv&quot;,
   col_types = cols(price = col_double(), ac = col_logical())
 )</code></pre>
-<p><code>problems(estate)</code> lists rows that did not parse.</p>
+<p><code>col_character()</code> keeps a column as text.
+<code>col_double()</code> and <code>col_logical()</code> are the same
+idea for numbers and true/false. <code>spec()</code> prints the
+specification <code>read_csv()</code> used. The import message that says
+to see <code>spec(...)</code> means this object.</p>
+<pre class="r"><code>tiny &lt;- read_csv(
+  I(&quot;price,street,ok\n2.5,Oak,true\n&quot;),
+  col_types = cols(
+    price = col_double(),
+    street = col_character(),
+    ok = col_logical()
+  ),
+  show_col_types = FALSE
+)
+spec(tiny)</code></pre>
+<pre><code>## cols(
+##   price = col_double(),
+##   street = col_character(),
+##   ok = col_logical()
+## )</code></pre>
+<p><code>I()</code> tells <code>read_csv()</code> that the string is the
+file contents, not a path. <code>problems(estate)</code> lists rows that
+did not parse.</p>
 <hr />
 </div>
 <div id="practice" class="section level2">

@@ -38,8 +38,13 @@ str_view(words, &quot;ie&quot;)</code></pre>
 ## [781] │ soc&lt;ie&gt;ty
 ## [872] │ t&lt;ie&gt;
 ## [918] │ v&lt;ie&gt;w</code></pre>
-<p><code>str_view()</code> shows the match. It is the fastest way to
-test a pattern.</p>
+<p><code>str_view()</code> shows the first match.
+<code>str_view_all()</code> shows every match.</p>
+<pre class="r"><code>str_view_all(c(&quot;banana&quot;, &quot;band&quot;), &quot;an&quot;)</code></pre>
+<pre><code>## [1] │ b&lt;an&gt;&lt;an&gt;a
+## [2] │ b&lt;an&gt;d</code></pre>
+<p><code>banana</code> contains <code>an</code> twice. <code>band</code>
+contains it once.</p>
 <hr />
 </div>
 <div id="the-language-in-pieces" class="section level2">
