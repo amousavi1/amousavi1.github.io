@@ -111,7 +111,7 @@
                     <header>
                         <h1 id="page-title" class="page__title" itemprop="name">3.2 ggplot2: Geoms</h1>
                     </header>
-                                                                                                                                                                                                        <section class="page__content" itemprop="text">
+                                                                                                                                                                                                                            <section class="page__content" itemprop="text">
                         <p class="lecture-meta">
                             <a href="data-612.html">DATA 412/612</a> &middot; <a href="data-612-week-3.html">Week 3</a> &middot;
                             <a href="files/ggplot2-geoms.pdf" target="_blank" rel="noopener">PDF</a>
@@ -139,9 +139,16 @@ with a gray standard-error band.</p>
 <p><img src="files/lectures/_figs/ggplot2-geoms/smooth-linetype-drv-1.png" alt="" width="720" style="display: block; margin: auto;" /></p>
 <p><code>color</code> is usually easier to read than
 <code>linetype</code>.</p>
-<p><code>method = lm</code> is ordinary least squares. For a binary 0/1
-response, <code>method = glm</code> with a binomial family is a logistic
-curve:</p>
+<p><code>method = lm</code> is ordinary least squares.
+<code>geom_abline()</code> draws a straight line whose slope and
+intercept you choose. It is not fitted to the points.
+<code>linetype = "dashed"</code> draws that line as dashes.</p>
+<pre><code class="language-r">ggplot(data = mpg, mapping = aes(x = displ, y = hwy)) +
+  geom_point() +
+  geom_abline(slope = -4, intercept = 40, linetype = &quot;dashed&quot;)</code></pre>
+<p><img src="files/lectures/_figs/ggplot2-geoms/abline-1.png" alt="" width="720" style="display: block; margin: auto;" /></p>
+<p>For a binary 0/1 response, <code>method = glm</code> with a binomial
+family is a logistic curve:</p>
 <pre><code class="language-r">ggplot(data = mpg, mapping = aes(x = displ, y = hwy)) +
   geom_point() +
   geom_smooth(se = FALSE, method = lm)</code></pre>
@@ -308,7 +315,7 @@ log-<code>y</code> scale. Does Ideal look cheaper? Check
         <div class="page__footer">
             <footer>
                 <div class="page__footer-copyright">&copy; 2026 Ahmad Mousavi</div>
-                <div class="page__footer-updated">Last updated: <time class="js-site-last-updated" datetime="2026-12-08T18:09:40-05:00">December 8, 2026, 6:09 PM EST</time></div>
+                <div class="page__footer-updated">Last updated: <time class="js-site-last-updated" datetime="2026-12-08T18:40:59-05:00">December 8, 2026, 6:40 PM EST</time></div>
             </footer>
         </div>
 

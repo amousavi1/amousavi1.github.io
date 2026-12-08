@@ -1,0 +1,203 @@
+---
+title: "Homework 3"
+subtitle: "Put your name here"
+author: "DATA 412/612"
+date: ""
+format:
+  pdf:
+    embed-resources: true
+    keep-tex: false
+execute:
+  echo: true
+  warning: true
+---
+
+This homework is 100 points. Graphics.
+
+Put your name in the subtitle at the top of this file. Write each answer in the chunk under that part. Render to PDF. Submit this `.qmd` and the PDF.
+
+- Plots use ggplot2. Themes from ggthemes are allowed. Do not use Base R `plot()`.
+- `msleep` is the mammal sleep data in ggplot2.
+- Either pipe is fine: `|>` or `%>%`.
+- Partial credit is given for code that runs.
+
+```{r}
+#| label: setup
+#| include: false
+
+library(tidyverse)
+```
+
+# 1. Load the data (4 points)
+
+Load the tidyverse and ggthemes. Load `msleep`.
+
+```{r}
+#| label: q1
+
+
+```
+
+# 2. Size of the table (6 points)
+
+How many mammals are in `msleep`? How many variables? Use two functions.
+
+```{r}
+#| label: q2
+
+
+```
+
+# 3. Sleep and body weight (14 points)
+
+You want to know whether total sleep time is related to body weight.
+
+Under this heading, before the chunk, write four short answers:
+
+- The question, in one sentence.
+- The response variable, and whether it is quantitative or categorical.
+- The explanatory variable, and whether it is quantitative or categorical.
+- The plot that matches those two types.
+
+Then make that plot. Under the chunk, one sentence: what does the shape say about the relationship? (The sentence is 4 of the 14 points. The plot is 6. The four written answers are 4.)
+
+```{r}
+#| label: q3
+#| fig-width: 6
+#| fig-height: 3.6
+
+
+```
+
+# 4. Log scales (18 points)
+
+A curve or a long right tail often straightens on a log scale.
+
+## (a) Three plots (9 points)
+
+Three scatter plots of total sleep against body weight: log of the x variable only, log of the y variable only, and log of both. Transform the data with `log()`, not a scale function.
+
+```{r}
+#| label: q4a
+#| fig-width: 6
+#| fig-height: 3.6
+
+
+```
+
+## (b) Which is closest to a line (3 points)
+
+One sentence: which plot looks most linear, and why?
+
+## (c) Scales instead of `log()` (4 points)
+
+Draw that same plot again. Do not wrap the columns in `log()`. Change the axes with `scale_x_log10()` and `scale_y_log10()` as needed.
+
+```{r}
+#| label: q4c
+#| fig-width: 6
+#| fig-height: 3.6
+
+
+```
+
+## (d) Compare (2 points)
+
+One sentence: what is the same as your best plot in (a), and what is different?
+
+# 5. Color by diet (10 points)
+
+Start from the log-data plot you preferred in question 4. Color the points by `vore`.
+
+- Axis titles in words, not bare column names.
+- `theme_bw()`.
+- A title that says what the plot shows.
+
+```{r}
+#| label: q5
+#| fig-width: 6
+#| fig-height: 3.6
+
+
+```
+
+# 6. One line for each diet (10 points)
+
+Copy the plot from question 5. Add an ordinary least-squares line for each `vore`, with no gray band.
+
+One sentence: does the slope look steeper for some diets than for others?
+
+```{r}
+#| label: q6
+#| fig-width: 6
+#| fig-height: 3.6
+
+
+```
+
+# 7. One line for all mammals (12 points)
+
+Copy the plot from question 6. Add a second line fit to every mammal, not colored by diet.
+
+- That line is black, dashed, and has width 0.5 (`linewidth = 0.5`).
+- The diet lines stay colored by `vore`.
+
+One sentence: how does the black line sit relative to the diet lines?
+
+```{r}
+#| label: q7
+#| fig-width: 6
+#| fig-height: 3.6
+
+
+```
+
+# 8. Rename the legend (6 points)
+
+Copy the plot from question 7. The legend title is `Diet`.
+
+```{r}
+#| label: q8
+#| fig-width: 6
+#| fig-height: 3.6
+
+
+```
+
+# 9. Sleep by diet (10 points)
+
+Box plots of `sleep_total` against `vore`.
+
+- Fill the boxes by `vore`.
+- Outliers are triangles.
+- The y axis is a log10 scale.
+- Axis titles `Diet` and `Sleep Total`.
+- No legend.
+- A colorblind-safe fill palette from ggthemes.
+- `theme_bw()`.
+
+```{r}
+#| label: q9
+#| fig-width: 6
+#| fig-height: 3.6
+
+
+```
+
+# 10. One panel per diet (10 points)
+
+Points of `sleep_total` against `bodywt`, one panel for each `vore`.
+
+- Both axes on a log10 scale.
+- `theme_bw()`.
+- Title `Log(Sleep Total) vs Log(Body Weight)`.
+- Axis titles `Body Weight` and `Sleep Total`.
+- One ordinary least-squares line in each panel, no gray band, in dark green.
+
+```{r}
+#| label: q10
+#| fig-width: 6
+#| fig-height: 4
+
+
+```

@@ -1,0 +1,201 @@
+---
+title: "Homework 8"
+subtitle: "Put your name here"
+author: "DATA 412/612"
+date: ""
+format:
+  pdf:
+    embed-resources: true
+    keep-tex: false
+execute:
+  echo: true
+  warning: true
+---
+
+This homework is 100 points. Factors, dates, and times.
+
+Put your name in the subtitle at the top of this file. Write each answer in the chunk under that part. Render to PDF. Submit this `.qmd` and the PDF.
+
+- Put these files from the Data section into a `data/` folder: `capital_trips_2016.csv`, `capital_stations.csv`, and `all_comments.csv`. Read them with a relative path.
+- Use lubridate, forcats, and readr where those verbs exist. They load with the tidyverse, except that a script still has to call `library(tidyverse)`.
+- Either pipe is fine: `|>` or `%>%`.
+- Partial credit is given for code that runs.
+
+```{r}
+#| label: setup
+#| include: false
+
+library(tidyverse)
+```
+
+# 1. Capital Bikeshare (62 points)
+
+`capital_trips_2016.csv` is one year of trips. `capital_stations.csv` is the stations. Column names in the trips file contain spaces.
+
+## 1. Read and rename (6 points)
+
+Read both files. In each table, replace spaces in the column names with `_`.
+
+```{r}
+#| label: c1
+
+
+```
+
+## 2. A New York clock (8 points)
+
+The start and end columns are datetimes, not UTC. Parse them with lubridate and set the time zone to `America/New_York` in that same call.
+
+```{r}
+#| label: c2
+
+
+```
+
+## 3. Glimpse (2 points)
+
+`glimpse()` the trips table.
+
+```{r}
+#| label: c3
+
+
+```
+
+## 4. Weekday and day of year (6 points)
+
+Add `wkday`, the abbreviated weekday, and `yrday`, the day of the year.
+
+```{r}
+#| label: c4
+
+
+```
+
+## 5. Trips on each day of the year (6 points)
+
+The number of trips on each day of the year. Some days have none. Those days are in this count as zero only if you put them there. For the next question, keep the days that have at least one trip.
+
+```{r}
+#| label: c5
+
+
+```
+
+## 6. A weekday summary (10 points)
+
+Using only days that have trips, the mean number of trips for each weekday. Call it `mean_num_trips`. Also keep how many of those weekdays went into the mean.
+
+Save the table as `sumdf` and `glimpse()` it. Seven rows. `wkday` is an ordered factor, Sunday through Saturday.
+
+```{r}
+#| label: c6
+
+
+```
+
+## 7. The weekday plot (8 points)
+
+A column or bar chart of `mean_num_trips` against `wkday`. Sunday is the first level and Saturday is the last. Do not permanently change the levels stored in `sumdf`. Build the order inside the plot pipeline.
+
+One sentence: which part of the week is busiest?
+
+```{r}
+#| label: c7
+#| fig-width: 6
+#| fig-height: 3.6
+
+
+```
+
+## 8. Fooday (8 points)
+
+Add a weekday `Foo`, label `Fooday`, as the first level of `wkday` in `sumdf`. Its mean number of trips is 12567, from a single Fooday, so the count of weekdays can be missing.
+
+`bind_rows()` a one-row table onto `sumdf`. Print `sumdf` and the levels of `wkday`. The levels start with `Foo`.
+
+```{r}
+#| label: c8
+
+
+```
+
+## 9. Two-letter labels (4 points)
+
+With forcats, shorten every level to two letters: `Fo`, `Su`, `Mo`, `Tu`, `We`, `Th`, `Fr`, `Sa`. Print the table. Eight rows, `Fo` first.
+
+```{r}
+#| label: c9
+
+
+```
+
+## 10. When stations were installed (4 points)
+
+In the stations table, `installDate` is milliseconds since 1970-01-01 00:00:00 in `America/New_York`. Turn it into a datetime in that time zone. A histogram of the install dates.
+
+```{r}
+#| label: c10
+#| fig-width: 6
+#| fig-height: 3.6
+
+
+```
+
+# 2. Reddit comments (38 points)
+
+`all_comments.csv` is a pull of comments from several subreddits. Dates look like `01-04-20`.
+
+## 1. Read and glimpse (6 points)
+
+Read the file. `glimpse()` it. Print the number of rows.
+
+```{r}
+#| label: r1
+
+
+```
+
+## 2. Parse the dates (8 points)
+
+Turn `post_date` and `comm_date` into dates with lubridate. The parse should not warn.
+
+```{r}
+#| label: r2
+
+
+```
+
+## 3. Subreddit as a factor (6 points)
+
+Turn `subreddit` into a factor with a readr parser. A few rows may fail. Leave those as missing. Save the table and `glimpse()` it.
+
+```{r}
+#| label: r3
+
+
+```
+
+## 4. How long after the post (10 points)
+
+The difference `comm_date - post_date` as a period. Place that column just after `comm_date`. Drop rows whose difference is 0. Save the table, `glimpse()` it, and print the number of rows.
+
+```{r}
+#| label: r4
+
+
+```
+
+## 5. Comments by subreddit (8 points)
+
+A bar chart of how many comments each subreddit has. Order the subreddits with forcats so a change in the counts changes the order, without hand-typing the level list.
+
+One sentence: which subreddits dominate the pull?
+
+```{r}
+#| label: r5
+#| fig-width: 6
+#| fig-height: 4
+
+
+```

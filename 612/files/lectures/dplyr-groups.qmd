@@ -80,6 +80,20 @@ flights |>
 
 `filter()` is the dplyr cousin of `subset()` for rows. `select()` is the cousin for columns. Note 2.1.
 
+`lag()` is the value from the previous row. Arrange the rows first. The first row of each series is `NA`, because nothing comes before it. Group when each airport, or each day, is its own series.
+
+```{r}
+#| label: chunk-lag
+library(nycflights13)
+
+flights |>
+  filter(month == 1, day == 1, origin == "EWR") |>
+  arrange(dep_time) |>
+  mutate(prev_delay = lag(dep_delay)) |>
+  select(dep_time, dep_delay, prev_delay) |>
+  slice_head(n = 4)
+```
+
 Chapter 5 of [R for Data Science](https://r4ds.had.co.nz/transform.html) and the [data-transformation cheat sheet](https://rstudio.github.io/cheatsheets/data-transformation.pdf).
 
 ---

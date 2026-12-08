@@ -1,0 +1,95 @@
+---
+title: "Homework 5"
+subtitle: "Put your name here"
+author: "DATA 412/612"
+date: ""
+format:
+  pdf:
+    embed-resources: true
+    keep-tex: false
+execute:
+  echo: true
+  warning: true
+---
+
+This homework is 100 points. tidyr, readr, and one plot.
+
+Put your name in the subtitle at the top of this file. Write each answer in the chunk under that part. Render to PDF. Submit this `.qmd` and the PDF.
+
+- Put `billboard.csv` and `iris.csv` from the Data section of the course page into a `data/` folder. Read them with a relative path.
+- Use tidyr and readr where those verbs exist.
+- Either pipe is fine: `|>` or `%>%`.
+- Partial credit is given for code that runs.
+
+```{r}
+#| label: setup
+#| include: false
+
+library(tidyverse)
+```
+
+# 1. Billboard (50 points)
+
+`billboard.csv` is song rankings. A column whose name starts with `wk` is the rank after that many weeks.
+
+## (a) Lengthen the weeks (30 points)
+
+Read the file. Pivot every week column into two columns, `week` and `rating`. Do not save the result. The printed table has 24,092 rows and 7 columns.
+
+```{r}
+#| label: q1a
+
+
+```
+
+## (b) Clean the long table (10 points)
+
+The same pivot, plus three arguments:
+
+- Strip `wk` from the week names.
+- Store `week` as a double.
+- Drop rows whose `rating` is missing.
+
+Save the result as `billboard_l`.
+
+```{r}
+#| label: q1b
+
+
+```
+
+## (c) Check the order (10 points)
+
+Arrange `billboard_l` by artist, track, and week, all increasing. `glimpse()` the result. It has 5,307 rows.
+
+```{r}
+#| label: q1c
+
+
+```
+
+# 2. Iris measurements (50 points)
+
+`iris.csv` is the iris measurements in wide form. The four measurement columns mix the plant part and the dimension in one name, as in `Sepal.Length`.
+
+## (a) Tidy the names (20 points)
+
+Read the file. Lengthen the four measurement columns. Split each name into `part` (`Sepal` or `Petal`) and `dimension` (`Length` or `Width`). The value column is `value`.
+
+```{r}
+#| label: q2a
+
+
+```
+
+## (b) Box plots (30 points)
+
+Box plots of `value` against species. Facet by plant part and by dimension, so length and width are separate rows and petal and sepal are separate columns. The plot has to show both facets. Axis titles can stay `species` and `value`.
+
+```{r}
+#| label: q2b
+#| fig-width: 6
+#| fig-height: 4
+
+
+```

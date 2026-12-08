@@ -1,0 +1,298 @@
+---
+title: "Homework 4"
+subtitle: "Put your name here"
+author: "DATA 412/612"
+date: ""
+format:
+  pdf:
+    embed-resources: true
+    keep-tex: false
+execute:
+  echo: true
+  warning: true
+---
+
+This homework is 100 points. Question 6.2 is 5 points of extra credit. dplyr, with two short plots.
+
+Put your name in the subtitle at the top of this file. Write each answer in the chunk under that part. Render to PDF. Submit this `.qmd` and the PDF.
+
+- Use dplyr where a dplyr verb exists.
+- `flights` is in nycflights13. `starwars` is in dplyr. `penguins` is in palmerpenguins. Install a missing package in the console, not in the file you submit.
+- Either pipe is fine: `|>` or `%>%`.
+- Partial credit is given for code that runs.
+
+```{r}
+#| label: setup
+#| include: false
+
+library(tidyverse)
+```
+
+# 1. Flights (50 points)
+
+## 1. Load and review (5 points)
+
+Load the tidyverse and nycflights13. Print the variable names of `flights`, the number of rows, and the first three rows.
+
+```{r}
+#| label: q1
+
+
+```
+
+## 2. Three worst planes (8 points)
+
+Which three `tailnum` values have the highest mean `dep_delay`? For those three, also print how many flights each made.
+
+Then keep only tail numbers with more than 15 flights. Print the three with the highest mean departure delay, the mean, and the number of flights, highest mean first.
+
+```{r}
+#| label: q2
+
+
+```
+
+## 3. Hour of day (8 points)
+
+Mean `dep_delay` for each scheduled departure hour. Plot that mean against hour. One sentence: which hour has the smallest mean delay?
+
+```{r}
+#| label: q3
+#| fig-width: 6
+#| fig-height: 3.6
+
+
+```
+
+## 4. Worst trips (12 points)
+
+### (a) Worst trip to each destination (7 points)
+
+One pipe, no intermediate objects.
+
+- For each destination, the total `arr_delay` in minutes.
+- For each flight, its share of that destination's total arrival delay.
+- Arrange by destination, A to Z, and within a destination by that share, highest first.
+- Keep destination, the destination's total arrival delay, `flight`, the share, the number of flights, and `year`, `month`, and `day`.
+- One row for each destination whose total arrival delay is at least 0: the flight with the highest share.
+
+```{r}
+#| label: q4a
+
+
+```
+
+### (b) Worst flight number (5 points)
+
+The same pipe, with three changes. The share is of a flight number's flights to that destination, not of one trip. Keep destination, total arrival delay, `flight`, the share, and the number of trips. Show the worst flight number for each destination whose total arrival delay is at least 0.
+
+```{r}
+#| label: q4b
+
+
+```
+
+## 5. Destinations with many carriers (7 points)
+
+Destinations served by at least three carriers. Rank those destinations by the number of distinct carriers, most carriers first. Print ranks 35 through 40. Use `n_distinct()`.
+
+```{r}
+#| label: q5
+
+
+```
+
+## 6. The flight before yours (10 points)
+
+Delays travel forward in the day. A late flight still holds the next one even after the original problem is gone.
+
+### 6.1 Daily correlation (10 points)
+
+Use `lag()` and `cor()`.
+
+- Group and arrange so that `lag(dep_delay)` is the previous flight at the same airport on the same day, in departure-time order.
+- Save that table.
+- For each airport and each day, the correlation of `dep_delay` with the lagged delay. Read the help for `cor()` and skip the missing pairs that `lag()` creates. You should get 1,095 rows.
+- For each airport, the mean correlation, the median correlation, and the number of days. Arrange by the mean, highest first.
+- A plot of the distribution of the daily correlation for each airport.
+- One sentence: which airport has the highest mean daily correlation?
+
+```{r}
+#| label: q6
+#| fig-width: 6
+#| fig-height: 3.6
+
+
+```
+
+### 6.2 Extra credit (5 points)
+
+Set a seed. Take 50,000 rows at random from the lagged table. Drop rows whose previous delay is greater than 600.
+
+Plot this flight's `dep_delay` against the previous flight's delay, colored or faceted by `origin`. Add `geom_abline()` and a loess smooth with no gray band.
+
+One sentence: are flights usually later than the flight before them, or earlier?
+
+```{r}
+#| label: q6b
+#| fig-width: 6
+#| fig-height: 3.6
+
+
+```
+
+# 2. Star Wars (28 points)
+
+`starwars` is in dplyr.
+
+## 1. Load (2 points)
+
+Load `starwars` and print the first rows.
+
+```{r}
+#| label: sw1
+
+
+```
+
+## 2. Missing gender (4 points)
+
+Names and heights of characters whose `gender` is missing, shortest first. Print only those two columns.
+
+```{r}
+#| label: sw2
+
+
+```
+
+## 3. Recode the missing gender (3 points)
+
+Set those missing genders to `"nonbinary"`. Save the result back to `starwars`.
+
+```{r}
+#| label: sw3
+
+
+```
+
+## 4. BMI (5 points)
+
+Body mass index is mass in kilograms divided by height in meters squared. Height in `starwars` is in centimeters. There are 100 centimeters in a meter.
+
+Add `bmi`. Save it on `starwars`. The median BMI should fall between 20 and 30. Print that median.
+
+```{r}
+#| label: sw4
+
+
+```
+
+## 5. Height by gender (4 points)
+
+One pipeline. For each gender, the median height, the mean height, and the number of characters.
+
+```{r}
+#| label: sw5
+
+
+```
+
+## 6. BMI by gender (4 points)
+
+Box plots of `bmi` against `gender` for masculine, feminine, and nonbinary only. Log10 scale on y. `theme_bw()`.
+
+```{r}
+#| label: sw6
+#| fig-width: 6
+#| fig-height: 3.6
+
+
+```
+
+## 7. Mass and height (3 points)
+
+Scatter plot of `log(mass)` against `height`, one panel per gender.
+
+```{r}
+#| label: sw7
+#| fig-width: 6
+#| fig-height: 3.6
+
+
+```
+
+## 8. Height and birth year (3 points)
+
+Scatter plot of `height` against `birth_year`. Drop rows with a missing birth year. Keep feminine and masculine only. Color by gender. `theme_bw()`. Axis titles `Birth Year` and `Height`.
+
+```{r}
+#| label: sw8
+#| fig-width: 6
+#| fig-height: 3.6
+
+
+```
+
+# 3. Penguins (22 points)
+
+## 1. First six rows (2 points)
+
+Load palmerpenguins and `penguins`. Print six rows.
+
+```{r}
+#| label: pen1
+
+
+```
+
+## 2. Flipper-to-bill ratio (4 points)
+
+For each penguin, `fb_ratio` is the flipper length divided by the larger of bill length and bill depth. Save it on the data frame.
+
+```{r}
+#| label: pen2
+
+
+```
+
+## 3. Highest four of each sex (4 points)
+
+Drop penguins whose `fb_ratio` is missing. For each sex, the four highest `fb_ratio` values. Keep `sex`, `fb_ratio`, and the factor columns. The code may name `sex` and `fb_ratio`. It may not name any other column.
+
+```{r}
+#| label: pen3
+
+
+```
+
+## 4. Medians (5 points)
+
+For each species and sex, the median of every numeric column. Then plot median bill length against median bill depth, with species and sex distinguished. One sentence on what the plot shows.
+
+```{r}
+#| label: pen4
+#| fig-width: 6
+#| fig-height: 3.6
+
+
+```
+
+## 5. Complete rows (3 points)
+
+How many rows of `penguins` have no missing values?
+
+```{r}
+#| label: pen5
+
+
+```
+
+## 6. Distinct millimeter columns (4 points)
+
+For each sex, how many distinct values does each column whose name ends in `_mm` have?
+
+```{r}
+#| label: pen6
+
+
+```

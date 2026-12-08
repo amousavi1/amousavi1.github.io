@@ -1,0 +1,140 @@
+---
+title: "Homework 2"
+subtitle: "Put your name here"
+author: "DATA 412/612"
+date: ""
+format:
+  pdf:
+    embed-resources: true
+    keep-tex: false
+execute:
+  echo: true
+  warning: true
+---
+
+This homework is 100 points. Pipes and functions.
+
+Put your name in the subtitle at the top of this file. Write each answer in the chunk under that part. Render to PDF. Submit this `.qmd` and the PDF.
+
+- Use the tidyverse where a tidyverse verb exists.
+- Either pipe is fine: `|>` or `%>%`.
+- Partial credit is given for code that runs.
+
+```{r}
+#| label: setup
+#| include: false
+
+library(tidyverse)
+```
+
+# 1. `buzzfizz()` (60 points)
+
+Write a function of one number.
+
+- If the number is divisible by 3 and by 5, return `"buzzfizz"`.
+- If it is divisible by 5 only, return `"fizz"`.
+- If it is divisible by 3 only, return `"buzz"`.
+- Otherwise return the number.
+
+Check the divisible-by-both case first.
+
+## (a) The steps in words (8 points)
+
+Under this heading, list the steps the function has to take, in order. This is prose, not code.
+
+## (b) Test the steps (12 points)
+
+Do not write the function yet. Use a variable `x`. Show the logic on `x` equal to 3, then 5, then 15, then 16.
+
+```{r}
+#| label: q1b
+
+
+```
+
+## (c) The function (12 points)
+
+Turn the working steps into a function of `x`. Give `x` a default value.
+
+```{r}
+#| label: q1c
+
+
+```
+
+## (d) Four calls (6 points)
+
+Run the function on 3, 5, 15, and 2.
+
+```{r}
+#| label: q1d
+
+
+```
+
+## (e) Stop on a bad input (12 points)
+
+Copy the function. It must stop unless the input is numeric and has length 1.
+
+Run it on `"cat"` and on `c(1, 5)`. This chunk already has `#| error: true`, so the document still renders when a call stops. Leave both errors visible.
+
+```{r}
+#| label: q1e
+#| error: true
+
+
+```
+
+## (f) A roxygen header (10 points)
+
+Copy the function from (e). Above it, add roxygen comments (`#'`) with a title, a one-sentence description, `@param`, `@return`, and three `@examples`.
+
+```{r}
+#| label: q1f
+
+
+```
+
+# 2. One pipe (14 points)
+
+Set the seed to 1. In one pipe, with no intermediate objects:
+
+- Sample from `1:10`, one thousand times, with replacement.
+- Take the mean of that sample.
+- Exponentiate the mean.
+
+```{r}
+#| label: q2
+
+
+```
+
+# 3. A proportion (14 points)
+
+Set the seed to 1. Draw 100 values from a normal distribution with mean 10 and variance 3. Print the proportion of those values that are strictly greater than 12.
+
+```{r}
+#| label: q3
+
+
+```
+
+# 4. Logicals and subsetting (12 points)
+
+Use these three objects. Do not edit the chunk that builds them.
+
+```{r}
+#| label: q4-data
+
+x <- c(TRUE, FALSE, TRUE, TRUE)
+y <- c(FALSE, FALSE, TRUE, FALSE)
+z <- NA
+```
+
+Print each of these, in this order: `x & y`, `x & z`, `!(x | y)`, `x | y`, `y | z`, `x[y]`, `y[x]`, `x[x | y]`.
+
+```{r}
+#| label: q4
+
+
+```

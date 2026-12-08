@@ -1,0 +1,132 @@
+---
+title: "Homework 1"
+subtitle: "Put your name here"
+author: "DATA 412/612"
+date: ""
+format:
+  pdf:
+    embed-resources: true
+    keep-tex: false
+execute:
+  echo: true
+  warning: true
+---
+
+This homework is 100 points.
+
+Put your name in the subtitle at the top of this file. Write each answer in the chunk under that part. Render to PDF. Submit this `.qmd` and the PDF.
+
+- Use Base R for the coding questions.
+- Either assignment arrow is fine: `<-`.
+- Partial credit is given for code that runs.
+
+```{r}
+#| label: setup
+#| include: false
+
+```
+
+# 1. Integers divisible by 3 (8 points)
+
+Create a vector of every integer from 36 to 333 that is divisible by 3. Assign it to a name. Add the elements.
+
+```{r}
+#| label: q1
+
+
+```
+
+# 2. An even sequence (8 points)
+
+Create a numeric vector of length 100 that starts at 36 and ends at 333. The gap between consecutive elements is constant. Assign it to a name. Add the elements.
+
+```{r}
+#| label: q2
+
+
+```
+
+# 3. Two random matrices (12 points)
+
+Set the seed to 1. Draw two 3 by 3 matrices from a standard normal distribution. Name them `A` and `B`.
+
+Build a third matrix of the same shape. An entry is 1 when the entry of `A` is greater than or equal to the entry of `B` in that same position, and 0 otherwise.
+
+```{r}
+#| label: q3
+
+
+```
+
+# 4. A slice of question 1 (6 points)
+
+From the vector in question 1, take the 39th through the 69th elements.
+
+```{r}
+#| label: q4
+
+
+```
+
+# 5. Combine the two vectors (8 points)
+
+Concatenate the vectors from questions 1 and 2. Assign the result to a new name. Print its length.
+
+```{r}
+#| label: q5
+
+
+```
+
+# 6. Log base 10 (8 points)
+
+Print the sum of the base-10 log of every element of the vector in question 5.
+
+```{r}
+#| label: q6
+
+
+```
+
+# 7. A small data frame (10 points)
+
+Create a numeric vector of length 3 and a character vector of length 3. Put them in a data frame. Print the sum of the numeric column.
+
+```{r}
+#| label: q7
+
+
+```
+
+# 8. The employee table (18 points)
+
+Use this data frame. Do not edit the chunk that builds it.
+
+```{r}
+#| label: q8-data
+
+df <- data.frame(
+  Name = c("John", "Alice", "Andrew", "Sarah", "Alex"),
+  Age = c(25, 30, 28, 22, 32),
+  Annual_Income = c(50000, 60000, 55000, 48000, 70000),
+  Account_Balance = c(1500.25, 2000.75, 1800.50, 900.30, 2500.90)
+)
+```
+
+- The mean annual income of employees older than 27. (6 points)
+- The median age of employees whose account balance is greater than 1500. (6 points)
+- The names of the employees in that second group. (6 points)
+
+```{r}
+#| label: q8
+
+
+```
+
+# 9. Quarto and R Markdown (11 points)
+
+In at most 15 lines, say what Quarto is and what it does beyond R Markdown. Write the answer under this heading, not in a code chunk.
+
+# 10. LaTeX and Overleaf (11 points)
+
+In at most 15 lines, say what LaTeX is and what the Overleaf website does. Write the answer under this heading, not in a code chunk.

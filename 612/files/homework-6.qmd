@@ -1,0 +1,174 @@
+---
+title: "Homework 6"
+subtitle: "Put your name here"
+author: "DATA 412/612"
+date: ""
+format:
+  pdf:
+    embed-resources: true
+    keep-tex: false
+execute:
+  echo: true
+  warning: true
+---
+
+This homework is 100 points. Question 4(d) is 5 points of extra credit. Relational data and joins.
+
+Put your name in the subtitle at the top of this file. Write each answer in the chunk under that part. Render to PDF. Submit this `.qmd` and the PDF.
+
+- Use the tidyverse where a tidyverse verb exists.
+- nasaweather and Lahman are not in the tidyverse. Install a missing package in the console, not in the file you submit.
+- Either pipe is fine: `|>` or `%>%`.
+- Partial credit is given for code that runs.
+
+```{r}
+#| label: setup
+#| include: false
+
+library(tidyverse)
+```
+
+# 1. NASA weather keys (20 points)
+
+Install nasaweather in the console if you need it. `library(help = "nasaweather")` lists the package.
+
+## 1. The tables (4 points)
+
+What data frames does the package contain? Print their names.
+
+```{r}
+#| label: q1
+
+
+```
+
+## 2. The keys (8 points)
+
+Under this heading, name a key for each table, or say that the table has no key.
+
+- `atmos`
+- `borders`
+- `elev`
+- `glaciers`
+- `storms`. One storm has two measurements at the same hour. Name that storm and say why the obvious columns are not quite a key.
+
+## 3. Show three keys (8 points)
+
+For `atmos`, `elev`, and `glaciers`, show that the key you named has one row per key. Print the number of rows and the number of distinct keys.
+
+```{r}
+#| label: q3
+
+
+```
+
+# 2. Lahman baseball (80 points)
+
+Install Lahman in the console if you need it. This homework uses `People`, `Batting`, `Pitching`, `Fielding`, `Teams`, and `Salaries`.
+
+## 1. Load (4 points)
+
+Load those six tables.
+
+```{r}
+#| label: lahman1
+
+
+```
+
+## 2. Red Sox World Series rosters (20 points)
+
+Players who have a fielding stint with the Boston Red Sox, or the Boston Americans, in a year that team reached the World Series.
+
+- There are 13 such years.
+- The World Series was not played every year. It begins in 1903. Two teams reach it in a year it is played.
+- Print the first ten names, last name A to Z.
+- Keep `nameFirst`, `nameLast`, and `yearID`.
+
+```{r}
+#| label: lahman2
+
+
+```
+
+## 3. Salary and batting totals (16 points)
+
+### (a) Salary (8 points)
+
+One row per player per year, with that player's total salary for the year. Print the number of rows. It is 26,323.
+
+```{r}
+#| label: lahman3a
+
+
+```
+
+### (b) Batting (8 points)
+
+One row per player per year, with total at bats and total hits. Print the number of rows. It is 103,693.
+
+```{r}
+#| label: lahman3b
+
+
+```
+
+## 4. Average and salary (28 points, plus 5 extra credit)
+
+Batting average is hits divided by at bats. A larger value is better.
+
+### (a) The joined table (12 points)
+
+Join the two tables from question 3. Keep players with at least 400 at bats, from 1985 on, the first year with salaries. Drop a row with no batting average or no salary. Print the number of rows. It is 5,345.
+
+```{r}
+#| label: lahman4a
+
+
+```
+
+### (b) Hex plot (8 points)
+
+Batting average on x, salary on y, log scale for salary. `geom_hex()`. One sentence: what association do you see?
+
+```{r}
+#| label: lahman4b
+#| fig-width: 6
+#| fig-height: 3.6
+
+
+```
+
+### (c) One line per year (8 points)
+
+One plot, not faceted. Only the ordinary least-squares lines of salary against batting average, one line per year, log scale for salary. One sentence: has the association changed over time?
+
+```{r}
+#| label: lahman4c
+#| fig-width: 6
+#| fig-height: 3.6
+
+
+```
+
+### (d) Extra credit (5 points)
+
+For each year, the correlation of batting average and the log of total salary, using only complete pairs. A line plot of that correlation against year, with one ordinary least-squares line. One sentence: does the plot agree with part (c)?
+
+```{r}
+#| label: lahman4d
+#| fig-width: 6
+#| fig-height: 3.6
+
+
+```
+
+## 5. Johns in even years (12 points)
+
+Salary of every player whose first name is John, in even years after 1985. The first ten rows, salary highest first. Keep year, first name, last name, and salary.
+
+```{r}
+#| label: lahman5
+
+
+```

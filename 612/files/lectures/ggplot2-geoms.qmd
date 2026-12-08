@@ -54,7 +54,16 @@ ggplot(data = mpg, mapping = aes(x = displ, y = hwy, linetype = drv)) +
 
 `color` is usually easier to read than `linetype`.
 
-`method = lm` is ordinary least squares. For a binary 0/1 response, `method = glm` with a binomial family is a logistic curve:
+`method = lm` is ordinary least squares. `geom_abline()` draws a straight line whose slope and intercept you choose. It is not fitted to the points. `linetype = "dashed"` draws that line as dashes.
+
+```{r}
+#| label: abline
+ggplot(data = mpg, mapping = aes(x = displ, y = hwy)) +
+  geom_point() +
+  geom_abline(slope = -4, intercept = 40, linetype = "dashed")
+```
+
+For a binary 0/1 response, `method = glm` with a binomial family is a logistic curve:
 
 ```{r}
 #| label: smooth-lm

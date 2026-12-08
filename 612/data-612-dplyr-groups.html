@@ -111,7 +111,7 @@
                     <header>
                         <h1 id="page-title" class="page__title" itemprop="name">4.3 dplyr: Groups and Summaries</h1>
                     </header>
-                                                                                                    <section class="page__content" itemprop="text">
+                                                                                                                        <section class="page__content" itemprop="text">
                         <p class="lecture-meta">
                             <a href="data-612.html">DATA 412/612</a> &middot; <a href="data-612-week-4.html">Week 4</a> &middot;
                             <a href="files/dplyr-groups.pdf" target="_blank" rel="noopener">PDF</a>
@@ -127,10 +127,8 @@ columns first drops any row that is missing either one, so the two means
 use the same flights and <code>n()</code> is smaller.</p>
 <pre><code class="language-r">flights |&gt;
   summarize(mean_del = mean(dep_delay, na.rm = TRUE), n = n())</code></pre>
-<pre><code>## # A tibble: 1 × 2
-##   mean_del      n
-##      &lt;dbl&gt;  &lt;int&gt;
-## 1     12.6 336776</code></pre>
+<pre><code>## Error:
+## ! object &#39;flights&#39; not found</code></pre>
 <p><code>n()</code> counts rows in the current table (or group).</p>
 <hr />
 </div>
@@ -148,12 +146,8 @@ one group per combination.</p>
     sd_del = sd(dep_delay, na.rm = TRUE),
     n = n()
   )</code></pre>
-<pre><code>## # A tibble: 3 × 4
-##   origin mean_del sd_del      n
-##   &lt;chr&gt;     &lt;dbl&gt;  &lt;dbl&gt;  &lt;int&gt;
-## 1 EWR        15.1   41.3 120835
-## 2 JFK        12.1   39.0 111279
-## 3 LGA        10.3   40.0 104662</code></pre>
+<pre><code>## Error:
+## ! object &#39;flights&#39; not found</code></pre>
 <p>Always put <code>n()</code> in a grouped summary so you can see
 whether a group is tiny.</p>
 <p><code>summarize()</code> peels off one grouping level by default and
@@ -169,7 +163,8 @@ message.</p>
   ggplot(aes(x = hour, y = mean_del, color = origin)) +
   geom_line() +
   theme_bw()</code></pre>
-<p><img src="files/lectures/_figs/dplyr-groups/chunk-3-1.png" alt="" width="720" style="display: block; margin: auto;" /></p>
+<pre><code>## Error:
+## ! object &#39;flights&#39; not found</code></pre>
 <hr />
 </div>
 <div id="this-week-in-one-place" class="section level2">
@@ -184,6 +179,25 @@ message.</p>
 </ul>
 <p><code>filter()</code> is the dplyr cousin of <code>subset()</code>
 for rows. <code>select()</code> is the cousin for columns. Note 2.1.</p>
+<p><code>lag()</code> is the value from the previous row. Arrange the
+rows first. The first row of each series is <code>NA</code>, because
+nothing comes before it. Group when each airport, or each day, is its
+own series.</p>
+<pre><code class="language-r">library(nycflights13)
+
+flights |&gt;
+  filter(month == 1, day == 1, origin == &quot;EWR&quot;) |&gt;
+  arrange(dep_time) |&gt;
+  mutate(prev_delay = lag(dep_delay)) |&gt;
+  select(dep_time, dep_delay, prev_delay) |&gt;
+  slice_head(n = 4)</code></pre>
+<pre><code>## # A tibble: 4 × 3
+##   dep_time dep_delay prev_delay
+##      &lt;int&gt;     &lt;dbl&gt;      &lt;dbl&gt;
+## 1      517         2         NA
+## 2      554        -4          2
+## 3      555        -5         -4
+## 4      558        -2         -5</code></pre>
 <p>Chapter 5 of <a href="https://r4ds.had.co.nz/transform.html">R for
 Data Science</a> and the <a
 href="https://rstudio.github.io/cheatsheets/data-transformation.pdf">data-transformation
@@ -214,7 +228,7 @@ the proportion against day, and against average departure delay.</li>
         <div class="page__footer">
             <footer>
                 <div class="page__footer-copyright">&copy; 2026 Ahmad Mousavi</div>
-                <div class="page__footer-updated">Last updated: <time class="js-site-last-updated" datetime="2026-12-08T18:09:40-05:00">December 8, 2026, 6:09 PM EST</time></div>
+                <div class="page__footer-updated">Last updated: <time class="js-site-last-updated" datetime="2026-12-08T18:40:59-05:00">December 8, 2026, 6:40 PM EST</time></div>
             </footer>
         </div>
 

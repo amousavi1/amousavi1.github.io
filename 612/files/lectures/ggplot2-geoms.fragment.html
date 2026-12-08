@@ -23,9 +23,16 @@ with a gray standard-error band.</p>
 <p><img src="files/lectures/_figs/ggplot2-geoms/smooth-linetype-drv-1.png" alt="" width="720" style="display: block; margin: auto;" /></p>
 <p><code>color</code> is usually easier to read than
 <code>linetype</code>.</p>
-<p><code>method = lm</code> is ordinary least squares. For a binary 0/1
-response, <code>method = glm</code> with a binomial family is a logistic
-curve:</p>
+<p><code>method = lm</code> is ordinary least squares.
+<code>geom_abline()</code> draws a straight line whose slope and
+intercept you choose. It is not fitted to the points.
+<code>linetype = "dashed"</code> draws that line as dashes.</p>
+<pre class="r"><code>ggplot(data = mpg, mapping = aes(x = displ, y = hwy)) +
+  geom_point() +
+  geom_abline(slope = -4, intercept = 40, linetype = &quot;dashed&quot;)</code></pre>
+<p><img src="files/lectures/_figs/ggplot2-geoms/abline-1.png" alt="" width="720" style="display: block; margin: auto;" /></p>
+<p>For a binary 0/1 response, <code>method = glm</code> with a binomial
+family is a logistic curve:</p>
 <pre class="r"><code>ggplot(data = mpg, mapping = aes(x = displ, y = hwy)) +
   geom_point() +
   geom_smooth(se = FALSE, method = lm)</code></pre>

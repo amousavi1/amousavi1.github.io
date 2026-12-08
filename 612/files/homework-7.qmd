@@ -1,0 +1,314 @@
+---
+title: "Homework 7"
+subtitle: "Put your name here"
+author: "DATA 412/612"
+date: ""
+format:
+  pdf:
+    embed-resources: true
+    keep-tex: false
+execute:
+  echo: true
+  warning: true
+---
+
+This homework is 100 points. Question 8(e) is 5 points of extra credit. stringr and regular expressions.
+
+Put your name in the subtitle at the top of this file. Write each answer in the chunk under that part. Render to PDF. Submit this `.qmd` and the PDF.
+
+- Put `scrabble_words.txt` and `fed_large_c_bank_ratings.csv` from the Data section into a `data/` folder. Read them with a relative path.
+- Use stringr and the rest of the tidyverse where those verbs exist.
+- Either pipe is fine: `|>` or `%>%`.
+- Partial credit is given for code that runs.
+
+```{r}
+#| label: setup
+#| include: false
+
+library(tidyverse)
+```
+
+# 1. Scrabble words (50 points)
+
+Collins Scrabble Words, the list most often used outside the United States. `scrabble_words.txt` has one word per row. The token `NA` is a word. It means "no" or "not". Read the file so that token is not treated as a missing value.
+
+## 1. How many words (4 points)
+
+Print the number of words. Do not print the words. Print the number of missing values. It is 0.
+
+```{r}
+#| label: s1
+
+
+```
+
+## 2. Starts or ends with X (4 points)
+
+How many words start with `X` or end with `X`? More than 800.
+
+```{r}
+#| label: s2
+
+
+```
+
+## 3. All five vowels (4 points)
+
+How many words contain `A`, `E`, `I`, `O`, and `U`? More than 3,000.
+
+```{r}
+#| label: s3
+
+
+```
+
+## 4. The shortest of those (4 points)
+
+The shortest words that contain all five vowels. There are 5.
+
+```{r}
+#| label: s4
+
+
+```
+
+## 5. Swap the ends (6 points)
+
+Add two columns. The first is the word with its first and last letters swapped. The second is `TRUE` when that new string is still in the word list.
+
+How many swapped strings are still words? More than 21,000.
+
+```{r}
+#| label: s5
+
+
+```
+
+## 6. Different ends (4 points)
+
+Of the swapped strings that are still words, how many had a first letter different from the last letter? More than 1,600.
+
+```{r}
+#| label: s6
+
+
+```
+
+## 7. The longest of those (4 points)
+
+The longest words that are still words after the swap and whose first and last letters differ. Print the word and its length. Six rows: three pairs.
+
+```{r}
+#| label: s7
+
+
+```
+
+## 8. Scores (20 points, plus 5 extra credit)
+
+Unlimited tiles. Letter groups and points:
+
+```{r}
+#| label: s8-data
+
+low <- c("A", "E", "I", "O", "U", "D", "L", "M", "N", "R", "S", "T", "Y")
+med <- c("B", "C", "F", "G", "H", "K", "P", "W", "V")
+high <- c("J", "Q", "X", "Z")
+pts <- c(1, 5, 10)
+```
+
+### (a) `score()` (6 points)
+
+A function `score()` of a character vector of uppercase words. Each letter in `low` is `pts[1]`, each letter in `med` is `pts[2]`, and each letter in `high` is `pts[3]`. Return one score per word.
+
+```{r}
+#| label: s8a
+
+
+```
+
+Extra credit, inside the same function if you want it: arguments `low`, `med`, `high`, and `points`, so a caller can change the groups and the points. The defaults are the vectors above.
+
+### (b) Best seven-letter words (4 points)
+
+The seven-letter words with the highest score or the next-highest score. Eight words.
+
+```{r}
+#| label: s8b
+
+
+```
+
+### (c) No vowels (4 points)
+
+Words with none of `A`, `E`, `I`, `O`, `U`. Print word, score, and length for the three highest scores, then for the three longest words.
+
+```{r}
+#| label: s8c
+
+
+```
+
+### (d) Scores by vowel count (6 points)
+
+Words of at most eight letters. A box plot of score against the number of vowels in the word. Title the axes `Number of Vowels` and `Score`. One sentence: why the mean of a box usually sits above the line in the middle of the box.
+
+```{r}
+#| label: s8d
+#| fig-width: 6
+#| fig-height: 3.6
+
+
+```
+
+### (e) Extra credit (5 points)
+
+Add the mean of each box as a red point. The points have to be computed from the data, so they move if the scores change. `stat_summary()` will do it.
+
+```{r}
+#| label: s8e
+#| fig-width: 6
+#| fig-height: 3.6
+
+
+```
+
+# 2. Large commercial banks (50 points)
+
+`fed_large_c_bank_ratings.csv` has `name`, `rank`, `charter`, and `consolidated_assets`. Assets are in millions of dollars. A slash in `name` separates a bank's own name from the name of its holding company. Some rows have more than one slash.
+
+## 1. Read a sample (4 points)
+
+Read the file. Print the number of rows and nothing else from the table. Then print a random 3 percent of the rows. Set a seed first.
+
+```{r}
+#| label: b1
+
+
+```
+
+## 2. How many names (9 points)
+
+### (a) One name (3 points)
+
+Banks whose `name` has no slash.
+
+```{r}
+#| label: b2a
+
+
+```
+
+### (b) More than two names (3 points)
+
+Banks with more than one slash.
+
+```{r}
+#| label: b2b
+
+
+```
+
+### (c) Two columns (3 points)
+
+Split `name` into `name` and `alternate_name`. Keep the first two pieces. Drop any further pieces. No warning. Save the table.
+
+```{r}
+#| label: b2c
+
+
+```
+
+## 3. A digit at the start (3 points)
+
+How many primary names start with a digit?
+
+```{r}
+#| label: b3
+
+
+```
+
+## 4. The letters BANK (8 points)
+
+### (a) The letters (4 points)
+
+How many primary names contain the letters `BANK`? `BANKING` counts.
+
+```{r}
+#| label: b4a
+
+
+```
+
+### (b) The word (4 points)
+
+How many primary names contain the word `BANK` with a boundary on each side? `BANKING` does not count.
+
+```{r}
+#| label: b4b
+
+
+```
+
+## 5. Expand BK (12 points)
+
+### (a) Replace the abbreviation (4 points)
+
+Where `BK` stands alone in the primary name, replace it with `BANK`. Save the table.
+
+```{r}
+#| label: b5a
+
+
+```
+
+### (b) Where the word sits (4 points)
+
+Add four logical columns: `BANK` at the start, at the end, in the middle, or not at all. Add a fifth column that is `TRUE` when exactly one of those four is `TRUE`.
+
+```{r}
+#| label: b5b
+
+
+```
+
+### (c) Shares (4 points)
+
+The share of banks in each of the four positions.
+
+```{r}
+#| label: b5c
+
+
+```
+
+## 6. Assets and the word BANK (14 points)
+
+Start from the table in question 5.
+
+### (a) Notched box plots (6 points)
+
+Notched box plots of the log of `consolidated_assets`, one box for each position of the word `BANK`.
+
+```{r}
+#| label: b6a
+#| fig-width: 6
+#| fig-height: 3.6
+
+
+```
+
+### (b) Read the plot (4 points)
+
+One sentence: does the position of `BANK` line up with log assets?
+
+### (c) ANOVA (4 points)
+
+`aov()` of log assets on position. The null hypothesis is that position has no effect. Print `summary()` and say what it supports, in one sentence.
+
+```{r}
+#| label: b6c
+
+
+```
