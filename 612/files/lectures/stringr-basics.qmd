@@ -126,6 +126,17 @@ str_replace_all(c("back", "lack", "black"), c("back" = "foo", "lack" = "foo"))
 
 The second line also changes `"black"` to `"bfoo"`, because `"lack"` sits inside it. Patterns that mean “this word only” wait for note 9.2.
 
+`str_remove()` deletes the first match. `str_remove_all()` deletes every match. There is no replacement string.
+
+```{r}
+#| label: chunk-remove
+codes <- c("FY2023", "FY2024", "SP2025")
+str_remove(codes, "FY")
+str_remove_all("a1b2c3", "\\d")
+```
+
+`str_remove(codes, "FY")` leaves `"2023"`, `"2024"`, and `"SP2025"`. The third code has no `FY`, so it is unchanged. `str_remove_all()` takes out every digit and leaves `"abc"`.
+
 ## Summary
 
 | You want | Type |
@@ -137,6 +148,8 @@ The second line also changes `"black"` to `"bfoo"`, because `"lack"` sits inside
 | Lower case, upper case, title case | `str_to_lower(x)`, `str_to_upper(x)`, `str_to_title(x)` |
 | Change the first match | `str_replace(x, "old", "new")` |
 | Change every match, or several literals at once | `str_replace_all(x, c("back" = "foo"))` |
+| Delete the first match | `str_remove(x, "FY")` |
+| Delete every match | `str_remove_all(x, "\\d")` |
 
 A newline inside a string is `"\n"`. A tab is `"\t"`. A quote inside a string is `"\""`. One backslash is `"\\"`.
 

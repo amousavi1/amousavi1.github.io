@@ -57,8 +57,8 @@ library(stringr)
 |---|---|---|
 | `str_replace(x, p, r)` | Replace first match | `str_replace("aaa", "a", "b")` → `"baa"` |
 | `str_replace_all(x, p, r)` | Replace all matches | → `"bbb"` |
-| `str_remove(x, p)` | Delete first match | |
-| `str_remove_all(x, p)` | Delete all matches | |
+| `str_remove(x, p)` | Delete first match | `str_remove("FY2023", "FY")` → `"2023"` |
+| `str_remove_all(x, p)` | Delete all matches | `str_remove_all("a1b2", "\\d")` → `"ab"` |
 | `str_replace_na(x, r)` | Replace `NA` with a string | |
 
 Backreferences in replacements use `\\1`: `str_replace("John Smith", "(\\w+) (\\w+)", "\\2, \\1")` → `"Smith, John"`. You can also pass a named vector for several replacements at once: `str_replace_all(x, c("a" = "1", "b" = "2"))`.

@@ -1,14 +1,23 @@
 
 
 
-<p>A pattern is a regular expression. Type <code>"\\d"</code> for a digit and <code>"\\w"</code> for a word character (letters, digits, underscores).</p>
-<p><strong>Where you are.</strong> Lesson 2 of 5. Read note 9.1 first. Next is note 9.5.</p>
-<p>Sections 1 and 2 are the pieces of a pattern. Section 3 is a first look at groups and lookaheads. The full lessons are notes 9.5, 9.6, and 9.7. Sections 4 and 5 are the functions you will call. The summary tables are after those examples.</p>
+<p>A pattern is a regular expression. Type <code>"\\d"</code> for a
+digit and <code>"\\w"</code> for a word character (letters, digits,
+underscores).</p>
+<p><strong>Where you are.</strong> Lesson 2 of 5. Read note 9.1 first.
+Next is note 9.5.</p>
+<p>Sections 1 and 2 are the pieces of a pattern. Section 3 is a first
+look at groups and lookaheads. The full lessons are notes 9.5, 9.6, and
+9.7. Sections 4 and 5 are the functions you will call. The summary
+tables are after those examples.</p>
 <div id="a-pattern-is-a-regular-expression" class="section level2">
 <h2>1. A pattern is a regular expression</h2>
 <p>Note 9.1 used literal text. A <strong>regular expression</strong>
 describes a set of strings. <code>stringr</code> (through
-<code>stringi</code>) uses ICU regex. Type the pattern as an R string: <code>"\\d"</code> for a digit, <code>"\\w"</code> for a word character (letters, digits, underscores), and <code>"\\."</code> for a real dot.</p>
+<code>stringi</code>) uses ICU regex. Type the pattern as an R string:
+<code>"\\d"</code> for a digit, <code>"\\w"</code> for a word character
+(letters, digits, underscores), and <code>"\\."</code> for a real
+dot.</p>
 <p><code>words</code> is 980 common English words that come with
 stringr. Use it for the examples.</p>
 <pre class="r"><code>library(tidyverse)
@@ -151,67 +160,102 @@ in <code>select()</code>. That is a repeated character.</p>
 <pre><code>## [1] &quot;paple&quot;</code></pre>
 <hr />
 </div>
-<div id="groups-and-lookaheads" class="section level2">
+<div id="capturing-groups-non-capturing-groups-and-lookaheads"
+class="section level2">
 <h2>3. Capturing groups, non-capturing groups, and lookaheads</h2>
-<p><a href="data-612-regex-groups.html">Note 9.5</a> is the full lesson, with more cases and practice questions. The examples here are the ones to work in class.</p>
+<p>Note 9.5 is the full lesson, with more cases and practice questions.
+The examples here are the ones to work in class.</p>
+<div id="capturing-groups-..." class="section level3">
 <h3>Capturing groups <code>(...)</code></h3>
-<p>A capturing group saves the text it matched. <code>str_match()</code> puts the whole match in column 1, then one column for each group, from left to right.</p>
+<p>A capturing group saves the text it matched. <code>str_match()</code>
+puts the whole match in column 1, then one column for each group, from
+left to right.</p>
 <pre class="r"><code>str_match(&quot;John123&quot;, &quot;([A-Za-z]+)([0-9]+)&quot;)</code></pre>
-<pre><code>     [,1]      [,2]   [,3] 
-[1,] &quot;John123&quot; &quot;John&quot; &quot;123&quot;</code></pre>
+<pre><code>##      [,1]      [,2]   [,3] 
+## [1,] &quot;John123&quot; &quot;John&quot; &quot;123&quot;</code></pre>
 <p>Column 2 is the letters. Column 3 is the digits.</p>
 <pre class="r"><code>str_match(c(&quot;Alice45&quot;, &quot;Bob789&quot;, &quot;Sam&quot;), &quot;([A-Za-z]+)([0-9]+)&quot;)</code></pre>
-<pre><code>     [,1]      [,2]    [,3] 
-[1,] &quot;Alice45&quot; &quot;Alice&quot; &quot;45&quot; 
-[2,] &quot;Bob789&quot;  &quot;Bob&quot;   &quot;789&quot;
-[3,] NA        NA      NA</code></pre>
-<p><code>"Sam"</code> has letters but no digits, so that row is missing.</p>
+<pre><code>##      [,1]      [,2]    [,3] 
+## [1,] &quot;Alice45&quot; &quot;Alice&quot; &quot;45&quot; 
+## [2,] &quot;Bob789&quot;  &quot;Bob&quot;   &quot;789&quot;
+## [3,] NA        NA      NA</code></pre>
+<p><code>"Sam"</code> has letters but no digits, so that row is
+missing.</p>
 <pre class="r"><code>str_match(&quot;2026-10-28&quot;, &quot;(\\d{4})-(\\d{2})-(\\d{2})&quot;)</code></pre>
-<pre><code>     [,1]         [,2]   [,3] [,4]
-[1,] &quot;2026-10-28&quot; &quot;2026&quot; &quot;10&quot; &quot;28&quot;</code></pre>
+<pre><code>##      [,1]         [,2]   [,3] [,4]
+## [1,] &quot;2026-10-28&quot; &quot;2026&quot; &quot;10&quot; &quot;28&quot;</code></pre>
 <p>The three groups are the year, the month, and the day.</p>
+</div>
+<div id="non-capturing-groups-..." class="section level3">
 <h3>Non-capturing groups <code>(?:...)</code></h3>
-<p><code>(?:...)</code> matches, and it does not get a column. It also does not count when you number <code>\\1</code> and <code>\\2</code>.</p>
-<pre class="r"><code>str_match(&quot;John123&quot;, &quot;(?:[A-Za-z]+)([0-9]+)&quot;)
-str_match(&quot;John123&quot;, &quot;([A-Za-z]+)(?:[0-9]+)&quot;)</code></pre>
-<pre><code>     [,1]      [,2] 
-[1,] &quot;John123&quot; &quot;123&quot;</code></pre>
-<pre><code>     [,1]      [,2]  
-[1,] &quot;John123&quot; &quot;John&quot;</code></pre>
-<p>The first pattern keeps only the digits. The second keeps only the name. The whole match is still <code>"John123"</code>.</p>
+<p><code>(?:...)</code> matches, and it does not get a column. It also
+does not count when you number <code>\\1</code> and
+<code>\\2</code>.</p>
+<pre class="r"><code>str_match(&quot;John123&quot;, &quot;(?:[A-Za-z]+)([0-9]+)&quot;)</code></pre>
+<pre><code>##      [,1]      [,2] 
+## [1,] &quot;John123&quot; &quot;123&quot;</code></pre>
+<pre class="r"><code>str_match(&quot;John123&quot;, &quot;([A-Za-z]+)(?:[0-9]+)&quot;)</code></pre>
+<pre><code>##      [,1]      [,2]  
+## [1,] &quot;John123&quot; &quot;John&quot;</code></pre>
+<p>The first pattern keeps only the digits. The second keeps only the
+name. The whole match is still <code>"John123"</code>.</p>
 <pre class="r"><code>str_detect(c(&quot;gray&quot;, &quot;grey&quot;, &quot;green&quot;), &quot;gr(?:a|e)y&quot;)</code></pre>
-<pre><code>[1]  TRUE  TRUE FALSE</code></pre>
-<p><code>(?:a|e)</code> is <code>a</code> or <code>e</code>. <code>gray</code> and <code>grey</code> match. <code>green</code> does not. <code>str_detect()</code> returns true or false, so there is no column to capture.</p>
+<pre><code>## [1]  TRUE  TRUE FALSE</code></pre>
+<p><code>(?:a|e)</code> is <code>a</code> or <code>e</code>.
+<code>gray</code> and <code>grey</code> match. <code>green</code> does
+not. <code>str_detect()</code> returns true or false, so there is no
+column to capture.</p>
+</div>
+<div id="positive-lookahead-..." class="section level3">
 <h3>Positive lookahead <code>(?=...)</code></h3>
-<p><code>(?=...)</code> checks what comes next. It does not take those characters, and it does not move past them.</p>
+<p><code>(?=...)</code> checks what comes next. It does not take those
+characters, and it does not move past them.</p>
 <pre class="r"><code>str_extract(c(&quot;cat123&quot;, &quot;catABC&quot;, &quot;dog9&quot;), &quot;cat(?=[0-9])&quot;)</code></pre>
-<pre><code>[1] &quot;cat&quot; NA    NA</code></pre>
-<p><code>"cat123"</code> is <code>cat</code> followed by a digit, so the match is <code>"cat"</code>. <code>"catABC"</code> is <code>cat</code> followed by a letter, so it fails. <code>"dog9"</code> has no <code>cat</code>.</p>
+<pre><code>## [1] &quot;cat&quot; NA    NA</code></pre>
+<p><code>"cat123"</code> is <code>cat</code> followed by a digit, so the
+match is <code>"cat"</code>. <code>"catABC"</code> is <code>cat</code>
+followed by a letter, so it fails. <code>"dog9"</code> has no
+<code>cat</code>.</p>
 <pre class="r"><code>str_extract(c(&quot;50 dollars&quot;, &quot;50 cents&quot;, &quot;7 dollars&quot;), &quot;\\d+(?= dollars)&quot;)</code></pre>
-<pre><code>[1] &quot;50&quot; NA   &quot;7&quot;</code></pre>
-<p>The match is the number. <code>(?= dollars)</code> only checks that the word <code>dollars</code> comes next. <code>"50 cents"</code> fails that check.</p>
+<pre><code>## [1] &quot;50&quot; NA   &quot;7&quot;</code></pre>
+<p>The match is the number. <code>(?= dollars)</code> only checks that
+the word <code>dollars</code> comes next. <code>"50 cents"</code> fails
+that check.</p>
 <pre class="r"><code>str_extract(c(&quot;notes.pdf&quot;, &quot;notes.docx&quot;, &quot;plot.pdf&quot;), &quot;\\w+(?=\\.pdf)&quot;)</code></pre>
-<pre><code>[1] &quot;notes&quot; NA      &quot;plot&quot;</code></pre>
-<p>The match is the file name. <code>(?=\\.pdf)</code> checks for a literal <code>.pdf</code> and does not take it. <code>"notes.docx"</code> fails that check.</p>
+<pre><code>## [1] &quot;notes&quot; NA      &quot;plot&quot;</code></pre>
+<p>The match is the file name. <code>(?=\\.pdf)</code> checks for a
+literal <code>.pdf</code> and does not take it.
+<code>"notes.docx"</code> fails that check.</p>
 <p>A pattern that takes the next character keeps it:</p>
-<pre class="r"><code>str_extract(&quot;cat123&quot;, &quot;cat[0-9]&quot;)
-str_extract(&quot;cat123&quot;, &quot;cat(?=[0-9])&quot;)</code></pre>
-<pre><code>[1] &quot;cat1&quot;</code></pre>
-<pre><code>[1] &quot;cat&quot;</code></pre>
-<p>The first result is <code>"cat1"</code>. The second is <code>"cat"</code>.</p>
+<pre class="r"><code>str_extract(&quot;cat123&quot;, &quot;cat[0-9]&quot;)</code></pre>
+<pre><code>## [1] &quot;cat1&quot;</code></pre>
+<pre class="r"><code>str_extract(&quot;cat123&quot;, &quot;cat(?=[0-9])&quot;)</code></pre>
+<pre><code>## [1] &quot;cat&quot;</code></pre>
+<p>The first result is <code>"cat1"</code>. The second is
+<code>"cat"</code>.</p>
+</div>
+<div id="negative-lookahead-..." class="section level3">
 <h3>Negative lookahead <code>(?!...)</code></h3>
-<p><code>(?!...)</code> checks that a pattern does not come next. It does not take any characters.</p>
+<p><code>(?!...)</code> checks that a pattern does not come next. It
+does not take any characters.</p>
 <pre class="r"><code>str_detect(c(&quot;cat&quot;, &quot;catalog&quot;, &quot;dog&quot;, &quot;bird&quot;), &quot;^(?!cat)&quot;)</code></pre>
-<pre><code>[1] FALSE FALSE  TRUE  TRUE</code></pre>
-<p><code>FALSE</code> means the string starts with <code>cat</code>. <code>"catalog"</code> fails for the same reason: it starts with <code>cat</code>. <code>"dog"</code> and <code>"bird"</code> do not.</p>
+<pre><code>## [1] FALSE FALSE  TRUE  TRUE</code></pre>
+<p><code>FALSE</code> means the string starts with <code>cat</code>.
+<code>"catalog"</code> fails for the same reason: it starts with
+<code>cat</code>. <code>"dog"</code> and <code>"bird"</code> do not.</p>
 <pre class="r"><code>str_extract(c(&quot;cat&quot;, &quot;cats&quot;, &quot;dog&quot;), &quot;cat(?!s)&quot;)</code></pre>
-<pre><code>[1] &quot;cat&quot; NA    NA</code></pre>
-<p><code>"cat"</code> is not followed by <code>s</code>, so it matches. <code>"cats"</code> is <code>cat</code> followed by <code>s</code>, so the check fails. <code>"dog"</code> has no <code>cat</code>.</p>
+<pre><code>## [1] &quot;cat&quot; NA    NA</code></pre>
+<p><code>"cat"</code> is not followed by <code>s</code>, so it matches.
+<code>"cats"</code> is <code>cat</code> followed by <code>s</code>, so
+the check fails. <code>"dog"</code> has no <code>cat</code>.</p>
 <pre class="r"><code>str_detect(c(&quot;all good&quot;, &quot;an error here&quot;, &quot;no problem&quot;), &quot;^(?!.*error).*$&quot;)</code></pre>
-<pre><code>[1]  TRUE FALSE  TRUE</code></pre>
-<p><code>(?!.*error)</code> fails when <code>error</code> appears anywhere later in the string. The other two strings match.</p>
-<p>A group, capturing or not, is part of the match. A lookahead only tests a condition.</p>
+<pre><code>## [1]  TRUE FALSE  TRUE</code></pre>
+<p><code>(?!.*error)</code> fails when <code>error</code> appears
+anywhere later in the string. The other two strings match.</p>
+<p>A group, capturing or not, is part of the match. A lookahead only
+tests a condition.</p>
 <hr />
+</div>
 </div>
 <div id="detect-count-extract-split-replace" class="section level2">
 <h2>4. Detect, count, extract, split, replace</h2>
@@ -220,6 +264,10 @@ str_extract(&quot;cat123&quot;, &quot;cat(?=[0-9])&quot;)</code></pre>
 
 str_detect(x, &quot;a&quot;)</code></pre>
 <pre><code>## [1] TRUE TRUE TRUE TRUE</code></pre>
+<pre class="r"><code>str_starts(x, &quot;p&quot;)</code></pre>
+<pre><code>## [1] FALSE FALSE  TRUE FALSE</code></pre>
+<pre class="r"><code>str_starts(c(&quot;Mia&quot;, &quot;Ann&quot;, &quot;Max&quot;), &quot;M&quot;)</code></pre>
+<pre><code>## [1]  TRUE FALSE  TRUE</code></pre>
 <pre class="r"><code>x[str_detect(x, &quot;^p&quot;)]</code></pre>
 <pre><code>## [1] &quot;pear&quot;</code></pre>
 <pre class="r"><code>str_subset(x, &quot;^p&quot;)</code></pre>
@@ -249,6 +297,11 @@ str_detect(x, &quot;a&quot;)</code></pre>
 <pre><code>## [1] &quot;-pple&quot;  &quot;b-nana&quot; &quot;p-ar&quot;   &quot;m-ngo&quot;</code></pre>
 <pre class="r"><code>str_replace_all(x, &quot;[aeiou]&quot;, &quot;-&quot;)</code></pre>
 <pre><code>## [1] &quot;-ppl-&quot;  &quot;b-n-n-&quot; &quot;p--r&quot;   &quot;m-ng-&quot;</code></pre>
+<p><code>str_starts()</code> is true only when the pattern is at the
+start. <code>str_detect()</code> is true when the pattern occurs
+anywhere. <code>"apple"</code> starts with <code>"p"</code> is false.
+<code>"Mia"</code> and <code>"Max"</code> start with
+<code>"M"</code>.</p>
 <p><code>str_count()</code> counts <strong>non-overlapping</strong>
 matches. <code>"aba"</code> in <code>"abababa"</code> is 2, not 3.</p>
 <p><code>str_extract()</code> is the first match.
@@ -271,42 +324,136 @@ matches. <code>"aba"</code> in <code>"abababa"</code> is 2, not 3.</p>
 ## 3 c      3</code></pre>
 <p><code>[^[:alnum:]]</code> is any character that is not a letter or a
 digit: a hyphen, a dot, or a space.</p>
-<hr />
 </div>
 <div id="summary" class="section level2">
 <h2>Summary</h2>
 <p>The pieces. Type the pattern as an R string.</p>
-<div class="table-wrap"><table>
-<thead><tr><th>You want</th><th>Type</th></tr></thead>
+<table>
+<colgroup>
+<col width="50%" />
+<col width="50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>You want</th>
+<th>Type</th>
+</tr>
+</thead>
 <tbody>
-<tr><td>Any one character</td><td><code>.</code></td></tr>
-<tr><td>A real period</td><td><code>"\\."</code></td></tr>
-<tr><td>Start of the string, end of the string</td><td><code>^</code>, <code>$</code></td></tr>
-<tr><td>One character from a set</td><td><code>[aeiou]</code></td></tr>
-<tr><td>One character not in a set</td><td><code>[^aeiou]</code></td></tr>
-<tr><td>A digit, a word character (letters, digits, underscores), whitespace</td><td><code>"\\d"</code>, <code>"\\w"</code>, <code>"\\s"</code></td></tr>
-<tr><td>Optional, one or more, zero or more</td><td><code>?</code>, <code>+</code>, <code>*</code></td></tr>
-<tr><td>Exactly n, or from n to m</td><td><code>{n}</code>, <code>{n,m}</code></td></tr>
-<tr><td>Or</td><td>one pattern, then another</td></tr>
-<tr><td>Save a piece</td><td><code>(...)</code>, then <code>"\\1"</code></td></tr>
-<tr><td>Group without saving</td><td><code>(?:...)</code></td></tr>
-<tr><td>Followed by, not followed by</td><td><code>(?=...)</code>, <code>(?!...)</code></td></tr>
+<tr class="odd">
+<td>Any one character</td>
+<td><code>.</code></td>
+</tr>
+<tr class="even">
+<td>A real period</td>
+<td><code>"\\."</code></td>
+</tr>
+<tr class="odd">
+<td>Start of the string, end of the string</td>
+<td><code>^</code>, <code>$</code></td>
+</tr>
+<tr class="even">
+<td>One character from a set</td>
+<td><code>[aeiou]</code></td>
+</tr>
+<tr class="odd">
+<td>One character not in a set</td>
+<td><code>[^aeiou]</code></td>
+</tr>
+<tr class="even">
+<td>A digit, a word character (letters, digits, underscores),
+whitespace</td>
+<td><code>"\\d"</code>, <code>"\\w"</code>, <code>"\\s"</code></td>
+</tr>
+<tr class="odd">
+<td>Optional, one or more, zero or more</td>
+<td><code>?</code>, <code>+</code>, <code>*</code></td>
+</tr>
+<tr class="even">
+<td>Exactly n, or from n to m</td>
+<td><code>{n}</code>, <code>{n,m}</code></td>
+</tr>
+<tr class="odd">
+<td>Or</td>
+<td>one pattern, then another</td>
+</tr>
+<tr class="even">
+<td>Save a piece</td>
+<td><code>(...)</code>, then <code>"\\1"</code></td>
+</tr>
+<tr class="odd">
+<td>Group without saving</td>
+<td><code>(?:...)</code></td>
+</tr>
+<tr class="even">
+<td>Followed by, not followed by</td>
+<td><code>(?=...)</code>, <code>(?!...)</code></td>
+</tr>
 </tbody>
-</table></div>
+</table>
 <p>The functions. The string comes first. The pattern comes second.</p>
-<div class="table-wrap"><table>
-<thead><tr><th>You want</th><th>Type</th><th>You get</th></tr></thead>
+<table>
+<colgroup>
+<col width="33%" />
+<col width="33%" />
+<col width="33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>You want</th>
+<th>Type</th>
+<th>You get</th>
+</tr>
+</thead>
 <tbody>
-<tr><td>Does it match?</td><td><code>str_detect(x, p)</code></td><td><code>TRUE</code> or <code>FALSE</code></td></tr>
-<tr><td>The matching strings</td><td><code>str_subset(x, p)</code></td><td>those strings</td></tr>
-<tr><td>The first match</td><td><code>str_extract(x, p)</code></td><td>one string</td></tr>
-<tr><td>Every match</td><td><code>str_extract_all(x, p)</code></td><td>a list</td></tr>
-<tr><td>The whole match and the groups</td><td><code>str_match(x, p)</code></td><td>a matrix</td></tr>
-<tr><td>Change the first match</td><td><code>str_replace(x, p, r)</code></td><td>a string</td></tr>
-<tr><td>Change every match</td><td><code>str_replace_all(x, p, r)</code></td><td>a string</td></tr>
-<tr><td>Split</td><td><code>str_split(x, p)</code></td><td>a list</td></tr>
+<tr class="odd">
+<td>Does it match?</td>
+<td><code>str_detect(x, p)</code></td>
+<td><code>TRUE</code> or <code>FALSE</code></td>
+</tr>
+<tr class="even">
+<td>Does it start with the pattern?</td>
+<td><code>str_starts(x, p)</code></td>
+<td><code>TRUE</code> or <code>FALSE</code></td>
+</tr>
+<tr class="odd">
+<td>The matching strings</td>
+<td><code>str_subset(x, p)</code></td>
+<td>those strings</td>
+</tr>
+<tr class="even">
+<td>The first match</td>
+<td><code>str_extract(x, p)</code></td>
+<td>one string</td>
+</tr>
+<tr class="odd">
+<td>Every match</td>
+<td><code>str_extract_all(x, p)</code></td>
+<td>a list</td>
+</tr>
+<tr class="even">
+<td>The whole match and the groups</td>
+<td><code>str_match(x, p)</code></td>
+<td>a matrix</td>
+</tr>
+<tr class="odd">
+<td>Change the first match</td>
+<td><code>str_replace(x, p, r)</code></td>
+<td>a string</td>
+</tr>
+<tr class="even">
+<td>Change every match</td>
+<td><code>str_replace_all(x, p, r)</code></td>
+<td>a string</td>
+</tr>
+<tr class="odd">
+<td>Split</td>
+<td><code>str_split(x, p)</code></td>
+<td>a list</td>
+</tr>
 </tbody>
-</table></div>
+</table>
+<hr />
 </div>
 <div id="practice" class="section level2">
 <h2>6. Practice</h2>

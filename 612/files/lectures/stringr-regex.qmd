@@ -222,6 +222,8 @@ All of these take the vector first, then the pattern.
 x <- c("apple", "banana", "pear", "mango")
 
 str_detect(x, "a")
+str_starts(x, "p")
+str_starts(c("Mia", "Ann", "Max"), "M")
 x[str_detect(x, "^p")]
 str_subset(x, "^p")
 
@@ -235,6 +237,8 @@ str_split("a-b-c", "-")
 str_replace(x, "[aeiou]", "-")
 str_replace_all(x, "[aeiou]", "-")
 ```
+
+`str_starts()` is true only when the pattern is at the start. `str_detect()` is true when the pattern occurs anywhere. `"apple"` starts with `"p"` is false. `"Mia"` and `"Max"` start with `"M"`.
 
 `str_count()` counts **non-overlapping** matches. `"aba"` in `"abababa"` is 2, not 3.
 
@@ -280,6 +284,7 @@ The functions. The string comes first. The pattern comes second.
 | You want | Type | You get |
 |---|---|---|
 | Does it match? | `str_detect(x, p)` | `TRUE` or `FALSE` |
+| Does it start with the pattern? | `str_starts(x, p)` | `TRUE` or `FALSE` |
 | The matching strings | `str_subset(x, p)` | those strings |
 | The first match | `str_extract(x, p)` | one string |
 | Every match | `str_extract_all(x, p)` | a list |

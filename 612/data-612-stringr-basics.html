@@ -111,122 +111,178 @@
                     <header>
                         <h1 id="page-title" class="page__title" itemprop="name">9.1 stringr: Strings</h1>
                     </header>
-                    <section class="page__content" itemprop="text">
+                                        <section class="page__content" itemprop="text">
                         <p class="lecture-meta">
                             <a href="data-612.html">DATA 412/612</a> &middot; <a href="data-612-week-9.html">Week 9</a> &middot;
                             <a href="files/stringr-basics.pdf" target="_blank" rel="noopener">PDF</a> &middot; <a href="files/lectures/stringr-basics.qmd">Source (.qmd)</a>
                         </p>
-                        <p>
-                            Lesson 1. Literal text: cut, paste, and change a string. The summary table is at the end.
-                        </p>
 <p><strong>Where you are.</strong> Lesson 1 of 5. Next is note 9.2.</p>
-<p>This note is literal text. There is no pattern yet. The summary table is after the examples.</p>
+<p>This note is literal text. There is no pattern yet. The summary table
+is after the examples.</p>
+<div id="a-string-is-text-in-quotes" class="section level2">
 <h2>1. A string is text in quotes</h2>
-<p><code>stringr</code> comes with <code>library(tidyverse)</code>. Every function starts with <code>str_</code>. The first argument is always the string (or a character vector), so the functions pipe.</p>
+<p><code>stringr</code> comes with <code>library(tidyverse)</code>.
+Every function starts with <code>str_</code>. The first argument is
+always the string (or a character vector), so the functions pipe.</p>
 <pre><code class="language-r">library(tidyverse)
 
 string1 &lt;- &quot;This is a string&quot;
-string2 &lt;- 'A quote &quot;inside&quot; a string uses the other quote mark'
-</code></pre>
-<p>Special characters use a backslash. In the console you see the escape. <code>writeLines()</code> prints what the string actually contains.</p>
-<pre><code class="language-r">x &lt;- c(&quot;\&quot;&quot;, &quot;\\&quot;, &quot;a\nb&quot;)
+string2 &lt;- &#39;A quote &quot;inside&quot; a string uses the other quote mark&#39;</code></pre>
+<p>Special characters use a backslash. In the console you see the
+escape. <code>writeLines()</code> prints what the string actually
+contains.</p>
+<pre><code class="language-r">x &lt;- c(&quot;\&quot;&quot;, &quot;\&quot;, &quot;a
+b&quot;)
 x
-writeLines(x)
-</code></pre>
-<p><code>\"</code> is a double quote. <code>\\</code> is one backslash. <code>\n</code> is a newline. <code>\t</code> is a tab.</p>
+writeLines(x)</code></pre>
+<p><code>\"</code> is a double quote. <code>\</code> is one backslash.
+<code>
+</code> is a newline. <code>	</code> is a tab.</p>
 <hr />
+</div>
+<div id="length-and-pieces" class="section level2">
 <h2>2. Length and pieces</h2>
-<p><code>str_length()</code> counts characters, including spaces. <code>NA</code> stays <code>NA</code>.</p>
-<pre><code class="language-r">str_length(c(&quot;a&quot;, &quot;R for data science&quot;, NA))
-</code></pre>
-<p><code>str_c()</code> pastes strings together. <code>sep</code> goes <strong>between</strong> the arguments. <code>collapse</code> pastes the elements of one vector into a single string.</p>
+<p><code>str_length()</code> counts characters, including spaces.
+<code>NA</code> stays <code>NA</code>.</p>
+<pre><code class="language-r">str_length(c(&quot;a&quot;, &quot;R for data science&quot;, NA))</code></pre>
+<p><code>str_c()</code> pastes strings together. <code>sep</code> goes
+<strong>between</strong> the arguments. <code>collapse</code> pastes the
+elements of one vector into a single string.</p>
 <pre><code class="language-r">str_c(&quot;x&quot;, &quot;y&quot;)
 str_c(&quot;x&quot;, &quot;y&quot;, sep = &quot;, &quot;)
 str_c(&quot;prefix-&quot;, c(&quot;a&quot;, &quot;b&quot;, &quot;c&quot;), &quot;-suffix&quot;)
-str_c(c(&quot;x&quot;, &quot;y&quot;, &quot;z&quot;), collapse = &quot;, &quot;)
-</code></pre>
-<p><code>sep</code> and <code>collapse</code> control different operations. <code>sep</code> is the separator placed between several arguments. <code>collapse</code> combines the elements of one vector into a single string.</p>
-<p>If any argument is <code>NA</code>, <code>str_c()</code> returns <code>NA</code>. <code>paste()</code> instead converts a missing value to the characters <code>NA</code>. Convert the missing value to text first when it should remain in the string:</p>
+str_c(c(&quot;x&quot;, &quot;y&quot;, &quot;z&quot;), collapse = &quot;, &quot;)</code></pre>
+<p><code>sep</code> and <code>collapse</code> control different
+operations. <code>sep</code> is the separator placed between several
+arguments. <code>collapse</code> combines the elements of one vector
+into a single string.</p>
+<p>If any argument is <code>NA</code>, <code>str_c()</code> returns
+<code>NA</code>. <code>paste()</code> instead converts a missing value
+to the characters <code>NA</code>. Convert the missing value to text
+first when it should remain in the string:</p>
 <pre><code class="language-r">str_c(&quot;prefix-&quot;, c(&quot;a&quot;, NA, &quot;c&quot;), &quot;-suffix&quot;)
-str_c(&quot;prefix-&quot;, str_replace_na(c(&quot;a&quot;, NA, &quot;c&quot;)), &quot;-suffix&quot;)
-</code></pre>
+str_c(&quot;prefix-&quot;, str_replace_na(c(&quot;a&quot;, NA, &quot;c&quot;)), &quot;-suffix&quot;)</code></pre>
 <hr />
+</div>
+<div id="str_sub-extracts-and-replaces" class="section level2">
 <h2>3. <code>str_sub()</code> extracts and replaces</h2>
-<p><code>str_sub(string, start, end)</code> takes a slice of characters. Counts are 1-based. Negative numbers count from the end. A too-long <code>end</code> just stops at the last character.</p>
+<p><code>str_sub(string, start, end)</code> takes a slice of characters.
+Counts are 1-based. Negative numbers count from the end. A too-long
+<code>end</code> just stops at the last character.</p>
 <pre><code class="language-r">x &lt;- c(&quot;Apple&quot;, &quot;Banana&quot;, &quot;Pear&quot;)
 str_sub(x, 1, 3)
 str_sub(x, -3, -1)
-str_sub(x, 1, 1)
-</code></pre>
+str_sub(x, 1, 1)</code></pre>
 <p>Assignment replaces that slice. The rest of the string stays.</p>
 <pre><code class="language-r">str_sub(x, 1, 1) &lt;- &quot;Z&quot;
-x
-</code></pre>
+x</code></pre>
 <hr />
+</div>
+<div id="case" class="section level2">
 <h2>4. Case</h2>
 <pre><code class="language-r">str_to_lower(&quot;THE WOODS&quot;)
 str_to_upper(&quot;the woods&quot;)
-str_to_title(&quot;the woods are lovely&quot;)
-</code></pre>
-<p><code>str_to_title()</code> capitalizes each word. Locale matters for a few languages; the default is usually fine.</p>
+str_to_title(&quot;the woods are lovely&quot;)</code></pre>
+<p><code>str_to_title()</code> capitalizes each word. Locale matters for
+a few languages; the default is usually fine.</p>
 <hr />
+</div>
+<div id="a-first-replacement" class="section level2">
 <h2>5. A first replacement</h2>
-<p><code>str_replace()</code> changes the first match. <code>str_replace_all()</code> changes every match. A named vector is several replacements in one call. The names are the old pieces; the values are the new ones.</p>
+<p><code>str_replace()</code> changes the first match.
+<code>str_replace_all()</code> changes every match. A named vector is
+several replacements in one call. The names are the old pieces; the
+values are the new ones.</p>
 <pre><code class="language-r">str_replace(&quot;back pack&quot;, &quot;back&quot;, &quot;foo&quot;)
-str_replace_all(c(&quot;back&quot;, &quot;lack&quot;, &quot;black&quot;), c(&quot;back&quot; = &quot;foo&quot;, &quot;lack&quot; = &quot;foo&quot;))
-</code></pre>
-<p>The second line also changes <code>"black"</code> to <code>"bfoo"</code>, because <code>"lack"</code> sits inside it. Patterns that mean “this word only” wait for note 9.2.</p>
+str_replace_all(c(&quot;back&quot;, &quot;lack&quot;, &quot;black&quot;), c(&quot;back&quot; = &quot;foo&quot;, &quot;lack&quot; = &quot;foo&quot;))</code></pre>
+<p>The second line also changes <code>"black"</code> to
+<code>"bfoo"</code>, because <code>"lack"</code> sits inside it.
+Patterns that mean “this word only” wait for note 9.2.</p>
+<p><code>str_remove()</code> deletes the first match.
+<code>str_remove_all()</code> deletes every match. There is no
+replacement string.</p>
+<pre><code class="language-r">codes &lt;- c(&quot;FY2023&quot;, &quot;FY2024&quot;, &quot;SP2025&quot;)
+str_remove(codes, &quot;FY&quot;)</code></pre>
+<pre><code>## [1] &quot;2023&quot;   &quot;2024&quot;   &quot;SP2025&quot;</code></pre>
+<pre><code class="language-r">str_remove_all(&quot;a1b2c3&quot;, &quot;\d&quot;)</code></pre>
+<pre><code>## [1] &quot;abc&quot;</code></pre>
+<p><code>str_remove(codes, "FY")</code> leaves <code>"2023"</code>,
+<code>"2024"</code>, and <code>"SP2025"</code>. The third code has no
+<code>FY</code>, so it is unchanged. <code>str_remove_all()</code> takes
+out every digit and leaves <code>"abc"</code>.</p>
+</div>
+<div id="summary" class="section level2">
 <h2>Summary</h2>
-<div class="table-wrap"><table>
+<table>
+<colgroup>
+<col width="50%" />
+<col width="50%" />
+</colgroup>
 <thead>
-<tr>
+<tr class="header">
 <th>You want</th>
 <th>Type</th>
 </tr>
 </thead>
 <tbody>
-<tr>
+<tr class="odd">
 <td>How many characters</td>
 <td><code>str_length(x)</code></td>
 </tr>
-<tr>
+<tr class="even">
 <td>Join strings</td>
 <td><code>str_c(a, b, sep = ", ")</code></td>
 </tr>
-<tr>
+<tr class="odd">
 <td>Join a vector into one string</td>
 <td><code>str_c(x, collapse = ", ")</code></td>
 </tr>
-<tr>
+<tr class="even">
 <td>Characters 1 through 5</td>
 <td><code>str_sub(x, 1, 5)</code></td>
 </tr>
-<tr>
+<tr class="odd">
 <td>Lower case, upper case, title case</td>
-<td><code>str_to_lower(x)</code>, <code>str_to_upper(x)</code>, <code>str_to_title(x)</code></td>
+<td><code>str_to_lower(x)</code>, <code>str_to_upper(x)</code>,
+<code>str_to_title(x)</code></td>
 </tr>
-<tr>
+<tr class="even">
 <td>Change the first match</td>
 <td><code>str_replace(x, "old", "new")</code></td>
 </tr>
-<tr>
+<tr class="odd">
 <td>Change every match, or several literals at once</td>
 <td><code>str_replace_all(x, c("back" = "foo"))</code></td>
 </tr>
+<tr class="even">
+<td>Delete the first match</td>
+<td><code>str_remove(x, "FY")</code></td>
+</tr>
+<tr class="odd">
+<td>Delete every match</td>
+<td><code>str_remove_all(x, "\d")</code></td>
+</tr>
 </tbody>
-</table></div>
-<p>A newline inside a string is <code>"\n"</code>. A tab is <code>"\t"</code>. A quote inside a string is <code>"\""</code>. One backslash is <code>"\\"</code>.</p>
+</table>
+<p>A newline inside a string is <code>"
+"</code>. A tab is
+<code>"	"</code>. A quote inside a string is <code>"\""</code>. One
+backslash is <code>"\"</code>.</p>
 <hr />
+</div>
+<div id="practice" class="section level2">
 <h2>6. Practice</h2>
-<ol>
-<li>
-<p>From <code>full &lt;- "To be or not to be, that is the question."</code>, use <code>str_sub()</code> to pull two pieces and <code>str_c()</code> to join them so <code>writeLines()</code> prints a two-line quote.</p>
-</li>
-<li>
-<p>Replace <code>"back"</code> and <code>"lack"</code> with <code>"foo"</code> in one call. Try <code>c("back", "lack")</code> and then <code>c("back", "lack", "black")</code>.</p>
-</li>
+<ol style="list-style-type: decimal">
+<li><p>From
+<code>full &lt;- "To be or not to be, that is the question."</code>, use
+<code>str_sub()</code> to pull two pieces and <code>str_c()</code> to
+join them so <code>writeLines()</code> prints a two-line quote.</p></li>
+<li><p>Replace <code>"back"</code> and <code>"lack"</code> with
+<code>"foo"</code> in one call. Try <code>c("back", "lack")</code> and
+then <code>c("back", "lack", "black")</code>.</p></li>
 </ol>
-                        <nav class="course-page-nav" aria-label="Page">
+</div>
+<nav class="course-page-nav" aria-label="Page">
                             <a class="course-page-nav__prev" href="data-612-lab-8-joins.html"><span aria-hidden="true">←</span> Lab 8: Relational Data</a>
                             <a class="course-page-nav__week" href="data-612-week-9.html">Week 9</a>
                             <a class="course-page-nav__next" href="data-612-stringr-regex.html">9.2 stringr: Regular Expressions <span aria-hidden="true">→</span></a>
@@ -239,7 +295,7 @@ str_replace_all(c(&quot;back&quot;, &quot;lack&quot;, &quot;black&quot;), c(&quo
         <div class="page__footer">
             <footer>
                 <div class="page__footer-copyright">&copy; 2026 Ahmad Mousavi</div>
-                <div class="page__footer-updated">Last updated: <time class="js-site-last-updated" datetime="2026-12-07T18:06:10-05:00">December 7, 2026, 6:06 PM EST</time></div>
+                <div class="page__footer-updated">Last updated: <time class="js-site-last-updated" datetime="2026-12-08T15:09:14-05:00">December 8, 2026, 3:09 PM EST</time></div>
             </footer>
         </div>
 
