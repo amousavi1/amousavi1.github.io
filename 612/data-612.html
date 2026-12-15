@@ -8,7 +8,7 @@
         <link rel="icon" type="image/png" sizes="32x32" href="../website-only/assets/images/favicon-32.png?v=3" />
         <link rel="apple-touch-icon" href="../website-only/assets/images/apple-touch-icon.png?v=3" />
         <link rel="stylesheet" href="../website-only/assets/css/main.css" />
-        <link rel="stylesheet" href="../website-only/assets/css/site.css?v=7" />
+        <link rel="stylesheet" href="../website-only/assets/css/site.css?v=8" />
         <link rel="stylesheet" href="../website-only/assets/css/academicons.css" />
     </head>
     <body class="layout--single page-courses">
@@ -118,6 +118,377 @@
                             Questions: <a href="mailto:mousavi@american.edu">mousavi@american.edu</a>.
                         </p>
                         <p><a href="../website-only/courses.html">All courses</a></p>
+
+                        <h2 id="announcements">Announcements</h2>
+                        <p>Notices for this semester. Submit work on Canvas.</p>
+                        <div class="course-announcements">
+                            <details class="course-announcement" id="announcement-project-requirements" open>
+                                <summary>
+                                    <time class="course-announcement__date" datetime="2026-12-15">December 15, 2026</time>
+                                    <span class="course-announcement__heading">
+                                        <h3>Project submission requirements and guidelines</h3>
+                                        <span class="course-announcement__dek">What to submit for the proposal, presentations, report, and final ZIP.</span>
+                                    </span>
+                                </summary>
+                                <div class="course-announcement__body">
+                                    <p>Hi everyone,</p>
+                                    <p>I want to clarify what you need to submit at each stage of the project.</p>
+
+                                    <h4>1. Proposal</h4>
+                                    <p>
+                                        Find a real dataset that meets the project requirements and describe your initial ideas. Submit one
+                                        proposal per team on Canvas.
+                                    </p>
+                                    <p>Your proposal should include:</p>
+                                    <ul>
+                                        <li>The names of all team members.</li>
+                                        <li>The dataset's name, source, link, and a description of what each row represents.</li>
+                                        <li>
+                                            A brief explanation of how the dataset meets the requirements. After reasonable cleaning, it should
+                                            have at least 1,000 rows (the more, the better), at least three numeric variables representing
+                                            actual measurements or counts, two or three categorical variables, a date, datetime, or year
+                                            variable, some text that requires cleaning, and either multiple related tables or data that needs
+                                            reshaping.
+                                        </li>
+                                        <li>
+                                            At least three initial research questions or hypotheses, along with what you expect to find. Write
+                                            these before you begin looking for patterns in the data.
+                                        </li>
+                                    </ul>
+                                    <p>
+                                        Use data from a public study, government source, or open-data portal. Datasets commonly used in
+                                        textbooks or class exercises, such as diamonds, penguins, and <code>nycflights13</code>, are not
+                                        allowed.
+                                    </p>
+
+                                    <h4>2. Initial presentation</h4>
+                                    <p>
+                                        Your presentation should introduce your research questions, describe the dataset after an initial
+                                        cleaning round, and include numerical summaries and visualizations that begin to address your
+                                        questions.
+                                    </p>
+                                    <p>Explain what you have observed so far and what you plan to investigate next.</p>
+                                    <p>
+                                        Create your slides using a <code>.qmd</code> file. You do not need to include R code on the slides
+                                        unless the code is relevant to your discussion.
+                                    </p>
+                                    <p>
+                                        I will provide feedback to each team during the initial presentations. You are expected to address all
+                                        of my comments in both the final presentation and the report. For example, I may ask you to add a plot,
+                                        investigate another question, compare results across groups, or reconsider a conclusion. If you decide
+                                        not to make a suggested change, explain your reasoning in the report.
+                                    </p>
+
+                                    <h4>3. Final presentation</h4>
+                                    <p>
+                                        Your final presentation should contain the completed analysis, including revisions based on the
+                                        feedback from the initial presentation.
+                                    </p>
+                                    <p>
+                                        It should cover the main parts of your report: background, initial hypotheses, exploratory analysis,
+                                        results, and discussion.
+                                    </p>
+
+                                    <h4>4. Final report</h4>
+                                    <p>
+                                        Prepare your report in Quarto and render it as a one-column PDF, up to 25 pages, including the title
+                                        page, references, and appendix.
+                                    </p>
+                                    <p>Your report should include:</p>
+                                    <ul>
+                                        <li>Title page: project title and all team members' names.</li>
+                                        <li>
+                                            Introduction: describe the dataset, what each row represents, and which variables are numeric,
+                                            categorical, dates, or text. Introduce your research questions and include a short literature review
+                                            with at least as many peer-reviewed articles as there are team members.
+                                        </li>
+                                        <li>
+                                            Initial hypotheses: present the hypotheses you developed before exploring the data and explain what
+                                            you expected to find.
+                                        </li>
+                                        <li>
+                                            Exploratory analysis: present your numerical summaries, visualizations, and findings. Explain the
+                                            results in complete sentences rather than simply displaying tables and plots.
+                                        </li>
+                                        <li>
+                                            Additional hypotheses: discuss any new questions or hypotheses that emerged after examining the data.
+                                            Clearly distinguish these from your initial hypotheses.
+                                        </li>
+                                        <li>
+                                            Discussion: interpret your main findings, compare them with the existing literature, and discuss
+                                            possible explanations and limitations.
+                                        </li>
+                                        <li>References: use either APA or MLA style consistently.</li>
+                                        <li>Appendix: include any additional code or materials.</li>
+                                    </ul>
+                                    <p>
+                                        Your report should tell a coherent story. For example, what did you initially expect, what did you
+                                        actually observe, and what might explain the difference?
+                                    </p>
+
+                                    <h4>5. Final submission</h4>
+                                    <p>
+                                        Submit one ZIP file per team to Canvas. Name the ZIP file using the team members' last names.
+                                    </p>
+                                    <p>Your ZIP file should contain:</p>
+                                    <ul>
+                                        <li>
+                                            <code>data/</code> — the data files used in your analysis, along with a codebook or a short README
+                                            explaining their source.
+                                        </li>
+                                        <li><code>analysis/</code> — your <code>.qmd</code> file and the PDF generated from it.</li>
+                                    </ul>
+                                    <p>
+                                        Use relative file paths throughout your project. I should be able to unzip your submission, open the
+                                        <code>.qmd</code> file, and render the PDF without modifying any file paths.
+                                    </p>
+                                    <p>Please make sure your team follows these instructions at each stage of the project.</p>
+                                    <p>Good luck!</p>
+                                </div>
+                            </details>
+
+                            <details class="course-announcement" id="announcement-mini-project" open>
+                                <summary>
+                                    <time class="course-announcement__date" datetime="2026-12-15">December 15, 2026</time>
+                                    <span class="course-announcement__heading">
+                                        <h3>Optional mini-project to improve your final grade</h3>
+                                        <span class="course-announcement__dek">Optional. Due at the start of the final exam. It can raise your course average.</span>
+                                    </span>
+                                </summary>
+                                <div class="course-announcement__body">
+                                    <p>Hi everyone,</p>
+                                    <p>
+                                        I’m offering an optional mini-project for anyone who wants a chance to raise their final grade. You can
+                                        skip it with no penalty. You can start now, and you don’t need to ask me before picking a dataset.
+                                    </p>
+                                    <p>
+                                        I’ll work out the bonus only after everything else is graded, including the final exam and your final
+                                        project.
+                                    </p>
+
+                                    <h4>How the bonus works</h4>
+                                    <p>
+                                        Call your course average before any bonus <em>G</em>. The most you can earn is half the distance from
+                                        <em>G</em> to 93, with a ceiling of 15 points:
+                                    </p>
+                                    <p class="course-announcement__formula">max bonus = min(15, 0.5 × (93 − G))</p>
+                                    <p>
+                                        If you’re at 93 or above, there’s no bonus. Your actual bonus is that maximum times your project score
+                                        divided by 100. Your final grade is your average plus the bonus, capped at 100.
+                                    </p>
+                                    <p>A few values, for a project score of 100:</p>
+                                    <div class="table-wrap">
+                                        <table class="course-schedule">
+                                            <thead>
+                                                <tr>
+                                                    <th>Course average</th>
+                                                    <th>Max bonus</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td>63 or below</td>
+                                                    <td>15</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>70</td>
+                                                    <td>11.5</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>75</td>
+                                                    <td>9</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>80</td>
+                                                    <td>6.5</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>85</td>
+                                                    <td>4</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>90</td>
+                                                    <td>1.5</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>93 or above</td>
+                                                    <td>0</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    <p>
+                                        Say you’re at 70 and score 80 on the project. Your max bonus is 11.5, your actual bonus is 0.8 × 11.5 =
+                                        9.2, and you finish at 79.2. If you’re at 60 and score 90, the formula gives 16.5, but it caps at 15, so
+                                        you get 0.9 × 15 = 13.5 and finish at 73.5. I set it up this way so there are no jumps at letter-grade
+                                        boundaries. A higher average always means a higher final grade.
+                                    </p>
+
+                                    <h4>How much work I expect</h4>
+                                    <p>
+                                        I don’t think it’s fair for someone who can gain 2 points to do the same work as someone who can gain
+                                        15. So the size of the project depends on your maximum bonus, which depends on your final average. Each
+                                        tier includes everything in the tiers above it in the table.
+                                    </p>
+                                    <div class="table-wrap">
+                                        <table class="course-schedule">
+                                            <thead>
+                                                <tr>
+                                                    <th>Your average before bonus</th>
+                                                    <th>Max bonus</th>
+                                                    <th>Report length</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td>89 to under 93</td>
+                                                    <td>up to 2</td>
+                                                    <td>4 to 5 pages</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>81 to under 89</td>
+                                                    <td>over 2, up to 6</td>
+                                                    <td>6 to 9 pages</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>73 to under 81</td>
+                                                    <td>over 6, up to 10</td>
+                                                    <td>10 to 14 pages</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>under 73</td>
+                                                    <td>over 10, up to 15</td>
+                                                    <td>up to 20 pages</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    <p>
+                                        Your tier is set by your final average, which I won’t know until the end. If you’re within a few points
+                                        of the next tier down, it’s smart to prepare for that one too. Doing more than your tier asks won’t earn
+                                        extra points.
+                                    </p>
+                                    <p>
+                                        <strong>Tier 1.</strong> One clear research question. Import and clean the data in R, with at least two
+                                        real cleaning steps. Descriptive statistics for the main variables, at least three
+                                        <code>ggplot2</code> plots with a sentence or two on what each shows, and a summary of what you found.
+                                    </p>
+                                    <p>
+                                        <strong>Tier 2.</strong> Everything above, plus two research questions. Use <code>dplyr</code> to explore
+                                        relationships, <code>stringr</code> to clean some text, and at least one join or one reshaping step with
+                                        <code>tidyr</code>. Make at least five plots, including comparisons across groups, and discuss the
+                                        patterns you see.
+                                    </p>
+                                    <p>
+                                        <strong>Tier 3.</strong> Everything above, plus three questions or hypotheses. Look at relationships
+                                        between numeric and categorical variables, and include something that uses a date or year
+                                        (<code>lubridate</code>). Make at least seven plots, using different kinds of plots. Write at least one
+                                        function of your own that does something useful in the analysis. Talk about anything surprising, the
+                                        limits of your data, and possible explanations.
+                                    </p>
+                                    <p>
+                                        <strong>Tier 4.</strong> Everything above, plus four well-defined questions. Show more serious data
+                                        preparation, like combining tables, harder reshaping, or dealing with messy missing values. Look
+                                        carefully at relationships among numeric variables: scatterplots first, then a smooth or a
+                                        transformation if the pattern isn’t a straight line, and a facet or split by a third variable that might
+                                        be mixing groups. Make at least ten plots, use <code>forcats</code> and <code>purrr</code> where they
+                                        actually help, and write at least two of your own functions. Connect your findings to some background
+                                        reading, and discuss limitations and what you’d do next.
+                                    </p>
+                                    <p>
+                                        For every tier, the report needs an introduction, a description of how you prepared the data, your
+                                        analysis, an interpretation, and a conclusion. Label and discuss every figure and table. More plots
+                                        won’t help if they don’t answer a question. You don’t need machine learning or modeling, and meeting the
+                                        minimum doesn’t guarantee a perfect score.
+                                    </p>
+
+                                    <h4>Your dataset</h4>
+                                    <p>
+                                        Pick real data from a reliable source: a public study, a government agency, or an open-data portal.
+                                        Inside Airbnb, College Scorecard, NOAA Storm Events, NHANES, FAA Wildlife Strikes, EPA air quality,
+                                        FARS, World Bank, and Open Data DC all work. It has to be different from your final project data and from
+                                        anything we used in class. No <code>iris</code>, <code>mtcars</code>, <code>mpg</code>, diamonds,
+                                        penguins, or <code>nycflights13</code>.
+                                    </p>
+                                    <p>
+                                        After cleaning, you need about 1,000 or more rows (if the file is huge, take a documented sample), at
+                                        least three numeric columns that are real measurements or counts (IDs don’t count, and latitude and
+                                        longitude alone aren’t enough), at least two categorical variables you can group by, a date, datetime,
+                                        or year, some text that needs cleaning with <code>stringr</code>, and either several related tables to
+                                        join or data that needs reshaping. Tier 1 students can use about 500 rows and can skip the join or
+                                        reshaping.
+                                    </p>
+                                    <p>
+                                        I won’t approve datasets in advance, so it’s on you to check that yours meets these. If you’re not sure,
+                                        ask me before you spend time cleaning it.
+                                    </p>
+
+                                    <h4>What to submit</h4>
+                                    <p>
+                                        Upload one zip file to Canvas named <code>Lastname_MiniProject.zip</code> with two folders. The
+                                        <code>data</code> folder holds the files you used, plus a short README or codebook saying where the data
+                                        came from and how you got it. The <code>analysis</code> folder holds your Quarto file (with your name
+                                        and a title) and the PDF knitted from it. I should be able to unzip it, open the <code>.qmd</code>, and
+                                        knit it without errors, so use relative file paths. Everything in the PDF, including code and
+                                        references, counts toward your page limit. The
+                                        <a href="files/eda-guide.pdf" target="_blank" rel="noopener">EDA guide</a> on the course site is worth a
+                                        read.
+                                    </p>
+                                    <p>
+                                        The deadline is the start time of your final exam. No late submissions, and I don’t expect to grant
+                                        extensions since this is optional.
+                                    </p>
+
+                                    <h4>Grading</h4>
+                                    <p>
+                                        I’ll grade the project out of 100. Everyone gets the same rubric, applied to the requirements of their
+                                        tier.
+                                    </p>
+                                    <div class="table-wrap">
+                                        <table class="course-schedule">
+                                            <thead>
+                                                <tr>
+                                                    <th>Part</th>
+                                                    <th>Points</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td>Data preparation and correctness</td>
+                                                    <td>25</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Appropriate use of R and the tidyverse</td>
+                                                    <td>20</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Quality and relevance of the plots</td>
+                                                    <td>20</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Research questions, analysis, and interpretation</td>
+                                                    <td>25</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Organization, clarity, and reproducibility</td>
+                                                    <td>10</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    <p>
+                                        This is individual work. Don’t discuss it with other students, and don’t use ChatGPT, Claude, or any
+                                        other AI tool. Course notes, readings, and the official R and package documentation are fine. Cite your
+                                        data source and anything else you rely on. You can ask me questions in office hours or by email.
+                                    </p>
+                                    <p>
+                                        The bonus never lowers your grade; it doesn’t replace any required work, and it gets added to your
+                                        overall average, not to a single assignment.
+                                    </p>
+                                    <p>Questions are welcome.</p>
+                                </div>
+                            </details>
+                        </div>
 
                         <h2>Syllabus</h2>
                         <ul class="course-materials">
@@ -254,6 +625,12 @@
                         </table>
 
                         <h2>Project</h2>
+                        <p>
+                            What to turn in at each stage is in
+                            <a href="#announcement-project-requirements">Project submission requirements</a>.
+                            The optional grade bonus is in
+                            <a href="#announcement-mini-project">Optional mini-project</a>.
+                        </p>
                         <ul class="course-materials">
                             <li>
                                 <a
@@ -615,7 +992,7 @@
         <div class="page__footer">
             <footer>
                 <div class="page__footer-copyright">&copy; 2026 Ahmad Mousavi</div>
-                <div class="page__footer-updated">Last updated: <time class="js-site-last-updated" datetime="2026-12-08T18:40:59-05:00">December 8, 2026, 6:40 PM EST</time></div>
+                <div class="page__footer-updated">Last updated: <time class="js-site-last-updated" datetime="2026-12-15T18:00:33-05:00">December 15, 2026, 6:00 PM EST</time></div>
             </footer>
         </div>
 
