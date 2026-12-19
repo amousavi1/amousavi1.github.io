@@ -1,0 +1,103 @@
+\documentclass[11pt, a4paper]{article}
+\usepackage[inner=1.5cm,outer=1.5cm,top=2.5cm,bottom=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{fancyhdr, lastpage, pmboxdraw}
+\usepackage[usenames,dvipsnames]{color}
+\definecolor{darkblue}{rgb}{0,0,.6}
+\definecolor{darkred}{rgb}{.7,0,0}
+\definecolor{darkgreen}{rgb}{0,.6,0}
+\usepackage[colorlinks,pdfusetitle,urlcolor=darkblue,citecolor=darkblue,linkcolor=darkred,bookmarksnumbered,plainpages=false]{hyperref}
+\usepackage{listings}
+\usepackage{caption}
+\usepackage{tabularx}
+\usepackage{verbatim}
+\usepackage{fancyvrb}
+
+\pagestyle{fancyplain}
+\fancyhf{}
+\lhead{ \fancyplain{}{Statistical Programming in R} }
+\rhead{ \fancyplain{}{DATA 412/612} }
+\fancyfoot[RO, LE] {page \thepage\ of \pageref{LastPage} }
+\thispagestyle{plain}
+
+\begin{document}
+\begin{center}
+{\Large \textsc{\textbf{Project Submission Requirements and Guidelines}}}
+\\ \textbf{Statistical Programming in R}\\ \textbf{DATA 412/612} \\
+Department of Mathematics and Statistics
+\\
+American University
+\end{center}
+\begin{center}
+Fall 2026
+\end{center}
+
+Hi everyone,
+
+I want to clarify what you need to submit at each stage of the project.
+
+\section*{1. Proposal}
+
+Find a real dataset that meets the project requirements and describe your initial ideas. Submit one proposal per team on Canvas.
+
+Your proposal should include:
+\begin{itemize}
+    \item The names of all team members.
+    \item The dataset's name, source, link, and a description of what each row represents.
+    \item A brief explanation of how the dataset meets the requirements. After reasonable cleaning, it should have at least 1{,}000 rows (the more, the better), at least three numeric variables representing actual measurements or counts, two or three categorical variables, a date, datetime, or year variable, some text that requires cleaning, and either multiple related tables or data that needs reshaping.
+    \item At least three initial research questions or hypotheses, along with what you expect to find. Write these before you begin looking for patterns in the data.
+\end{itemize}
+
+Use data from a public study, government source, or open-data portal. Datasets commonly used in textbooks or class exercises, such as diamonds, penguins, and \texttt{nycflights13}, are not allowed.
+
+\section*{2. Initial presentation}
+
+Your presentation should introduce your research questions, describe the dataset after an initial cleaning round, and include numerical summaries and visualizations that begin to address your questions.
+
+Explain what you have observed so far and what you plan to investigate next.
+
+Create your slides using a \texttt{.qmd} file. You do not need to include R code on the slides unless the code is relevant to your discussion.
+
+I will provide feedback to each team during the initial presentations. You are expected to address all of my comments in both the final presentation and the report. For example, I may ask you to add a plot, investigate another question, compare results across groups, or reconsider a conclusion. If you decide not to make a suggested change, explain your reasoning in the report.
+
+\section*{3. Final presentation}
+
+Your final presentation should contain the completed analysis, including revisions based on the feedback from the initial presentation.
+
+It should cover the main parts of your report: background, initial hypotheses, exploratory analysis, results, and discussion.
+
+\section*{4. Final report}
+
+Prepare your report in Quarto and render it as a one-column PDF, up to 25 pages, including the title page, references, and appendix.
+
+Your report should include:
+\begin{itemize}
+    \item \textbf{Title page}: project title and all team members' names.
+    \item \textbf{Introduction}: describe the dataset, what each row represents, and which variables are numeric, categorical, dates, or text. Introduce your research questions and include a short literature review with at least as many peer-reviewed articles as there are team members.
+    \item \textbf{Initial hypotheses}: present the hypotheses you developed before exploring the data and explain what you expected to find.
+    \item \textbf{Exploratory analysis}: present your numerical summaries, visualizations, and findings. Explain the results in complete sentences rather than simply displaying tables and plots.
+    \item \textbf{Additional hypotheses}: discuss any new questions or hypotheses that emerged after examining the data. Clearly distinguish these from your initial hypotheses.
+    \item \textbf{Discussion}: interpret your main findings, compare them with the existing literature, and discuss possible explanations and limitations.
+    \item \textbf{References}: use either APA or MLA style consistently.
+    \item \textbf{Appendix}: include any additional code or materials.
+\end{itemize}
+
+Your report should tell a coherent story. For example, what did you initially expect, what did you actually observe, and what might explain the difference?
+
+\section*{5. Final submission}
+
+Submit one ZIP file per team to Canvas. Name the ZIP file using the team members' last names.
+
+Your ZIP file should contain:
+\begin{itemize}
+    \item \texttt{data/} --- the data files used in your analysis, along with a codebook or a short README explaining their source.
+    \item \texttt{analysis/} --- your \texttt{.qmd} file and the PDF generated from it.
+\end{itemize}
+
+Use relative file paths throughout your project. I should be able to unzip your submission, open the \texttt{.qmd} file, and render the PDF without modifying any file paths.
+
+Please make sure your team follows these instructions at each stage of the project.
+
+Good luck!
+
+\end{document}

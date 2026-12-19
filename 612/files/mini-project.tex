@@ -1,0 +1,138 @@
+\documentclass[11pt, a4paper]{article}
+\usepackage[inner=1.5cm,outer=1.5cm,top=2.5cm,bottom=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{fancyhdr, lastpage, pmboxdraw}
+\usepackage[usenames,dvipsnames]{color}
+\definecolor{darkblue}{rgb}{0,0,.6}
+\definecolor{darkred}{rgb}{.7,0,0}
+\definecolor{darkgreen}{rgb}{0,.6,0}
+\usepackage[colorlinks,pdfusetitle,urlcolor=darkblue,citecolor=darkblue,linkcolor=darkred,bookmarksnumbered,plainpages=false]{hyperref}
+\usepackage{listings}
+\usepackage{caption}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{verbatim}
+\usepackage{fancyvrb}
+\usepackage{amsmath}
+
+\pagestyle{fancyplain}
+\fancyhf{}
+\lhead{ \fancyplain{}{Statistical Programming in R} }
+\rhead{ \fancyplain{}{DATA 412/612} }
+\fancyfoot[RO, LE] {page \thepage\ of \pageref{LastPage} }
+\thispagestyle{plain}
+
+\begin{document}
+\begin{center}
+{\Large \textsc{\textbf{Optional Mini-Project}}}
+\\ \textbf{Statistical Programming in R}\\ \textbf{DATA 412/612} \\
+Department of Mathematics and Statistics
+\\
+American University
+\end{center}
+\begin{center}
+Fall 2026
+\end{center}
+
+Hi everyone,
+
+I'm offering an optional mini-project for anyone who wants a chance to raise their final grade. You can skip it with no penalty. You can start now, and you don't need to ask me before picking a dataset.
+
+I'll work out the bonus only after everything else is graded, including the final exam and your final project.
+
+\section*{How the bonus works}
+
+Call your course average before any bonus $G$. The most you can earn is half the distance from $G$ to 93, with a ceiling of 15 points:
+\[
+\text{max bonus} = \min\bigl(15,\, 0.5 \times (93 - G)\bigr)
+\]
+If you're at 93 or above, there's no bonus. Your actual bonus is that maximum times your project score divided by 100. Your final grade is your average plus the bonus, capped at 100.
+
+A few values, for a project score of 100:
+
+\begin{center}
+\begin{tabular}{lc}
+\toprule
+Course average & Max bonus \\
+\midrule
+63 or below & 15 \\
+70 & 11.5 \\
+75 & 9 \\
+80 & 6.5 \\
+85 & 4 \\
+90 & 1.5 \\
+93 or above & 0 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Say you're at 70 and score 80 on the project. Your max bonus is 11.5, your actual bonus is $0.8 \times 11.5 = 9.2$, and you finish at 79.2. If you're at 60 and score 90, the formula gives 16.5, but it caps at 15, so you get $0.9 \times 15 = 13.5$ and finish at 73.5. I set it up this way so there are no jumps at letter-grade boundaries. A higher average always means a higher final grade.
+
+\section*{How much work I expect}
+
+I don't think it's fair for someone who can gain 2 points to do the same work as someone who can gain 15. So the size of the project depends on your maximum bonus, which depends on your final average. Each tier includes everything in the tiers above it in the table.
+
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+Your average before bonus & Max bonus & Report length \\
+\midrule
+89 to under 93 & up to 2 & 4 to 5 pages \\
+81 to under 89 & over 2, up to 6 & 6 to 9 pages \\
+73 to under 81 & over 6, up to 10 & 10 to 14 pages \\
+under 73 & over 10, up to 15 & up to 20 pages \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Your tier is set by your final average, which I won't know until the end. If you're within a few points of the next tier down, it's smart to prepare for that one too. Doing more than your tier asks won't earn extra points.
+
+\textbf{Tier 1.} One clear research question. Import and clean the data in R, with at least two real cleaning steps. Descriptive statistics for the main variables, at least three \texttt{ggplot2} plots with a sentence or two on what each shows, and a summary of what you found.
+
+\textbf{Tier 2.} Everything above, plus two research questions. Use \texttt{dplyr} to explore relationships, \texttt{stringr} to clean some text, and at least one join or one reshaping step with \texttt{tidyr}. Make at least five plots, including comparisons across groups, and discuss the patterns you see.
+
+\textbf{Tier 3.} Everything above, plus three questions or hypotheses. Look at relationships between numeric and categorical variables, and include something that uses a date or year (\texttt{lubridate}). Make at least seven plots, using different kinds of plots. Write at least one function of your own that does something useful in the analysis. Talk about anything surprising, the limits of your data, and possible explanations.
+
+\textbf{Tier 4.} Everything above, plus four well-defined questions. Show more serious data preparation, like combining tables, harder reshaping, or dealing with messy missing values. Look carefully at relationships among numeric variables: scatterplots first, then a smooth or a transformation if the pattern isn't a straight line, and a facet or split by a third variable that might be mixing groups. Make at least ten plots, use \texttt{forcats} and \texttt{purrr} where they actually help, and write at least two of your own functions. Connect your findings to some background reading, and discuss limitations and what you'd do next.
+
+For every tier, the report needs an introduction, a description of how you prepared the data, your analysis, an interpretation, and a conclusion. Label and discuss every figure and table. More plots won't help if they don't answer a question. You don't need machine learning or modeling, and meeting the minimum doesn't guarantee a perfect score.
+
+\section*{Your dataset}
+
+Pick real data from a reliable source: a public study, a government agency, or an open-data portal. Inside Airbnb, College Scorecard, NOAA Storm Events, NHANES, FAA Wildlife Strikes, EPA air quality, FARS, World Bank, and Open Data DC all work. It has to be different from your final project data and from anything we used in class. No \texttt{iris}, \texttt{mtcars}, \texttt{mpg}, diamonds, penguins, or \texttt{nycflights13}.
+
+After cleaning, you need about 1{,}000 or more rows (if the file is huge, take a documented sample), at least three numeric columns that are real measurements or counts (IDs don't count, and latitude and longitude alone aren't enough), at least two categorical variables you can group by, a date, datetime, or year, some text that needs cleaning with \texttt{stringr}, and either several related tables to join or data that needs reshaping. Tier 1 students can use about 500 rows and can skip the join or reshaping.
+
+I won't approve datasets in advance, so it's on you to check that yours meets these. If you're not sure, ask me before you spend time cleaning it.
+
+\section*{What to submit}
+
+Upload one zip file to Canvas named \texttt{Lastname\_MiniProject.zip} with two folders. The \texttt{data} folder holds the files you used, plus a short README or codebook saying where the data came from and how you got it. The \texttt{analysis} folder holds your Quarto file (with your name and a title) and the PDF knitted from it. I should be able to unzip it, open the \texttt{.qmd}, and knit it without errors, so use relative file paths. Everything in the PDF, including code and references, counts toward your page limit. The EDA guide on the course site is worth a read.
+
+The deadline is the start time of your final exam. No late submissions, and I don't expect to grant extensions since this is optional.
+
+\section*{Grading}
+
+I'll grade the project out of 100. Everyone gets the same rubric, applied to the requirements of their tier.
+
+\begin{center}
+\begin{tabular}{lc}
+\toprule
+Part & Points \\
+\midrule
+Data preparation and correctness & 25 \\
+Appropriate use of R and the tidyverse & 20 \\
+Quality and relevance of the plots & 20 \\
+Research questions, analysis, and interpretation & 25 \\
+Organization, clarity, and reproducibility & 10 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+This is individual work. Don't discuss it with other students, and don't use ChatGPT, Claude, or any other AI tool. Course notes, readings, and the official R and package documentation are fine. Cite your data source and anything else you rely on. You can ask me questions in office hours or by email.
+
+The bonus never lowers your grade; it doesn't replace any required work, and it gets added to your overall average, not to a single assignment.
+
+Questions are welcome.
+
+\end{document}
