@@ -30,7 +30,9 @@ What it is not: a captioner (it does not decode a sentence), a detector with box
 
 **CoCa** is next after CLIP: add a decoder with a captioning loss. That generation job is note **5.2** (BLIP). Do not skip from CLIP to LLaVA in this hour.
 
-Prompt wording is part of the method. A single phrase can be too peaked; ensembling `"a photo of"`, `"a drawing of"`, and similar templates is optional engineering, not a new model.
+**ALIGN** (Jia et al., 2021) is the noisy-pair sibling: the same two-tower cosine, trained on more than a billion alt-text pairs with almost no cleaning. Scale can hide some noise; it does not turn CLIP into a captioner. Stanford CS231N 2026 Lecture 16 then names SigLIP as the pairwise-sigmoid variant of the same two towers.
+
+Prompt wording is part of the method. A single phrase can be too peaked; ensembling `"a photo of"`, `"a drawing of"`, and similar templates is optional engineering, not a new model. Week 4 already taught InfoNCE and the zero-shot stretch. This hour is the product you keep: two towers, a cosine, retrieval, and the data that filled the space.
 
 ---
 
@@ -100,9 +102,9 @@ Small \(\tau\) does not change the argmax of a row of \(S\); it changes how peak
 
 ## 7. Teaching this note
 
-**30–40 minutes.** Two towers, cosine, “not a captioner,” then the \(\tau\) and batch-size arithmetic. Play the **CLIP paper video** in class as **selected chapters**: towers **4:40–9:00**, contrastive **14:40–22:25**. Students can finish the hour as homework. Lab 5 is a 2-D fake CLIP, not OpenAI weights.
+**30–40 minutes.** Two towers, cosine, “not a captioner,” then the \(\tau\) and batch-size arithmetic. Week 4 already played towers **4:40–9:00** and contrastive **14:40–22:25**. This hour continues the CLIP paper from **encoder choices (22:25)** through zero-shot versus a linear probe. Lab 5 is a 2-D fake CLIP, not OpenAI weights.
 
-Minute plan: 10 min two towers; 10 min worked \(N=2\) and \(\tau\); 5 min “cannot decode a sentence”; 12 min video chapters. Assign robustness to note **5.3**.
+Minute plan: 10 min two towers and the API; 10 min worked \(N=2\) and \(\tau\); 5 min “cannot decode a sentence”; 12 min video from **22:25**. Assign robustness and broader impact to note **5.3**.
 
 ---
 
@@ -151,9 +153,9 @@ A batch of 2 still has only **one** negative. CLIP cannot emit “a cat sits on 
 
 ## 10. Video
 
-Watch [Yannic Kilcher: OpenAI CLIP, Connecting Text and Images](https://www.youtube.com/watch?v=T9XSU0pKX2E) (full paper video).
+Watch [Yannic Kilcher: OpenAI CLIP, Connecting Text and Images](https://www.youtube.com/watch?v=T9XSU0pKX2E) (~48 min). Week 4 already used **4:40–22:25**. This week owns the rest of the paper: **encoder choices (22:25)**, zero-shot versus linear ResNet-50 (**25:00**), and scaling (**35:35**). Stop before robustness (**37:40**); that stretch is note **5.3**.
 
-In class, pause on two towers, the InfoNCE matrix, zero-shot prompts, and the remark that prompt wording is engineering. Watch the rest after class.
+Homework: [Stanford CS231N Spring 2025 Lecture 16](https://www.youtube.com/watch?v=mQOK0Mfyrkk) from CoCa / captioning (**17:35**). Week 4 stopped before CoCa. Pair the 2026 slides for SigLIP and CoCa; the 2026 recording is not public.
 
 ---
 

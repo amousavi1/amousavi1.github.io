@@ -40,3 +40,7 @@ Attention, transformers, GPT, and BERT. Prefer 2024–2026 lecture slides. ViT a
 ## Week 4 topic
 
 Multimodal foundations, vision transformers, contrastive learning, and zero-shot transfer. Prefer 2024–2026 lecture slides. Full CLIP retrieval, BLIP, and captioning belong to Week 5.
+
+## Week 5 topic
+
+Vision–language models, CLIP retrieval, BLIP/captioning, and VLM bias or robustness. Prefer 2024–2026 lecture slides. Audio and Whisper lectures belong to Week 6.

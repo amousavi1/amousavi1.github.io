@@ -113,7 +113,7 @@
                     </header>
                     <section class="page__content" itemprop="text">
                         <p class="lecture-meta">
-                            <a href="data-643.html">DATA 443/643</a> &middot; <a href="data-643-week-5.html">Week 5</a> &middot; <a href="files/retrieval-bias.pdf" target="_blank" rel="noopener">PDF</a> &middot; <a href="files/slides/5.3-retrieval-bias.pdf" target="_blank" rel="noopener">Slides</a>
+                            <a href="data-643.html">DATA 443/643</a> &middot; Week 5 &middot; <a href="files/retrieval-bias.pdf" target="_blank" rel="noopener">PDF</a> &middot; <a href="files/slides/5.3-retrieval-bias.pdf" target="_blank" rel="noopener">Slides</a>
                         </p>
                         <p>
                             recall@k in both directions, an occupation probe, and a typographic miss.
@@ -131,6 +131,7 @@
 <p>A pretty cosine is not a fair or robust system. You need a number that can go the wrong way, and a probe set that can embarrass a demo.</p>
 <p>Recall@1 on a 2-item toy is not a paper. On a 100k gallery, recall@1 can look terrible while recall@10 is usable. Always state <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi></mrow></math> and gallery size. For a project, freeze the gallery embeddings; do not re-encode millions of images on every demo.</p>
 <p>If your project ranks people, jobs, or health content, put a probe in the report: a small, documented set of prompts and the retrievals they return. Debiasing is incomplete; measuring is required. A high ImageNet zero-shot number does not certify your domain.</p>
+<p>The training web is part of the geometry. Birhane, Prabhu, and Kahembwe audited a CLIP-filtered alt-text corpus and found stereotyped and harmful pairs that a cosine filter did not remove. You do not need the graphic examples in class. You do need the method: inspect the gallery, write the probe list, and log the bad hits. ALIGN’s billion noisy pairs make the same point from the retrieval side: more data is not a fairness certificate.</p>
 <hr />
 <h2>3. Architecture</h2>
 <p>Same two CLIP towers. Evaluation is a ranked list plus extra probe sets. You do not add a new layer. You add a gallery, a query encoder, and a rule for a hit.</p>
@@ -177,8 +178,8 @@
 <p><strong>When not to.</strong> Do not skip a bias probe because “it’s just a toy.” Do not treat a typographic miss as “the model is broken”; text in the image is also a vector.</p>
 <hr />
 <h2>7. Teaching this note</h2>
-<p><strong>30–40 minutes.</strong> Dual retrieval, recall@k with a tiny ranking, then the occupation probe <strong>with numbers</strong>, then one typographic cartoon. Play the <strong>second half</strong> of the CLIP video (robustness / broader impact, about <strong>37:40–47:00</strong>). Mention Lab 5’s occupation rows by name so the lab is not a surprise.</p>
-<p>Minute plan: 8 min two retrieval directions; 10 min recall@k arithmetic; 10 min occupation probe; 10 min video second half. Do not skip the probe to “save time.”</p>
+<p><strong>30–40 minutes.</strong> Dual retrieval, recall@k with a tiny ranking, then the occupation probe <strong>with numbers</strong>, then one typographic cartoon. Play the <strong>second half</strong> of the CLIP video (robustness / broader impact, about <strong>37:40–47:00</strong>), then Kilcher’s multimodal-neurons clip from <strong>typographic attacks (29:45)</strong>. Mention Lab 5’s occupation rows by name so the lab is not a surprise.</p>
+<p>Minute plan: 8 min two retrieval directions; 10 min recall@k arithmetic; 10 min occupation probe; 10 min robustness clips. Do not skip the probe to “save time.”</p>
 <hr />
 <h2>8. Worked example</h2>
 <p>Gallery of three <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x02113;</mi><mn>2</mn></msub></mrow></math>-normalized image vectors:</p>
@@ -201,6 +202,7 @@
 <h2>10. Video</h2>
 <p>Watch the <strong>second half</strong> of <a href="https://www.youtube.com/watch?v=T9XSU0pKX2E">Yannic Kilcher: OpenAI CLIP, Connecting Text and Images</a>.</p>
 <p>Start around <strong>robustness to data shift (37:40)</strong> and <strong>broader impact (44:20)</strong>. Pause on prompt sensitivity and on who is harmed when retrieval ranks people. Pair that with Lab 5’s occupation probes (<code>nurse</code>/<code>ceo</code> vs <code>man</code>/<code>woman</code>), not with a vibe check.</p>
+<p>In class or homework: <a href="https://www.youtube.com/watch?v=Z_kWZpgEZ7w">Yannic Kilcher: Multimodal Neurons</a> from <strong>typographic attacks (29:45)</strong>. That is Goh et al.’s CLIP reading-the-overlay failure, the same cosine as the occupation table.</p>
 <hr />
 <h2>11. Practice</h2>
 <ol>
@@ -228,7 +230,7 @@
         <div class="page__footer">
             <footer>
                 <div class="page__footer-copyright">&copy; 2026 Ahmad Mousavi</div>
-                <div class="page__footer-updated">Last updated: <time class="js-site-last-updated" datetime="2026-12-22T14:24:00-05:00">December 22, 2026, 2:24 PM EST</time></div>
+                <div class="page__footer-updated">Last updated: <time class="js-site-last-updated" datetime="2026-12-22T17:44:00-05:00">December 22, 2026, 5:44 PM EST</time></div>
             </footer>
         </div>
 

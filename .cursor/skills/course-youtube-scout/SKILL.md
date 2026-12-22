@@ -40,3 +40,7 @@ Attention, self-attention, transformers, GPT, and BERT. Do not steal Week 4 ViT 
 ## Week 4 topic
 
 Multimodal foundations, vision transformers, contrastive learning, and zero-shot transfer. Do not steal Week 5 BLIP, captioning, or retrieval-bias videos. If a CLIP video covers the full paper, assign only the two-tower, InfoNCE, and zero-shot stretch.
+
+## Week 5 topic
+
+Vision–language models: full CLIP, BLIP and captioning, retrieval, bias, and robustness. Do not steal Week 4 patch/InfoNCE lectures or Week 6 audio/Whisper lectures. Whisper may appear only as a short encoder–decoder analog for captioning.

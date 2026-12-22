@@ -491,15 +491,15 @@ VIDEOS = {
         "https://www.youtube.com/watch?v=T9XSU0pKX2E",
     ),
     "clip": (
-        "Yannic Kilcher: OpenAI CLIP, Connecting Text and Images (full paper)",
+        "Yannic Kilcher: OpenAI CLIP, Connecting Text and Images (encoders, scaling, and the product after Week 4)",
         "https://www.youtube.com/watch?v=T9XSU0pKX2E",
     ),
     "blip": (
-        "What's AI: OpenAI's Whisper Model Explained (encoder–decoder analog; pair with the BLIP paper)",
-        "https://www.youtube.com/watch?v=uFOkMme19Zs",
+        "Yannic Kilcher: BLIP (architecture, ITC/ITM/LM, and CapFilt)",
+        "https://www.youtube.com/watch?v=X2k7n4FuI7c",
     ),
     "retrieval-bias": (
-        "Yannic Kilcher: OpenAI CLIP (prompting, retrieval, and failure modes in the second half)",
+        "Yannic Kilcher: OpenAI CLIP (robustness and broader impact in the second half)",
         "https://www.youtube.com/watch?v=T9XSU0pKX2E",
     ),
     "audio-spectrograms": (
@@ -741,9 +741,12 @@ WEEKS = {
         "lectures": ["clip", "blip", "retrieval-bias"],
         "labs": [("lab-5-toy-clip", False)],
         "readings": [
-            ("Radford et al., CLIP (towers, InfoNCE, zero-shot; skip the full WIT appendix)", "https://arxiv.org/abs/2103.00020"),
-            ("Stanford CS231N 2025 L16: CLIP is a similarity score; CoCa adds a decoder", "https://cs231n.stanford.edu/slides/2025/lecture_16.pdf"),
+            ("Radford et al., CLIP (full paper: towers, retrieval, robustness; skip the full WIT appendix)", "https://arxiv.org/abs/2103.00020"),
             ("Li et al., BLIP (ITC + ITM + LM, and the bootstrap filter)", "https://arxiv.org/abs/2201.12086"),
+            ("Yu et al., CoCa (contrastive loss plus a captioning decoder)", "https://arxiv.org/abs/2205.01917"),
+            ("Jia et al., ALIGN (noisy alt-text retrieval at billion-pair scale)", "https://arxiv.org/abs/2102.05918"),
+            ("Birhane, Prabhu, Kahembwe: Multimodal datasets (CLIP-filtered web pairs and stereotype audits)", "https://arxiv.org/abs/2110.01963"),
+            ("Stanford CS231N 2026 L16: CoCa adds a decoder; SigLIP keeps the two towers", "https://cs231n.stanford.edu/slides/2026/lecture_16.pdf"),
         ],
         "discussion": [
             "CLIP retrieves; BLIP can write. Which one belongs in a captioning project, and which loss is the reason?",

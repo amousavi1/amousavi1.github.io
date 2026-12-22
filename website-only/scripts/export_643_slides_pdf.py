@@ -1643,7 +1643,7 @@ DECKS = [
                 "title": "CLIP",
                 "subtitle": "DATA 443/643  ·  Week 5, note 5.1",
                 "meta": "Week 5  ·  American University  ·  Ahmad Mousavi",
-                "credit": "Ideas from Stanford CS231N 2025 L16 (two towers, a cosine, not a captioner). Original slides; that course is not copied.",
+                "credit": "Ideas from Stanford CS231N 2026 L16 (two towers, a cosine, not a captioner; SigLIP keeps the same picture). Original slides; that course is not copied.",
             },
             {
                 "layout": "agenda",
@@ -1710,6 +1710,7 @@ DECKS = [
                 "cards": [
                     ("Three calls", "encode_image, encode_text, cosine. No generate."),
                     ("Temperature", "Same scores, different softmax. Check unit length first."),
+                    ("ALIGN / SigLIP", "Noisy pairs or a sigmoid loss. Still two towers and a score."),
                     ("Next", "If you must write a sentence, that is 5.2."),
                 ],
             },
@@ -1724,7 +1725,7 @@ DECKS = [
                 "title": "BLIP and Captioning",
                 "subtitle": "DATA 443/643  ·  Week 5, note 5.2",
                 "meta": "Week 5  ·  American University  ·  Ahmad Mousavi",
-                "credit": "Ideas from Stanford CS231N 2025 L16 (CoCa: add a decoder) and the BLIP paper (ITC, ITM, LM, bootstrap). Original slides; those sources are not copied.",
+                "credit": "Ideas from Stanford CS231N 2026 L16 (CoCa: add a decoder) and the BLIP paper (ITC, ITM, LM, bootstrap). Original slides; those sources are not copied.",
             },
             {
                 "layout": "agenda",
@@ -1791,7 +1792,7 @@ DECKS = [
                 "cards": [
                     ("Filter", "Do not train LM on DSC0001.jpg."),
                     ("Three verbs", "Align, match, decode. Different losses."),
-                    ("Whisper clip", "Encoder–decoder analog. Whisper has no ITC+ITM."),
+                    ("BLIP video", "Kilcher walks the paper. Whisper is only a short encoder–decoder analog."),
                 ],
             },
         ],
@@ -1805,7 +1806,7 @@ DECKS = [
                 "title": "Retrieval, Bias, and Robustness",
                 "subtitle": "DATA 443/643  ·  Week 5, note 5.3",
                 "meta": "Week 5  ·  American University  ·  Ahmad Mousavi",
-                "credit": "Ideas from Stanford CS231N 2025 L16 (prompt sensitivity, distribution shift) and the CLIP paper’s broader-impact discussion. Original slides; those sources are not copied.",
+                "credit": "Ideas from Stanford CS231N 2026 L16 (prompt sensitivity), the CLIP broader-impact section, and Goh et al. on typographic attacks. Original slides; those sources are not copied.",
             },
             {
                 "layout": "agenda",
@@ -1873,7 +1874,7 @@ DECKS = [
                 "title": "What to take from this lecture",
                 "cards": [
                     ("Two numbers", "recall@k and a failure case."),
-                    ("Probe", "Document prompts. Do not claim you debiased by deleting an axis."),
+                    ("Probe", "Document prompts. A CLIP filter on the web is not a fairness certificate."),
                     ("Lab 5", "nurse / ceo versus man / woman is this lecture in 2-D."),
                 ],
             },

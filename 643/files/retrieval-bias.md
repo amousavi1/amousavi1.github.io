@@ -24,6 +24,8 @@ Recall@1 on a 2-item toy is not a paper. On a 100k gallery, recall@1 can look te
 
 If your project ranks people, jobs, or health content, put a probe in the report: a small, documented set of prompts and the retrievals they return. Debiasing is incomplete; measuring is required. A high ImageNet zero-shot number does not certify your domain.
 
+The training web is part of the geometry. Birhane, Prabhu, and Kahembwe audited a CLIP-filtered alt-text corpus and found stereotyped and harmful pairs that a cosine filter did not remove. You do not need the graphic examples in class. You do need the method: inspect the gallery, write the probe list, and log the bad hits. ALIGN’s billion noisy pairs make the same point from the retrieval side: more data is not a fairness certificate.
+
 ---
 
 ## 3. Architecture
@@ -98,9 +100,9 @@ Cosine ranking is the same score as CLIP:
 
 ## 7. Teaching this note
 
-**30–40 minutes.** Dual retrieval, recall@k with a tiny ranking, then the occupation probe **with numbers**, then one typographic cartoon. Play the **second half** of the CLIP video (robustness / broader impact, about **37:40–47:00**). Mention Lab 5’s occupation rows by name so the lab is not a surprise.
+**30–40 minutes.** Dual retrieval, recall@k with a tiny ranking, then the occupation probe **with numbers**, then one typographic cartoon. Play the **second half** of the CLIP video (robustness / broader impact, about **37:40–47:00**), then Kilcher’s multimodal-neurons clip from **typographic attacks (29:45)**. Mention Lab 5’s occupation rows by name so the lab is not a surprise.
 
-Minute plan: 8 min two retrieval directions; 10 min recall@k arithmetic; 10 min occupation probe; 10 min video second half. Do not skip the probe to “save time.”
+Minute plan: 8 min two retrieval directions; 10 min recall@k arithmetic; 10 min occupation probe; 10 min robustness clips. Do not skip the probe to “save time.”
 
 ---
 
@@ -142,6 +144,8 @@ Typographic cartoon: query prompts `apple` vs `iPod` against one image. If the o
 Watch the **second half** of [Yannic Kilcher: OpenAI CLIP, Connecting Text and Images](https://www.youtube.com/watch?v=T9XSU0pKX2E).
 
 Start around **robustness to data shift (37:40)** and **broader impact (44:20)**. Pause on prompt sensitivity and on who is harmed when retrieval ranks people. Pair that with Lab 5’s occupation probes (`nurse`/`ceo` vs `man`/`woman`), not with a vibe check.
+
+In class or homework: [Yannic Kilcher: Multimodal Neurons](https://www.youtube.com/watch?v=Z_kWZpgEZ7w) from **typographic attacks (29:45)**. That is Goh et al.’s CLIP reading-the-overlay failure, the same cosine as the occupation table.
 
 ---
 

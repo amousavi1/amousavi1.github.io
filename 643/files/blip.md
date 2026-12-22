@@ -16,6 +16,8 @@ Alt-text like `IMG_4032` or a product SKU is a bad caption. Generating a sentenc
 
 CoCa (Yu et al.) adds a captioning loss on top of contrastive training. It does **not** advertise the bootstrap filter. If your story is “noisy web text,” you need BLIP’s ITM filter, not only a decoder.
 
+**ALBEF** (Li et al., 2021) is the align-before-fuse predecessor: contrastive alignment first, then a fused matcher. BLIP keeps that matching idea and adds a decoder plus CapFilt. **BLIP-2** later freezes a strong image encoder and trains a thin Q-Former into a frozen LLM. Treat BLIP-2 and LLaVA as later VLMs, not this hour.
+
 ---
 
 ## 2. Why we use it
@@ -107,9 +109,9 @@ CLIP-score as a caption metric is circular if your captioner was trained to matc
 
 ## 8. Teaching this note
 
-**30–40 minutes.** CLIP retrieves vs BLIP writes, then the three-loss table, then one numeric ITM vs ITC contrast. Reading: the BLIP paper (ITC+ITM+LM). Play the Whisper video as the **encoder–decoder analog** for captioning (**0:00–8:00**). Say explicitly: Whisper does not add ITC+ITM; **BLIP does**.
+**30–40 minutes.** CLIP retrieves vs BLIP writes, then the three-loss table, then one numeric ITM vs ITC contrast. Reading: the BLIP paper (ITC+ITM+LM). Play Kilcher’s BLIP paper video in class: overview **3:40**, architecture **14:30**, CapFilt **29:45**. Keep Whisper as a **short encoder–decoder analog** only (**0:00–8:00**). Say explicitly: Whisper does not add ITC+ITM; **BLIP does**. Week 6 owns Whisper as a speech model.
 
-Minute plan: 8 min retrieve vs generate; 10 min ITC/ITM/LM table; 8 min ITM numbers; 12 min Whisper clip plus the one-sentence BLIP add-on.
+Minute plan: 8 min retrieve vs generate; 10 min ITC/ITM/LM table; 8 min ITM numbers; 12 min BLIP architecture clip. Whisper stays a two-minute analog, not the lecture.
 
 ---
 
@@ -150,9 +152,11 @@ ITC wants a **batch**. ITM can score one pair. LM wants a **token sequence**. If
 
 ## 11. Video
 
-Keep the **BLIP paper** as the reading (Li et al., 2022). For a lecture clip, watch [OpenAI’s Whisper Model Explained](https://www.youtube.com/watch?v=uFOkMme19Zs) as an **encoder–decoder analog for captioning**: audio encoder, text decoder. Pause on that cross-attention picture.
+In class: [Yannic Kilcher: BLIP](https://www.youtube.com/watch?v=X2k7n4FuI7c) (~47 min). Pause on the three-mode architecture (**14:30**), data flow (**19:50**), and captioning-and-filtering (**29:45**). That is the paper, not a speech model.
 
-Then say: **BLIP adds ITC + ITM + LM** on image–text pairs, and bootstraps noisy web captions. Whisper transcribes; BLIP captions and matches.
+Keep [OpenAI’s Whisper Model Explained](https://www.youtube.com/watch?v=uFOkMme19Zs) as a **short encoder–decoder analog** (**0:00–8:00**): audio encoder, text decoder, cross-attention. Then say: **BLIP adds ITC + ITM + LM** on image–text pairs, and bootstraps noisy web captions. Whisper transcribes; BLIP captions and matches. Week 6 teaches Whisper as speech.
+
+Homework: CS231N Spring 2025 Lecture 16 from **17:35** (CoCa adds a decoder) and, if you want a later VLM, MIT Spring 2026 Lecture 6 after the alignment recap.
 
 ---
 

@@ -113,7 +113,7 @@
                     </header>
                     <section class="page__content" itemprop="text">
                         <p class="lecture-meta">
-                            <a href="data-643.html">DATA 443/643</a> &middot; <a href="data-643-week-5.html">Week 5</a> &middot; <a href="files/clip.pdf" target="_blank" rel="noopener">PDF</a> &middot; <a href="files/slides/5.1-clip.pdf" target="_blank" rel="noopener">Slides</a>
+                            <a href="data-643.html">DATA 443/643</a> &middot; Week 5 &middot; <a href="files/clip.pdf" target="_blank" rel="noopener">PDF</a> &middot; <a href="files/slides/5.1-clip.pdf" target="_blank" rel="noopener">Slides</a>
                         </p>
                         <p>
                             Two towers and a cosine. CLIP scores pairs; it does not decode a sentence.
@@ -137,7 +137,8 @@
 </ul>
 <p>What it is not: a captioner (it does not decode a sentence), a detector with boxes, or a guarantee of factual correctness. It scores pairs.</p>
 <p><strong>CoCa</strong> is next after CLIP: add a decoder with a captioning loss. That generation job is note <strong>5.2</strong> (BLIP). Do not skip from CLIP to LLaVA in this hour.</p>
-<p>Prompt wording is part of the method. A single phrase can be too peaked; ensembling <code>"a photo of"</code>, <code>"a drawing of"</code>, and similar templates is optional engineering, not a new model.</p>
+<p><strong>ALIGN</strong> (Jia et al., 2021) is the noisy-pair sibling: the same two-tower cosine, trained on more than a billion alt-text pairs with almost no cleaning. Scale can hide some noise; it does not turn CLIP into a captioner. Stanford CS231N 2026 Lecture 16 then names SigLIP as the pairwise-sigmoid variant of the same two towers.</p>
+<p>Prompt wording is part of the method. A single phrase can be too peaked; ensembling <code>"a photo of"</code>, <code>"a drawing of"</code>, and similar templates is optional engineering, not a new model. Week 4 already taught InfoNCE and the zero-shot stretch. This hour is the product you keep: two towers, a cosine, retrieval, and the data that filled the space.</p>
 <hr />
 <h2>3. Architecture</h2>
 <p>Two separate encoders, a shared embedding dimension, and a cosine. No concatenated pixels-and-tokens vector during pretraining.</p>
@@ -182,8 +183,8 @@
 <p><strong>When not to.</strong> You need generated captions, not retrieval. Use BLIP (or CoCa’s decoder), not CLIP.</p>
 <hr />
 <h2>7. Teaching this note</h2>
-<p><strong>30–40 minutes.</strong> Two towers, cosine, “not a captioner,” then the <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003C4;</mi></mrow></math> and batch-size arithmetic. Play the <strong>CLIP paper video</strong> in class as <strong>selected chapters</strong>: towers <strong>4:40–9:00</strong>, contrastive <strong>14:40–22:25</strong>. Students can finish the hour as homework. Lab 5 is a 2-D fake CLIP, not OpenAI weights.</p>
-<p>Minute plan: 10 min two towers; 10 min worked <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi><mo>&#x0003D;</mo><mn>2</mn></mrow></math> and <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003C4;</mi></mrow></math>; 5 min “cannot decode a sentence”; 12 min video chapters. Assign robustness to note <strong>5.3</strong>.</p>
+<p><strong>30–40 minutes.</strong> Two towers, cosine, “not a captioner,” then the <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003C4;</mi></mrow></math> and batch-size arithmetic. Week 4 already played towers <strong>4:40–9:00</strong> and contrastive <strong>14:40–22:25</strong>. This hour continues the CLIP paper from <strong>encoder choices (22:25)</strong> through zero-shot versus a linear probe. Lab 5 is a 2-D fake CLIP, not OpenAI weights.</p>
+<p>Minute plan: 10 min two towers and the API; 10 min worked <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi><mo>&#x0003D;</mo><mn>2</mn></mrow></math> and <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003C4;</mi></mrow></math>; 5 min “cannot decode a sentence”; 12 min video from <strong>22:25</strong>. Assign robustness and broader impact to note <strong>5.3</strong>.</p>
 <hr />
 <h2>8. Worked example</h2>
 <p>Batch <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi><mo>&#x0003D;</mo><mn>2</mn></mrow></math>. Already <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x02113;</mi><mn>2</mn></msub></mrow></math>-normalized:</p>
@@ -206,8 +207,8 @@
 </ul>
 <hr />
 <h2>10. Video</h2>
-<p>Watch <a href="https://www.youtube.com/watch?v=T9XSU0pKX2E">Yannic Kilcher: OpenAI CLIP, Connecting Text and Images</a> (full paper video).</p>
-<p>In class, pause on two towers, the InfoNCE matrix, zero-shot prompts, and the remark that prompt wording is engineering. Watch the rest after class.</p>
+<p>Watch <a href="https://www.youtube.com/watch?v=T9XSU0pKX2E">Yannic Kilcher: OpenAI CLIP, Connecting Text and Images</a> (~48 min). Week 4 already used <strong>4:40–22:25</strong>. This week owns the rest of the paper: <strong>encoder choices (22:25)</strong>, zero-shot versus linear ResNet-50 (<strong>25:00</strong>), and scaling (<strong>35:35</strong>). Stop before robustness (<strong>37:40</strong>); that stretch is note <strong>5.3</strong>.</p>
+<p>Homework: <a href="https://www.youtube.com/watch?v=mQOK0Mfyrkk">Stanford CS231N Spring 2025 Lecture 16</a> from CoCa / captioning (<strong>17:35</strong>). Week 4 stopped before CoCa. Pair the 2026 slides for SigLIP and CoCa; the 2026 recording is not public.</p>
 <hr />
 <h2>11. Practice</h2>
 <ol>
@@ -235,7 +236,7 @@
         <div class="page__footer">
             <footer>
                 <div class="page__footer-copyright">&copy; 2026 Ahmad Mousavi</div>
-                <div class="page__footer-updated">Last updated: <time class="js-site-last-updated" datetime="2026-12-22T14:24:00-05:00">December 22, 2026, 2:24 PM EST</time></div>
+                <div class="page__footer-updated">Last updated: <time class="js-site-last-updated" datetime="2026-12-22T17:44:00-05:00">December 22, 2026, 5:44 PM EST</time></div>
             </footer>
         </div>
 

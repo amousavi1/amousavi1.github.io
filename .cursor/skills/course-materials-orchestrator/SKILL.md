@@ -43,3 +43,7 @@ Topic: Attention, self-attention QKV, the transformer block, GPT vs BERT. Notes:
 ## Week 4 starting point
 
 Topic: Multimodal jobs, joint vs coordinated towers, vision transformers on patches, contrastive InfoNCE, and zero-shot prompts. Notes: 4.1–4.3 and Lab 4. Week 5 owns the full CLIP and BLIP papers; this week is the loss, the patch recipe, and the five multimodal jobs. Keep the five most relevant papers on the week page.
+
+## Week 5 starting point
+
+Topic: Vision–language models, full CLIP, BLIP captioning, ITC/ITM/LM, retrieval metrics, bias probes, and robustness. Notes: 5.1–5.3 and Lab 5. Week 4 already taught the InfoNCE and zero-shot stretch; this week is the product, the decoder, and the probes. Week 6 owns audio, spectrograms, and Whisper as a speech model. Keep the five most relevant papers on the week page.
