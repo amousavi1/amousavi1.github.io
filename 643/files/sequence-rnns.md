@@ -1,6 +1,6 @@
 These notes match the lecture slides. Use **(slides)** on the course hub for the deck.
 
-An MLP sees a vector and forgets. Language is a **sequence**: the meaning of *not* depends on what came before, so a recurrent net keeps a **state** and updates it at every token with the **same weights**. This week is the historical path to transformers: LSTMs still show up in speech and time series, and the failure mode (a chain of Jacobians) is why Week 3 exists.
+An MLP sees a vector and forgets. Language is a **sequence**: the meaning of *not* depends on what came before, so a recurrent net keeps a **state** and updates it at every token with the **same weights**. This week is the historical path to transformers: LSTMs still show up in speech and time series, the Jacobian chain is note 2.2, and the seq2seq bottleneck is note 2.4. Attention waits for Week 3.
 
 ---
 
@@ -44,7 +44,7 @@ Write the loop as a chain. Four tokens, one set of weights:
 
 ![The same cell copied along the sentence](files/graphics/2.1-sequence-rnns/rnn-unroll.png)
 
-A CNN looks at a **fixed** neighborhood, in parallel. An RNN looks at **everything so far**, in order, and cannot fully parallelize across time. That is the accuracy / speed tradeoff.
+A CNN looks at a **fixed** neighborhood, in parallel. An RNN looks at **everything so far**, in order, and cannot fully parallelize across time. That is the accuracy / speed tradeoff. Training an RNN-LM on a GPU still waits for \(\boldsymbol{h}_{t-1}\) before it can form \(\boldsymbol{h}_t\).
 
 Unrolling is how you backprop (note 2.2). The picture is one graph with **copies** of \(W_h\). There are not four different matrices named \(W_h^{(1)},W_h^{(2)},W_h^{(3)},W_h^{(4)}\).
 
@@ -56,9 +56,9 @@ The same cell, different wiring:
 
 - **Many-to-one** (sentiment): read \(x_1,\ldots,x_T\), emit from the last \(\boldsymbol{h}_T\). Lab 2 is this shape: copy the first bit at the end.
 - **Many-to-many, aligned** (tagging, language modeling): emit at every \(t\).
-- **Encoder then decode**: compress the source into one vector, then generate. That bottleneck is why Week 3 exists. Do not train seq2seq this week.
+- **Encoder then decode**: compress the source into one vector, then generate. Note **2.4** is that wiring and its bottleneck. Do not train seq2seq in Lab 2.
 
-An RNN language model looks up the token id, runs the cell, then a linear map plus **softmax** over the vocabulary.
+An RNN language model looks up the token id, runs the cell, then a linear map plus **softmax** over the vocabulary. Some RNN-LMs **tie** the output matrix to the embedding table when \(d\) equals the hidden size. You do not need tying in Lab 2. You do need: the softmax is over **tokens**, the same vocabulary as Week 1.5.
 
 ![Embedding, cell, softmax](files/graphics/2.1-sequence-rnns/rnn-lm.png)
 
@@ -129,7 +129,7 @@ Perplexity is \(\exp(\text{mean NLL})\) in nats (or \(2^{\text{mean NLL}}\) in b
 - Forgetting to reset \(\boldsymbol{h}\) between batch items leaks one document into the next.
 - Training uses teacher forcing; sampling during training is not the RNN-LM loss.
 
-**When not to.** If you need every token to see every other token in one hop, this is the wrong mixing layer. That is Week 3. This week you need the recurrent picture so the Jacobian product has somewhere to live.
+**When not to.** If you need every token to see every other token in one hop, this is the wrong mixing layer. That is Week 3. This week you need the recurrent picture so the Jacobian product has somewhere to live, and so note 2.4 can compress a source into one vector.
 
 ---
 
@@ -175,6 +175,8 @@ Watch [StatQuest: Recurrent Neural Networks, Clearly Explained](https://www.yout
 
 Pause on the first unroll (same weights copied) and on the moment the hidden state is described as memory. Skip any long software demo; the board math is the point.
 
+Homework: [Stanford CS224N Spring 2024 Lecture 5](https://www.youtube.com/watch?v=fyc0Jzr74y4) from the RNN language-model block (after the opening neural-net recap). Pause on teacher forcing and on the claim that the hidden state is supposed to hold the whole past.
+
 ---
 
 ## 11. Practice
@@ -192,3 +194,5 @@ Pause on the first unroll (same weights copied) and on the moment the hidden sta
 6. In one sentence: what is the loss at step \(t\) of an RNN language model? What is teacher forcing?
 
 7. Many-to-one or many-to-many: which wiring is Lab 2, and which wiring is next-token language modeling?
+
+8. Encoder–decoder translation is which wiring, and why is it not the same as tagging?

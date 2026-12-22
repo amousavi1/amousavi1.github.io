@@ -23,3 +23,7 @@ Exactly five papers, ranked, plus 1–2 optional extras if they fill a real gap.
 ## Week 1 topic
 
 Neural nets, backprop, neural language models, word embeddings, subword tokenization.
+
+## Week 2 topic
+
+RNNs, BPTT, vanishing and exploding gradients, LSTMs, GRUs, encoder-decoder seq2seq. Do not pick attention papers as the Week 2 five.

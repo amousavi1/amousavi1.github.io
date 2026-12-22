@@ -10,7 +10,7 @@ Backprop through an unrolled RNN multiplies one Jacobian per time step. If those
 
 The multivariable chain rule says: **the gradient with respect to a repeated weight is the sum of the gradient at each copy.** That algorithm is **backpropagation through time** (Werbos 1988).
 
-![BPTT sums the copies of \(W_h\)](files/graphics/2.2-vanishing-gradients/bptt.png)
+![BPTT sums the copies of the shared recurrent matrix](files/graphics/2.2-vanishing-gradients/bptt.png)
 
 In practice people often **truncate** after a few tens of steps so a batch fits in memory. Truncation is an efficiency choice. It does not fix vanishing: a truncated window never sees the token that sat 200 steps back. You do not implement truncated BPTT by hand this week. `loss.backward()` on `nn.RNN` is BPTT over the sequence you fed it.
 
@@ -28,7 +28,7 @@ A long-range example, shortened: she tried to print her *tickets*, left, bought 
 
 Lab 2 is a copy task: the first bit must survive many steps. Vanilla RNNs fail as the gap grows; that is this product, not a PyTorch bug.
 
-This is not only an RNN problem. Any deep stack of Jacobians can vanish or explode. Recurrence is just the case where you multiply by the **same** \(W_h\) over and over (Bengio et al. 1994; Pascanu et al. 2013). Transformers side-step the chain: every token attends to every other token in one step (Week 3). Gates (Week 2.3) were the fix *inside* the recurrent family.
+This is not only an RNN problem. Any deep stack of Jacobians can vanish or explode. Recurrence is just the case where you multiply by the **same** \(W_h\) over and over (Bengio, Simard, Frasconi 1994; Pascanu, Mikolov, Bengio 2013). Bengio et al. show that gradient descent has trouble when the relevant events are many steps apart. Pascanu et al. give the exploding-gradient picture and clipping. Transformers side-step the chain: every token attends to every other token in one step (Week 3). Gates (note 2.3) were the fix *inside* the recurrent family. A seq2seq encoder (note 2.4) still has this product on the path into \(\boldsymbol{c}\).
 
 ---
 
@@ -128,7 +128,7 @@ That is the same as \(g \leftarrow g \cdot \min(1, C/\lVert g\rVert)\) in one di
 
 ## 7. Teaching this note
 
-**~18 minutes.** BPTT as a **sum over copies**, then the product of Jacobians, then the 1-D geometric example (\(0.5^{T}\) vs \(1.5^{T}\)), then \(\lvert\lambda_{\max}\rvert^t\), then clipping as a cap on a tall arrow. Play the vanishing/exploding segment of the assigned video (about **45:00–58:00**; if chapter marks differ, jump to the Jacobian-product board). LSTM details wait for 2.3.
+**~18 minutes.** BPTT as a **sum over copies**, then the product of Jacobians, then the 1-D geometric example (\(0.5^{T}\) vs \(1.5^{T}\)), then \(\lvert\lambda_{\max}\rvert^t\), then clipping as a cap on a tall arrow. Play the vanishing/exploding opening of CS224N 2024 Lecture 6 (about the first **20 minutes**). LSTM details wait for 2.3.
 
 ---
 
@@ -163,9 +163,11 @@ Vector clip: \(\boldsymbol{g}=[-6,8]\) has Euclidean norm \(10\). With \(c=1\), 
 
 ## 10. Video
 
-Watch [RNNs and vanishing gradients](https://www.youtube.com/watch?v=0LixFSa7yts).
+Watch [Stanford CS224N Spring 2024 Lecture 6](https://www.youtube.com/watch?v=Ba6Fn1-Jsfw), the exploding and vanishing gradients opening (about **0:00–20:00**).
 
-Play the vanishing and exploding segment (roughly **45:00–58:00**). Pause on the product of Jacobians and on the plot of gradient size vs. steps back in time. Skip n-gram language modeling and skip NMT.
+Pause on the product of Jacobians and on clipping as a shorter step. LSTM starts after that block; save it for note 2.3. The later NMT introduction belongs to note 2.4.
+
+Optional extra: [MIT 6.S191 2026 Lecture 2](https://www.youtube.com/watch?v=d02VkQ9MP44), the BPTT and vanishing/exploding stretch. Stop before the attention half of that lecture.
 
 ---
 

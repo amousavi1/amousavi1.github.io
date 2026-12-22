@@ -28,3 +28,7 @@ Return 6–10 videos, each with:
 ## Week 1 topic
 
 Neural networks, gradient descent, word embeddings, tokenization, and the LLM stack.
+
+## Week 2 topic
+
+RNNs, vanishing gradients, LSTMs, GRUs, and seq2seq. Do not steal Week 3 attention videos. If a lecture mixes RNNs and attention, assign only the RNN portion.

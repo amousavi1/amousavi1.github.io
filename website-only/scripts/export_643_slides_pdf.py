@@ -760,7 +760,7 @@ DECKS = [
                 "layout": "figure",
                 "title": "The same cell, different wiring",
                 "image": "graphics/2.1-sequence-rnns/arch-zoo.png",
-                "caption": "Lab 2 is many-to-one. Language modeling is many-to-many. Encoder-decoder waits for Week 3.",
+                "caption": "Lab 2 is many-to-one. Language modeling is many-to-many. Encoder-decoder is note 2.4. Attention waits for Week 3.",
             },
             {
                 "layout": "split",
@@ -802,7 +802,7 @@ DECKS = [
                 "title": "Vanishing and Exploding Gradients",
                 "subtitle": "DATA 443/643  ·  Week 2, note 2.2",
                 "meta": "Week 2  ·  American University  ·  Ahmad Mousavi",
-                "credit": "Ideas from CS231N L7 and CS224N L4 (BPTT, singular values). Original slides; those courses are not copied.",
+                "credit": "Ideas from CS231N L7, CS224N L4, Bengio 1994, and Pascanu 2013. Original slides; those sources are not copied.",
             },
             {
                 "layout": "agenda",
@@ -890,6 +890,7 @@ DECKS = [
                     ("Sum copies", "BPTT is the chain rule on a shared W_h."),
                     ("Clip explosions", "Pascanu: rescale a huge g. Do not claim it fixes vanishing."),
                     ("Measure Lab 2", "If T=40 is chance, the product is the bug, not PyTorch."),
+                    ("Same path in 2.4", "A seq2seq encoder still multiplies Jacobians on the way into c."),
                 ],
             },
         ],
@@ -903,7 +904,7 @@ DECKS = [
                 "title": "LSTMs and GRUs",
                 "subtitle": "DATA 443/643  ·  Week 2, note 2.3",
                 "meta": "Week 2  ·  American University  ·  Ahmad Mousavi",
-                "credit": "Ideas from CMU 11-785 L14 (stability, LSTM as a copy path). Original slides; that course is not copied.",
+                "credit": "Ideas from Hochreiter 1997, Cho 2014, and CMU recurrent lectures. Original slides; those sources are not copied.",
             },
             {
                 "layout": "agenda",
@@ -978,7 +979,97 @@ DECKS = [
                 "cards": [
                     ("Write it", "c_t = forget * old + input * new."),
                     ("Copy it", "f=1, i=0 is a wire. Bidirectional peeks at the future."),
-                    ("Next week", "Attention stops using this chain. Lab 2 is why."),
+                    ("Next note", "Seq2seq still uses this cell. The bottleneck is one vector, not a missing gate."),
+                ],
+            },
+        ],
+    },
+    {
+        "stem": "2.4-seq2seq-bottleneck",
+        "title": "2.4 Encoder–Decoder Models and the Seq2seq Bottleneck",
+        "slides": [
+            {
+                "layout": "title",
+                "title": "Encoder–Decoder Models and the Seq2seq Bottleneck",
+                "subtitle": "DATA 443/643  ·  Week 2, note 2.4",
+                "meta": "Week 2  ·  American University  ·  Ahmad Mousavi",
+                "credit": "Ideas from Cho 2014, Sutskever 2014, and CS224N L4. Original slides; those sources are not copied.",
+            },
+            {
+                "layout": "agenda",
+                "title": "Lecture plan",
+                "agenda": [
+                    ("1", "Conditional language modeling"),
+                    ("2", "Encoder reads; decoder writes"),
+                    ("3", "Teacher forcing, then greedy or beam decode"),
+                    ("4", "One vector for the whole source"),
+                    ("5", "Stop before attention"),
+                ],
+                "takeaway": "Key goal: name the bottleneck. Do not compute attention scores this week.",
+            },
+            {
+                "layout": "compare",
+                "title": "Two jobs, two lengths",
+                "left_title": "RNN-LM / tagging",
+                "left": "One stream. Output aligned with input, or next token of the same stream.",
+                "right_title": "Seq2seq",
+                "right": "Source length S, target length T. Translation, summarization, a reply. Not word-to-word.",
+            },
+            {
+                "layout": "equation",
+                "title": "The decoder is a conditional LM",
+                "equation": r"P(y_{1:T}\mid x_{1:S})=\prod_t P(y_t\mid y_{<t}, x_{1:S})",
+                "notes": [
+                    "Same next-token NLL as Week 1.",
+                    "Vanilla seq2seq replaces the source with one vector c.",
+                    "Cho 2014; Sutskever, Vinyals, Le 2014.",
+                ],
+            },
+            {
+                "layout": "bullets",
+                "title": "Encoder, then decoder",
+                "bullets": [
+                    "Encoder: read x_1 to x_S. Vanilla c is the last encoder state.",
+                    "Encoder may be bidirectional. The whole source is already there.",
+                    "Decoder starts at <bos>, conditions on c, stops at <eos>.",
+                    "Decoder stays unidirectional. It has not written the future target.",
+                    "Source and target usually have separate embeddings and RNN weights.",
+                ],
+            },
+            {
+                "layout": "compare",
+                "title": "Train versus generate",
+                "left_title": "Teacher forcing",
+                "left": "Feed the gold previous target token. Loss is average target NLL.",
+                "right_title": "Decode",
+                "right": "Feed the model's own token. Greedy keeps one string. Beam keeps k. Not a new loss.",
+            },
+            {
+                "layout": "equation",
+                "title": "The bottleneck",
+                "equation": r"c=h_S^{\mathrm{enc}},\qquad P(y_t\mid y_{<t},x_{1:S})\approx P(y_t\mid y_{<t},c)",
+                "notes": [
+                    "Every source token must survive in c.",
+                    "Note 2.2's Jacobian product still sits on the encoder path.",
+                    "A wider c helps. It is still one static summary.",
+                ],
+            },
+            {
+                "layout": "cards",
+                "title": "Worked toy",
+                "cards": [
+                    ("Sum encoder", "Sources (1,0,1) and (0,1,1) both give c=2."),
+                    ("Lost first bit", "If the target needed x_1, this c already failed."),
+                    ("Not attention", "Week 3 lets the decoder reread the source. Not this lecture."),
+                ],
+            },
+            {
+                "layout": "cards",
+                "title": "What to take from this lecture",
+                "cards": [
+                    ("Condition it", "Decoder = LM given c. Teacher forcing at train time."),
+                    ("Name the cut", "One vector for the whole source is the bottleneck."),
+                    ("Wait", "Do not start Q, K, V this week. Lab 2 is still the copy task."),
                 ],
             },
         ],

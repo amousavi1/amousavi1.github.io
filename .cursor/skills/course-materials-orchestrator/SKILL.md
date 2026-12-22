@@ -31,3 +31,7 @@ Turn scout reports into a broader, current DATA 443/643 week. Keep the existing 
 ## Week 1 starting point
 
 Topic: Neural networks, tokens, and word embeddings. Notes: 1.1–1.5 and Lab 1. Keep GloVe, BPE, and the five most relevant papers on the week page.
+
+## Week 2 starting point
+
+Topic: Sequence models, RNNs, BPTT, vanishing/exploding gradients, LSTMs, GRUs, and the seq2seq bottleneck. Notes: 2.1–2.4 and Lab 2. Do not teach attention this week. Keep the five most relevant papers on the week page.

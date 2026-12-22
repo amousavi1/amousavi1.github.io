@@ -124,11 +124,11 @@
 <h2>1. What LSTMs and GRUs are</h2>
 <p><strong>LSTMs</strong> and <strong>GRUs</strong> are gated RNNs. In a vanilla RNN the hidden state is <strong>constantly rewritten</strong> by <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>tanh</mi><mo stretchy="false">&#x00028;</mo><msub><mi>W</mi><mi>h</mi></msub><msub><mi>h</mi><mrow><mi>t</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub><mo>&#x0002B;</mo><mo>&#x022EF;</mo><mo stretchy="false">&#x00029;</mo></mrow></math>. Unless <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>W</mi><mi>h</mi></msub></mrow></math> is essentially a wire (eigenvalues on the unit circle and no saturating <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>tanh</mi></mrow></math>), memory is short. You cannot ask SGD to discover a unitary <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>W</mi><mi>h</mi></msub></mrow></math> and a linear activation at once.</p>
 <p>What you want instead: a <strong>cell</strong> that can copy, plus <strong>input-dependent switches</strong> that say when to write, when to erase, and when to report. That is an LSTM (Hochreiter and Schmidhuber 1997; forget gate from Gers et al. 2000). An additive <strong>cell</strong> path can copy a value when the forget gate is open and the input gate is closed. GRU is the two-gate cousin: the hidden state <em>is</em> the memory.</p>
-<p>They do not guarantee that every coordinate copies. They make a copy path <em>learnable</em>. In practice you get on the order of <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mn>10</mn><mn>2</mn></msup></mrow></math> steps rather than <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02248;</mo><mn>7</mn></mrow></math>, not infinite context.</p>
+<p>They do not guarantee that every coordinate copies. They make a copy path <em>learnable</em>. In practice you get on the order of <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mn>10</mn><mn>2</mn></msup></mrow></math> steps rather than <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02248;</mo><mn>7</mn></mrow></math>, not infinite context. Cho et al. 2014 introduced the GRU in the same paper as the RNN encoder–decoder; note 2.4 uses that encoder, not a new gate.</p>
 <hr />
 <h2>2. Why we use it</h2>
 <p>Vanilla RNNs vanish. You need a highway whose gradient is <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02248;</mo><mn>1</mn></mrow></math> along the copy. Lab 2 compares an LSTM to a vanilla RNN on a long copy: the first bit should sit in the cell until the last step.</p>
-<p>For this course, gates are the reason we can talk about “memory” before Week 3, and a baseline in speech and time-series projects. Both LSTM and GRU are still <strong>sequential</strong>. You still cannot fill a GPU the way a transformer can. Long context is better than vanilla, worse than attention.</p>
+<p>For this course, gates are the reason we can talk about “memory” before Week 3, and a baseline in speech and time-series projects. Both LSTM and GRU are still <strong>sequential</strong>. You still cannot fill a GPU the way a transformer can. Long context is better than vanilla, worse than attention. Seq2seq systems in 2014 used LSTMs or GRUs as the encoder and decoder cells; the bottleneck in note 2.4 is about <strong>one vector</strong>, not about a missing forget gate.</p>
 <hr />
 <h2>3. Architecture</h2>
 <p>A <strong>cell state</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mrow><mi mathvariant="bold-italic">c</mi></mrow><mi>t</mi></msub></mrow></math> moves down the chain with mostly multiplies and adds, not a stack of <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>tanh</mi></mrow></math>s. Three sigmoid gates, each in <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>0</mn><mo>&#x0002C;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo></mrow></math>:</p>
@@ -201,14 +201,14 @@
 <li>Mixing up forget and input (zeroing <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>f</mi></mrow></math> when you meant “write nothing new”) erases the cell.</li>
 <li>Bidirectional LSTMs peek at the future; they are illegal for next-token generation.</li>
 </ul>
-<p><strong>When not to.</strong> If you need all-to-all mixing in parallel, pick attention. If the whole sentence is allowed and you are classifying, a bidirectional LSTM is a legitimate encoder, not a generator.</p>
+<p><strong>When not to.</strong> If you need all-to-all mixing in parallel, pick attention. If the whole sentence is allowed and you are classifying, a bidirectional LSTM is a legitimate encoder, not a generator. Note 2.4 uses that fact: the seq2seq encoder may look both ways; the decoder may not.</p>
 <hr />
 <h2>7. Bidirectional and stacked</h2>
 <p><strong>Bidirectional</strong> LSTM: run one net forward and one backward, concatenate. Fine for classification when the whole sentence is allowed. <strong>Illegal</strong> for next-token generation (you would peek at the future).</p>
 <p><strong>Stacked</strong> LSTM: <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mrow><mi mathvariant="bold-italic">h</mi></mrow><mi>t</mi></msub></mrow></math> of layer <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x02113;</mi></mrow></math> is the input to layer <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x02113;</mi><mo>&#x0002B;</mo><mn>1</mn></mrow></math>. Deeper mixing, still a loop. Do not stack four layers in Lab 2.</p>
 <hr />
 <h2>8. Teaching this note</h2>
-<p><strong>~16 minutes.</strong> Table of three LSTM gates, then the copy regime <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi mathvariant="bold-italic">f</mi></mrow><mo>&#x02248;</mo><mn>1</mn><mo>&#x0002C;</mo><mrow><mi mathvariant="bold-italic">i</mi></mrow><mo>&#x02248;</mo><mn>0</mn></mrow></math>, then the numeric cell update. GRU as “two knobs, hidden state is the memory.” One sentence on bidirectional-is-illegal-for-LMs. Play StatQuest LSTM <strong>0:00–12:00</strong> (forget/input intuition). Assign the GRU video as a 10-minute clip after class, or play <strong>0:00–8:00</strong> if the room is still with you.</p>
+<p><strong>~16 minutes.</strong> Table of three LSTM gates, then the copy regime <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi mathvariant="bold-italic">f</mi></mrow><mo>&#x02248;</mo><mn>1</mn><mo>&#x0002C;</mo><mrow><mi mathvariant="bold-italic">i</mi></mrow><mo>&#x02248;</mo><mn>0</mn></mrow></math>, then the numeric cell update. GRU as “two knobs, hidden state is the memory.” One sentence on bidirectional-is-illegal-for-LMs. Play StatQuest LSTM <strong>0:00–12:00</strong> (forget/input intuition). Assign the GRU video as homework, or play <strong>0:00–8:00</strong> if the room is still with you.</p>
 <hr />
 <h2>9. Worked example</h2>
 <p>The scalar LSTM cell update is in section 4. GRU: <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>h</mi><mrow><mi>t</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub><mo>&#x0003D;</mo><mn>4</mn></mrow></math>, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>z</mi><mi>t</mi></msub><mo>&#x0003D;</mo><mn>0.25</mn></mrow></math>, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mover><mrow><mi>h</mi></mrow><mo stretchy="false">&#x0007E;</mo></mover><mi>t</mi></msub><mo>&#x0003D;</mo><mn>0</mn></mrow></math> gives</p>
@@ -228,7 +228,8 @@
 <hr />
 <h2>11. Video</h2>
 <p>Watch <a href="https://www.youtube.com/watch?v=YCzL96nL7j0">StatQuest: Long Short-Term Memory (LSTM), Clearly Explained</a>.</p>
-<p>Pause when the forget gate is a number in <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>0</mn><mo>&#x0002C;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo></mrow></math> multiplying the cell, and when the cell is drawn as a highway. Then <a href="https://www.youtube.com/watch?v=tOuXgORsXJ4">StatQuest: Gated Recurrent Units (GRU), Clearly Explained</a> — play the update-gate mix; skip if time is gone.</p>
+<p>Pause when the forget gate is a number in <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>0</mn><mo>&#x0002C;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo></mrow></math> multiplying the cell, and when the cell is drawn as a highway. Then <a href="https://www.youtube.com/watch?v=pYRIOGTPRPU">Understanding Gated Recurrent Unit (GRU)</a> (Andrew Ng lecture, Machine Learning TV upload, ~17 min). Play the update-gate mix: <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi mathvariant="bold-italic">z</mi></mrow><mo>&#x02248;</mo><mn>0</mn></mrow></math> copies. Skip if time is gone.</p>
+<p>Homework: CS224N 2024 Lecture 6, the LSTM block after vanishing gradients. Stop before bidirectional RNNs if you only need the cell.</p>
 <hr />
 <h2>12. Practice</h2>
 <ol>
@@ -262,7 +263,7 @@
         <div class="page__footer">
             <footer>
                 <div class="page__footer-copyright">&copy; 2026 Ahmad Mousavi</div>
-                <div class="page__footer-updated">Last updated: <time class="js-site-last-updated" datetime="2026-12-22T02:42:00-05:00">December 22, 2026, 2:42 AM EST</time></div>
+                <div class="page__footer-updated">Last updated: <time class="js-site-last-updated" datetime="2026-12-22T04:05:00-05:00">December 22, 2026, 4:05 AM EST</time></div>
             </footer>
         </div>
 

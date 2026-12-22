@@ -3,7 +3,7 @@
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <title>Week 2: Sequence models: RNNs, LSTMs, and GRUs - DATA 443/643 - Ahmad Mousavi</title>
+        <title>Week 2: Sequence models: RNNs, LSTMs, GRUs, and seq2seq - DATA 443/643 - Ahmad Mousavi</title>
         <link rel="icon" href="../website-only/favicon.ico?v=3" sizes="any" />
         <link rel="icon" type="image/png" sizes="32x32" href="../website-only/assets/images/favicon-32.png?v=3" />
         <link rel="apple-touch-icon" href="../website-only/assets/images/apple-touch-icon.png?v=3" />
@@ -109,13 +109,13 @@
             <article class="page" itemscope itemtype="https://schema.org/LearningResource">
                 <div class="page__inner-wrap">
                     <header>
-                        <h1 id="page-title" class="page__title" itemprop="name">Week 2: Sequence models: RNNs, LSTMs, and GRUs</h1>
+                        <h1 id="page-title" class="page__title" itemprop="name">Week 2: Sequence models: RNNs, LSTMs, GRUs, and seq2seq</h1>
                     </header>
                     <section class="page__content" itemprop="text">
                         <p class="lecture-meta">
                             <a href="data-643.html">DATA 443/643</a> &middot; Week 2
                         </p>
-                                <p class="course-group-title">Module 1 — Sequence models: RNNs, LSTMs, and GRUs</p>
+                                <p class="course-group-title">Module 1 — Sequence models: RNNs, LSTMs, GRUs, and seq2seq</p>
                                 <p class="course-group-title">Notes</p>
                                 <ul class="course-materials">
                                     <li>
@@ -130,6 +130,10 @@
                                         <a class="course-material__title" href="data-643-lstm-gru.html">2.3 LSTMs and GRUs</a
                                         ><a class="course-material__pdf" href="files/slides/2.3-lstm-gru.pdf" target="_blank" rel="noopener">(slides)</a>
                                     </li>
+                                    <li>
+                                        <a class="course-material__title" href="data-643-seq2seq-bottleneck.html">2.4 Encoder–Decoder Models and the Seq2seq Bottleneck</a
+                                        ><a class="course-material__pdf" href="files/slides/2.4-seq2seq-bottleneck.pdf" target="_blank" rel="noopener">(slides)</a>
+                                    </li>
                                 </ul>
                                 <p class="course-group-title">Labs</p>
                                 <ul class="course-materials">
@@ -141,19 +145,85 @@
                                 <p class="course-group-title">Videos</p>
                                 <ul class="course-materials">
                                     <li>
-                                        <a class="course-material__title" href="https://www.youtube.com/watch?v=AsNTP8Kwu80" target="_blank" rel="noopener">StatQuest: Recurrent Neural Networks, Clearly Explained (~21 min)</a
+                                        <a class="course-material__title" href="https://www.youtube.com/watch?v=AsNTP8Kwu80" target="_blank" rel="noopener">StatQuest: Recurrent Neural Networks, Clearly Explained (~21 min, in class 0:00–12:00)</a
                                         >
                                     </li>
                                     <li>
-                                        <a class="course-material__title" href="https://www.youtube.com/watch?v=0LixFSa7yts" target="_blank" rel="noopener">RNNs and vanishing gradients (watch the vanishing/exploding segment)</a
+                                        <a class="course-material__title" href="https://www.youtube.com/watch?v=fyc0Jzr74y4" target="_blank" rel="noopener">Stanford CS224N Spring 2024 Lecture 5: Recurrent Neural Networks (homework from the RNN-LM block)</a
                                         >
                                     </li>
                                     <li>
-                                        <a class="course-material__title" href="https://www.youtube.com/watch?v=YCzL96nL7j0" target="_blank" rel="noopener">StatQuest: Long Short-Term Memory (LSTM), Clearly Explained (~21 min)</a
+                                        <a class="course-material__title" href="https://www.youtube.com/watch?v=Ba6Fn1-Jsfw" target="_blank" rel="noopener">Stanford CS224N Spring 2024 Lecture 6: vanishing/exploding (~0:00–20:00), then LSTM; NMT intro for note 2.4</a
                                         >
                                     </li>
                                     <li>
-                                        <a class="course-material__title" href="https://www.youtube.com/watch?v=tOuXgORsXJ4" target="_blank" rel="noopener">StatQuest: Gated Recurrent Units (GRU), Clearly Explained</a
+                                        <a class="course-material__title" href="https://www.youtube.com/watch?v=YCzL96nL7j0" target="_blank" rel="noopener">StatQuest: Long Short-Term Memory (LSTM), Clearly Explained (~21 min, in class 0:00–12:00)</a
+                                        >
+                                    </li>
+                                    <li>
+                                        <a class="course-material__title" href="https://www.youtube.com/watch?v=pYRIOGTPRPU" target="_blank" rel="noopener">Understanding Gated Recurrent Unit (GRU), Andrew Ng lecture (~17 min, homework)</a
+                                        >
+                                    </li>
+                                    <li>
+                                        <a class="course-material__title" href="https://www.youtube.com/watch?v=d02VkQ9MP44" target="_blank" rel="noopener">MIT 6.S191 2026 Lecture 2: RNNs (~58 min, homework through the LSTM/bottleneck stretch; stop before attention)</a
+                                        >
+                                    </li>
+                                </ul>
+                                <p class="course-group-title">Most relevant papers</p>
+                                <ul class="course-materials">
+                                    <li>
+                                        <a class="course-material__title" href="https://www.comp.hkbu.edu.hk/~markus/teaching/comp7650/tnn-94-gradient.pdf" target="_blank" rel="noopener">Bengio, Simard, Frasconi 1994: Learning long-term dependencies with gradient descent is difficult (assigned §§1–3)</a
+                                        >
+                                    </li>
+                                    <li>
+                                        <a class="course-material__title" href="https://web.stanford.edu/class/psych209/Readings/HochreiterSchmidthuber97LSTM.pdf" target="_blank" rel="noopener">Hochreiter and Schmidhuber 1997: Long Short-Term Memory (cite-only; constant error carousel, not the whole paper)</a
+                                        >
+                                    </li>
+                                    <li>
+                                        <a class="course-material__title" href="https://arxiv.org/abs/1211.5063" target="_blank" rel="noopener">Pascanu, Mikolov, Bengio 2013: On the difficulty of training recurrent neural networks (clipping; assigned)</a
+                                        >
+                                    </li>
+                                    <li>
+                                        <a class="course-material__title" href="https://arxiv.org/abs/1406.1078" target="_blank" rel="noopener">Cho et al. 2014: Learning phrase representations using RNN encoder–decoder (GRU and seq2seq; recommended)</a
+                                        >
+                                    </li>
+                                    <li>
+                                        <a class="course-material__title" href="https://arxiv.org/abs/1409.3215" target="_blank" rel="noopener">Sutskever, Vinyals, Le 2014: Sequence to sequence learning with neural networks (LSTM encoder–decoder; recommended)</a
+                                        >
+                                    </li>
+                                </ul>
+                                <p class="course-group-title">Related university courses</p>
+                                <ul class="course-materials">
+                                    <li>
+                                        <a class="course-material__title" href="https://web.stanford.edu/class/cs224n/slides_w26/cs224n-2026-lecture04-rnnlm.pdf" target="_blank" rel="noopener">Stanford CS224N Winter 2026, Lecture 4: Language Models and RNNs</a
+                                        >
+                                    </li>
+                                    <li>
+                                        <a class="course-material__title" href="https://cs231n.stanford.edu/slides/2026/lecture_7.pdf" target="_blank" rel="noopener">Stanford CS231N, Lecture 7: Recurrent Neural Networks</a
+                                        >
+                                    </li>
+                                    <li>
+                                        <a class="course-material__title" href="https://introtodeeplearning.com/2026/slides/6S191_MIT_DeepLearning_L2.pdf" target="_blank" rel="noopener">MIT 6.S191 2026, Lecture 2: Recurrent Neural Networks (stop before attention)</a
+                                        >
+                                    </li>
+                                    <li>
+                                        <a class="course-material__title" href="https://cmu-l3.github.io/anlp-spring2026/static_files/anlp-s2026-04-rnns.pdf" target="_blank" rel="noopener">CMU 11-711 Spring 2026, Lecture 4: Recurrent Neural Networks</a
+                                        >
+                                    </li>
+                                    <li>
+                                        <a class="course-material__title" href="https://cal-cs288.github.io/sp26/assets/slides/CS288_sp26_05_Sequence_Models.pdf" target="_blank" rel="noopener">Berkeley CS 288 Spring 2026, Lecture 5: Sequence Models</a
+                                        >
+                                    </li>
+                                    <li>
+                                        <a class="course-material__title" href="https://princeton-nlp.github.io/cos484/lectures/L6_sp26.pdf" target="_blank" rel="noopener">Princeton COS 484 Spring 2026, Lecture 6: Recurrent Neural Networks</a
+                                        >
+                                    </li>
+                                    <li>
+                                        <a class="course-material__title" href="https://princeton-nlp.github.io/cos484/lectures/L7_sp26.pdf" target="_blank" rel="noopener">Princeton COS 484 Spring 2026, Lecture 7: Seq2seq models (stop before attention)</a
+                                        >
+                                    </li>
+                                    <li>
+                                        <a class="course-material__title" href="https://minneker.github.io/nlp-26wi/assets/lectures/10-lms2.pdf" target="_blank" rel="noopener">UW CSE 447/517 Winter 2026: RNN language models, LSTMs, encoder–decoder</a
                                         >
                                     </li>
                                 </ul>
@@ -164,27 +234,15 @@
                                         >
                                     </li>
                                     <li>
-                                        <a class="course-material__title" href="https://arxiv.org/abs/1211.5063" target="_blank" rel="noopener">Pascanu, Mikolov, Bengio 2013: On the difficulty of training recurrent neural networks (clipping)</a
-                                        >
-                                    </li>
-                                    <li>
-                                        <a class="course-material__title" href="https://www.bioinf.jku.at/publications/older/2604.pdf" target="_blank" rel="noopener">Hochreiter and Schmidhuber 1997: Long short-term memory (cite, do not assign the whole paper)</a
-                                        >
-                                    </li>
-                                    <li>
-                                        <a class="course-material__title" href="https://web.stanford.edu/class/cs224n/slides_w26/cs224n-2026-lecture04-rnnlm.pdf" target="_blank" rel="noopener">Stanford CS224N W26 L4: language models and RNNs (copy intuitions; skip NMT)</a
-                                        >
-                                    </li>
-                                    <li>
-                                        <a class="course-material__title" href="https://cs231n.stanford.edu/slides/2025/lecture_7.pdf" target="_blank" rel="noopener">Stanford CS231N 2025 L7: RNNs, BPTT, singular values (copy the computational-graph form)</a
-                                        >
-                                    </li>
-                                    <li>
-                                        <a class="course-material__title" href="https://deeplearning.cs.cmu.edu/F24/document/slides/lec14.recurrent.pdf" target="_blank" rel="noopener">CMU 11-785 L14: stability, memory, and the LSTM cell (copy the eigenvalue slogan)</a
+                                        <a class="course-material__title" href="https://web.stanford.edu/~jurafsky/slp3/14.pdf" target="_blank" rel="noopener">Jurafsky and Martin, SLP3 Ch. 14 RNNs and LSTMs (draft of 19 Aug 2026; §§14.1–14.7, stop before attention)</a
                                         >
                                     </li>
                                     <li>
                                         <a class="course-material__title" href="https://colah.github.io/posts/2015-08-Understanding-LSTMs/" target="_blank" rel="noopener">Understanding LSTM networks (Olah), after 2.3</a
+                                        >
+                                    </li>
+                                    <li>
+                                        <a class="course-material__title" href="https://deeplearning.cs.cmu.edu/F24/document/slides/lec14.recurrent.pdf" target="_blank" rel="noopener">CMU 11-785 Fall 2024 L14: stability, memory, and the LSTM cell (eigenvalue slogan)</a
                                         >
                                     </li>
                                 </ul>
@@ -194,6 +252,7 @@
                                     <li>Clipping and truncated BPTT both appear in RNN papers. Which problem does each one actually address?</li>
                                     <li>If the forget gate is 1 and the input gate is 0, what happens to the cell, and to the gradient along that path? Why does that not mean LSTMs solved vanishing gradients?</li>
                                     <li>Lab 2 copies the first bit. What would a vanished gradient look like in your table as T grows, and what would you report in a project?</li>
+                                    <li>A seq2seq decoder sees the source only through one vector. What fails first as the source gets longer, and why is that not yet an attention lecture?</li>
                                 </ul>
                             
                         <nav class="course-page-nav" aria-label="Page">
@@ -208,7 +267,7 @@
         <div class="page__footer">
             <footer>
                 <div class="page__footer-copyright">&copy; 2026 Ahmad Mousavi</div>
-                <div class="page__footer-updated">Last updated: <time class="js-site-last-updated" datetime="2026-12-22T02:42:00-05:00">December 22, 2026, 2:42 AM EST</time></div>
+                <div class="page__footer-updated">Last updated: <time class="js-site-last-updated" datetime="2026-12-22T04:05:00-05:00">December 22, 2026, 4:05 AM EST</time></div>
             </footer>
         </div>
 

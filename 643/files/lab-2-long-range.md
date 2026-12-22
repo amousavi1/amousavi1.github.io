@@ -1,4 +1,4 @@
-Work in a **Jupyter** notebook with **PyTorch**. Do notes **2.1–2.3** first. CPU is enough.
+Work in a **Jupyter** notebook with **PyTorch**. Do notes **2.1–2.4** first. CPU is enough.
 
 Upload HTML to Canvas when done.
 
@@ -58,4 +58,4 @@ class SeqModel(nn.Module):
 
 Short \(T\): both work. Long \(T\): RNN near chance, LSTM above chance. If both fail, train longer or widen the hidden size to 32. If the LSTM is also chance at \(T=40\), you likely used the last input as the label by accident.
 
-Write four sentences: what the hidden state had to store, why \(\tanh\) along the chain hurts, what the forget gate is for, and why Week 3 will stop using this loop.
+Write five sentences: what the hidden state had to store, why \(\tanh\) along the chain hurts, what the forget gate is for, why a seq2seq encoder that keeps only the last state has the same long-range problem, and why Week 3 will stop using this loop.

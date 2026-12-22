@@ -10,7 +10,7 @@ Gates are learned valves: they let a recurrent cell **keep** a bit of memory for
 
 What you want instead: a **cell** that can copy, plus **input-dependent switches** that say when to write, when to erase, and when to report. That is an LSTM (Hochreiter and Schmidhuber 1997; forget gate from Gers et al. 2000). An additive **cell** path can copy a value when the forget gate is open and the input gate is closed. GRU is the two-gate cousin: the hidden state *is* the memory.
 
-They do not guarantee that every coordinate copies. They make a copy path *learnable*. In practice you get on the order of \(10^2\) steps rather than \(\approx 7\), not infinite context.
+They do not guarantee that every coordinate copies. They make a copy path *learnable*. In practice you get on the order of \(10^2\) steps rather than \(\approx 7\), not infinite context. Cho et al. 2014 introduced the GRU in the same paper as the RNN encoder–decoder; note 2.4 uses that encoder, not a new gate.
 
 ---
 
@@ -18,7 +18,7 @@ They do not guarantee that every coordinate copies. They make a copy path *learn
 
 Vanilla RNNs vanish. You need a highway whose gradient is \(\approx 1\) along the copy. Lab 2 compares an LSTM to a vanilla RNN on a long copy: the first bit should sit in the cell until the last step.
 
-For this course, gates are the reason we can talk about “memory” before Week 3, and a baseline in speech and time-series projects. Both LSTM and GRU are still **sequential**. You still cannot fill a GPU the way a transformer can. Long context is better than vanilla, worse than attention.
+For this course, gates are the reason we can talk about “memory” before Week 3, and a baseline in speech and time-series projects. Both LSTM and GRU are still **sequential**. You still cannot fill a GPU the way a transformer can. Long context is better than vanilla, worse than attention. Seq2seq systems in 2014 used LSTMs or GRUs as the encoder and decoder cells; the bottleneck in note 2.4 is about **one vector**, not about a missing forget gate.
 
 ---
 
@@ -129,7 +129,7 @@ Gates are elementwise sigmoids of linear mixes of \(\boldsymbol{x}_t\) and \(\bo
 - Mixing up forget and input (zeroing \(f\) when you meant “write nothing new”) erases the cell.
 - Bidirectional LSTMs peek at the future; they are illegal for next-token generation.
 
-**When not to.** If you need all-to-all mixing in parallel, pick attention. If the whole sentence is allowed and you are classifying, a bidirectional LSTM is a legitimate encoder, not a generator.
+**When not to.** If you need all-to-all mixing in parallel, pick attention. If the whole sentence is allowed and you are classifying, a bidirectional LSTM is a legitimate encoder, not a generator. Note 2.4 uses that fact: the seq2seq encoder may look both ways; the decoder may not.
 
 ---
 
@@ -143,7 +143,7 @@ Gates are elementwise sigmoids of linear mixes of \(\boldsymbol{x}_t\) and \(\bo
 
 ## 8. Teaching this note
 
-**~16 minutes.** Table of three LSTM gates, then the copy regime \(\boldsymbol{f}\approx 1,\boldsymbol{i}\approx 0\), then the numeric cell update. GRU as “two knobs, hidden state is the memory.” One sentence on bidirectional-is-illegal-for-LMs. Play StatQuest LSTM **0:00–12:00** (forget/input intuition). Assign the GRU video as a 10-minute clip after class, or play **0:00–8:00** if the room is still with you.
+**~16 minutes.** Table of three LSTM gates, then the copy regime \(\boldsymbol{f}\approx 1,\boldsymbol{i}\approx 0\), then the numeric cell update. GRU as “two knobs, hidden state is the memory.” One sentence on bidirectional-is-illegal-for-LMs. Play StatQuest LSTM **0:00–12:00** (forget/input intuition). Assign the GRU video as homework, or play **0:00–8:00** if the room is still with you.
 
 ---
 
@@ -183,7 +183,9 @@ Coordinate 1 replaced (\(z=1\)); coordinate 2 copied (\(z=0\)).
 
 Watch [StatQuest: Long Short-Term Memory (LSTM), Clearly Explained](https://www.youtube.com/watch?v=YCzL96nL7j0).
 
-Pause when the forget gate is a number in \((0,1)\) multiplying the cell, and when the cell is drawn as a highway. Then [StatQuest: Gated Recurrent Units (GRU), Clearly Explained](https://www.youtube.com/watch?v=tOuXgORsXJ4) — play the update-gate mix; skip if time is gone.
+Pause when the forget gate is a number in \((0,1)\) multiplying the cell, and when the cell is drawn as a highway. Then [Understanding Gated Recurrent Unit (GRU)](https://www.youtube.com/watch?v=pYRIOGTPRPU) (Andrew Ng lecture, Machine Learning TV upload, ~17 min). Play the update-gate mix: \(\boldsymbol{z}\approx 0\) copies. Skip if time is gone.
+
+Homework: CS224N 2024 Lecture 6, the LSTM block after vanishing gradients. Stop before bidirectional RNNs if you only need the cell.
 
 ---
 

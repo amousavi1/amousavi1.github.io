@@ -70,6 +70,13 @@ NOTES = [
         "slide": "2.3-lstm-gru",
     },
     {
+        "slug": "seq2seq-bottleneck",
+        "week": 2,
+        "title": "2.4 Encoder–Decoder Models and the Seq2seq Bottleneck",
+        "lead": "An encoder packs the source into one vector. The decoder is a conditional language model. That vector is the bottleneck.",
+        "slide": "2.4-seq2seq-bottleneck",
+    },
+    {
         "slug": "lab-2-long-range",
         "week": 2,
         "title": "Lab 2: Long-Range Memory",
@@ -444,12 +451,16 @@ VIDEOS = {
         "https://www.youtube.com/watch?v=AsNTP8Kwu80",
     ),
     "vanishing-gradients": (
-        "RNNs and vanishing gradients (watch the vanishing/exploding segment)",
-        "https://www.youtube.com/watch?v=0LixFSa7yts",
+        "Stanford CS224N Spring 2024 Lecture 6: vanishing and exploding gradients (0:00–20:00)",
+        "https://www.youtube.com/watch?v=Ba6Fn1-Jsfw",
     ),
     "lstm-gru": (
         "StatQuest: Long Short-Term Memory (LSTM), Clearly Explained (~21 min)",
         "https://www.youtube.com/watch?v=YCzL96nL7j0",
+    ),
+    "seq2seq-bottleneck": (
+        "Stanford CS224N Spring 2024 Lecture 6: neural machine translation introduction (after LSTMs)",
+        "https://www.youtube.com/watch?v=Ba6Fn1-Jsfw",
     ),
     "attention-need": (
         "3Blue1Brown: But what is a GPT? Visual intro to transformers (~27 min)",
@@ -619,8 +630,8 @@ VIDEO_EXTRA = {
         "https://www.youtube.com/watch?v=Ilg3gGewQ5U",
     ),
     "lstm-gru": (
-        "StatQuest: Gated Recurrent Units (GRU), Clearly Explained",
-        "https://www.youtube.com/watch?v=tOuXgORsXJ4",
+        "Understanding Gated Recurrent Unit (GRU), Andrew Ng lecture (~17 min)",
+        "https://www.youtube.com/watch?v=pYRIOGTPRPU",
     ),
 }
 
@@ -654,16 +665,15 @@ WEEKS = {
         ],
     },
     2: {
-        "label": "Module 1 — Sequence models: RNNs, LSTMs, and GRUs",
-        "lectures": ["sequence-rnns", "vanishing-gradients", "lstm-gru"],
+        "label": "Module 1 — Sequence models: RNNs, LSTMs, GRUs, and seq2seq",
+        "lectures": ["sequence-rnns", "vanishing-gradients", "lstm-gru", "seq2seq-bottleneck"],
         "labs": [("lab-2-long-range", False)],
         "readings": [
             ("Goodfellow, Bengio, Courville: Sequence Modeling, Ch. 10 opening (vanilla RNN; stop before recursive nets)", "https://www.deeplearningbook.org/contents/rnn.html"),
-            ("Pascanu, Mikolov, Bengio 2013: On the difficulty of training recurrent neural networks (clipping)", "https://arxiv.org/abs/1211.5063"),
-            ("Hochreiter and Schmidhuber 1997: Long short-term memory (cite, do not assign the whole paper)", "https://www.bioinf.jku.at/publications/older/2604.pdf"),
-            ("Stanford CS224N W26 L4: language models and RNNs (copy intuitions; skip NMT)", "https://web.stanford.edu/class/cs224n/slides_w26/cs224n-2026-lecture04-rnnlm.pdf"),
-            ("Stanford CS231N 2025 L7: RNNs, BPTT, singular values (copy the computational-graph form)", "https://cs231n.stanford.edu/slides/2025/lecture_7.pdf"),
-            ("CMU 11-785 L14: stability, memory, and the LSTM cell (copy the eigenvalue slogan)", "https://deeplearning.cs.cmu.edu/F24/document/slides/lec14.recurrent.pdf"),
+            ("Jurafsky and Martin, SLP3 Ch. 14 RNNs and LSTMs (draft of 19 Aug 2026; §§14.1–14.7, stop before attention)", "https://web.stanford.edu/~jurafsky/slp3/14.pdf"),
+            ("Stanford CS224N W26 L4: language models, RNNs, and the seq2seq bottleneck (skip any later attention lecture)", "https://web.stanford.edu/class/cs224n/slides_w26/cs224n-2026-lecture04-rnnlm.pdf"),
+            ("Stanford CS231N Lecture 7: RNNs, BPTT, singular values (copy the computational-graph form)", "https://cs231n.stanford.edu/slides/2026/lecture_7.pdf"),
+            ("CMU 11-711 Spring 2026 Lecture 4: recurrent nets, gates, encoder-decoder (stop before attention)", "https://cmu-l3.github.io/anlp-spring2026/static_files/anlp-s2026-04-rnns.pdf"),
             ("Understanding LSTM networks (Olah), after 2.3", "https://colah.github.io/posts/2015-08-Understanding-LSTMs/"),
         ],
         "discussion": [
@@ -671,6 +681,7 @@ WEEKS = {
             "Clipping and truncated BPTT both appear in RNN papers. Which problem does each one actually address?",
             "If the forget gate is 1 and the input gate is 0, what happens to the cell, and to the gradient along that path? Why does that not mean LSTMs solved vanishing gradients?",
             "Lab 2 copies the first bit. What would a vanished gradient look like in your table as T grows, and what would you report in a project?",
+            "A seq2seq decoder sees the source only through one vector. What fails first as the source gets longer, and why is that not yet an attention lecture?",
         ],
     },
     3: {

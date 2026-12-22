@@ -28,3 +28,7 @@ Return 5–8 courses or note sets, each with:
 ## Week 1 topic
 
 Neural networks, backpropagation, word vectors, tokenization, and intro LLMs.
+
+## Week 2 topic
+
+RNNs, language modeling, BPTT, LSTMs/GRUs, and encoder-decoder models. Prefer 2024–2026 lecture slides. Attention lectures belong to Week 3.

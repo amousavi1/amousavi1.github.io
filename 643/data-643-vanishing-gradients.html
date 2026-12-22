@@ -124,7 +124,7 @@
 <h2>1. What vanishing and exploding gradients are</h2>
 <p><strong>Vanishing (and exploding) gradients</strong> are why vanilla RNNs forget. The loss at each step depends on the shared <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>W</mi><mi>h</mi></msub></mrow></math>. Backprop through the unrolled chain multiplies the same Jacobian many times. If those factors shrink, the gradient on an early token dies. If they grow, activations and gradients explode into NaNs.</p>
 <p>The multivariable chain rule says: <strong>the gradient with respect to a repeated weight is the sum of the gradient at each copy.</strong> That algorithm is <strong>backpropagation through time</strong> (Werbos 1988).</p>
-<p><img alt="BPTT sums the copies of <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>W</mi><mi>h</mi></msub></mrow></math>" src="files/graphics/2.2-vanishing-gradients/bptt.png" /></p>
+<p><img alt="BPTT sums the copies of the shared recurrent matrix" src="files/graphics/2.2-vanishing-gradients/bptt.png" /></p>
 <p>In practice people often <strong>truncate</strong> after a few tens of steps so a batch fits in memory. Truncation is an efficiency choice. It does not fix vanishing: a truncated window never sees the token that sat 200 steps back. You do not implement truncated BPTT by hand this week. <code>loss.backward()</code> on <code>nn.RNN</code> is BPTT over the sequence you fed it.</p>
 <p>Same product, opposite problem: vanishing is a dead arrow; exploding is a huge one. They are different bugs.</p>
 <p><img alt="Vanishing versus exploding along depth" src="files/graphics/2.2-vanishing-gradients/vanish-explode.png" /></p>
@@ -133,7 +133,7 @@
 <p>You asked the RNN to carry a bit across <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>T</mi></mrow></math> steps. The gradient is the only teacher for those early weights. A vanilla RNN can learn “the next word looks like the last few.” It struggles with “the negation was at the start of the review.”</p>
 <p>A long-range example, shortened: she tried to print her <em>tickets</em>, left, bought toner, came back, and finally printed her <strong><em>_</em></strong>. The model has to bind the last word to <em>tickets</em> many steps earlier. If the gradient from that last NLL never reaches the early embedding, the net never learns the dependency, and at test time it cannot use it.</p>
 <p>Lab 2 is a copy task: the first bit must survive many steps. Vanilla RNNs fail as the gap grows; that is this product, not a PyTorch bug.</p>
-<p>This is not only an RNN problem. Any deep stack of Jacobians can vanish or explode. Recurrence is just the case where you multiply by the <strong>same</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>W</mi><mi>h</mi></msub></mrow></math> over and over (Bengio et al. 1994; Pascanu et al. 2013). Transformers side-step the chain: every token attends to every other token in one step (Week 3). Gates (Week 2.3) were the fix <em>inside</em> the recurrent family.</p>
+<p>This is not only an RNN problem. Any deep stack of Jacobians can vanish or explode. Recurrence is just the case where you multiply by the <strong>same</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>W</mi><mi>h</mi></msub></mrow></math> over and over (Bengio, Simard, Frasconi 1994; Pascanu, Mikolov, Bengio 2013). Bengio et al. show that gradient descent has trouble when the relevant events are many steps apart. Pascanu et al. give the exploding-gradient picture and clipping. Transformers side-step the chain: every token attends to every other token in one step (Week 3). Gates (note 2.3) were the fix <em>inside</em> the recurrent family. A seq2seq encoder (note 2.4) still has this product on the path into <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi mathvariant="bold-italic">c</mi></mrow></mrow></math>.</p>
 <hr />
 <h2>3. Architecture</h2>
 <p>Unroll the RNN: <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>T</mi></mrow></math> copies of <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>W</mi><mi>h</mi></msub></mrow></math>. The gradient of <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>L</mi></mrow></math> with respect to <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mrow><mi mathvariant="bold-italic">h</mi></mrow><mn>1</mn></msub></mrow></math> goes through <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>T</mi><mo>&#x02212;</mo><mn>1</mn></mrow></math> multiplies. There is no extra layer. The architecture <em>is</em> the unrolled chain from note 2.1, now read as a computational graph for BPTT.</p>
@@ -186,7 +186,7 @@
 <p><strong>When not to.</strong> If the sequence is short enough that the product stays healthy, a vanilla RNN can learn local patterns. Lab 2’s growing gap is the case where you should not keep stacking the same cell and hoping.</p>
 <hr />
 <h2>7. Teaching this note</h2>
-<p><strong>~18 minutes.</strong> BPTT as a <strong>sum over copies</strong>, then the product of Jacobians, then the 1-D geometric example (<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mn>0.5</mn><mrow><mi>T</mi></mrow></msup></mrow></math> vs <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mn>1.5</mn><mrow><mi>T</mi></mrow></msup></mrow></math>), then <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x0007C;</mo><msub><mi>&#x003BB;</mi><mrow><mo>max</mo></mrow></msub><msup><mo>&#x0007C;</mo><mi>t</mi></msup></mrow></math>, then clipping as a cap on a tall arrow. Play the vanishing/exploding segment of the assigned video (about <strong>45:00–58:00</strong>; if chapter marks differ, jump to the Jacobian-product board). LSTM details wait for 2.3.</p>
+<p><strong>~18 minutes.</strong> BPTT as a <strong>sum over copies</strong>, then the product of Jacobians, then the 1-D geometric example (<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mn>0.5</mn><mrow><mi>T</mi></mrow></msup></mrow></math> vs <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mn>1.5</mn><mrow><mi>T</mi></mrow></msup></mrow></math>), then <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x0007C;</mo><msub><mi>&#x003BB;</mi><mrow><mo>max</mo></mrow></msub><msup><mo>&#x0007C;</mo><mi>t</mi></msup></mrow></math>, then clipping as a cap on a tall arrow. Play the vanishing/exploding opening of CS224N 2024 Lecture 6 (about the first <strong>20 minutes</strong>). LSTM details wait for 2.3.</p>
 <hr />
 <h2>8. Worked example</h2>
 <p>Scalar RNN: <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>h</mi><mi>t</mi></msub><mo>&#x0003D;</mo><mi>tanh</mi><mo stretchy="false">&#x00028;</mo><mi>w</mi><msub><mi>h</mi><mrow><mi>t</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub><mo stretchy="false">&#x00029;</mo></mrow></math>. Then <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msubsup><mi>h</mi><mi>t</mi><mi>&#x02032;</mi></msubsup><mo stretchy="false">&#x00028;</mo><msub><mi>h</mi><mrow><mi>t</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msup><mi>tanh</mi><mi>&#x02032;</mi></msup><mo stretchy="false">&#x00028;</mo><msub><mi>z</mi><mi>t</mi></msub><mo stretchy="false">&#x00029;</mo><mspace width="0.167em" /><mi>w</mi></mrow></math> with <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x0007C;</mo><msup><mi>tanh</mi><mi>&#x02032;</mi></msup><mo>&#x0007C;</mo><mo>&#x02264;</mo><mn>1</mn></mrow></math>.</p>
@@ -206,8 +206,9 @@
 </ul>
 <hr />
 <h2>10. Video</h2>
-<p>Watch <a href="https://www.youtube.com/watch?v=0LixFSa7yts">RNNs and vanishing gradients</a>.</p>
-<p>Play the vanishing and exploding segment (roughly <strong>45:00–58:00</strong>). Pause on the product of Jacobians and on the plot of gradient size vs. steps back in time. Skip n-gram language modeling and skip NMT.</p>
+<p>Watch <a href="https://www.youtube.com/watch?v=Ba6Fn1-Jsfw">Stanford CS224N Spring 2024 Lecture 6</a>, the exploding and vanishing gradients opening (about <strong>0:00–20:00</strong>).</p>
+<p>Pause on the product of Jacobians and on clipping as a shorter step. LSTM starts after that block; save it for note 2.3. The later NMT introduction belongs to note 2.4.</p>
+<p>Optional extra: <a href="https://www.youtube.com/watch?v=d02VkQ9MP44">MIT 6.S191 2026 Lecture 2</a>, the BPTT and vanishing/exploding stretch. Stop before the attention half of that lecture.</p>
 <hr />
 <h2>11. Practice</h2>
 <ol>
@@ -241,7 +242,7 @@
         <div class="page__footer">
             <footer>
                 <div class="page__footer-copyright">&copy; 2026 Ahmad Mousavi</div>
-                <div class="page__footer-updated">Last updated: <time class="js-site-last-updated" datetime="2026-12-22T02:42:00-05:00">December 22, 2026, 2:42 AM EST</time></div>
+                <div class="page__footer-updated">Last updated: <time class="js-site-last-updated" datetime="2026-12-22T04:05:00-05:00">December 22, 2026, 4:05 AM EST</time></div>
             </footer>
         </div>
 
