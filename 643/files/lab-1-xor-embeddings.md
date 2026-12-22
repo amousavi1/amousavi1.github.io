@@ -1,4 +1,4 @@
-Work in a **Jupyter** notebook with **PyTorch**. Do notes **1.1–1.4** first. You do not need a GPU.
+Work in a **Jupyter** notebook with **PyTorch**. Do notes **1.1–1.5** first. You do not need a GPU.
 
 When you are done: **File → Download as → HTML**, then upload the HTML on Canvas. Save the notebook before you export.
 
@@ -71,6 +71,10 @@ def cosine(a, b):
 4. **Bias probe.** Compute the offset `he - she`. Project `engineer` and `nurse` onto that direction (scalar `dot(v, offset) / ||offset||`). Which occupation sits closer to `he`? This space was built to make the stereotype visible. In a real project you would report the same probe on the model you actually ship.
 
 5. Scatter-plot every word. Draw the king–queen parallelogram (four points and the two royal edges).
+
+6. **Tokens, not words.** Using any public tokenizer you have (for example the GPT-2 encoding on [tiktokenizer](https://tiktokenizer.vercel.app/)), paste `lowest` and `We’d looked at the Milky Way.` Report the token strings and the token count. In two sentences: why is the second count not equal to the number of English words?
+
+7. **BPE by hand.** Pretoken counts: `low` 5, `lower` 2, `newest` 6, `widest` 3, written as characters. After the merges that create `es` and `est`, how might `lowest` be segmented? One line.
 
 ---
 

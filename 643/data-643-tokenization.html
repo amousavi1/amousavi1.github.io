@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en" class="no-js">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>1.5 Tokens, Subwords, and BPE - DATA 443/643 - Ahmad Mousavi</title>
+        <link rel="icon" href="../website-only/favicon.ico?v=3" sizes="any" />
+        <link rel="icon" type="image/png" sizes="32x32" href="../website-only/assets/images/favicon-32.png?v=3" />
+        <link rel="apple-touch-icon" href="../website-only/assets/images/apple-touch-icon.png?v=3" />
+        <link rel="stylesheet" href="../website-only/assets/css/main.css" />
+        <link rel="stylesheet" href="../website-only/assets/css/site.css?v=8" />
+        <link rel="stylesheet" href="../website-only/assets/css/academicons.css" />
+    </head>
+    <body class="layout--single page-courses page-lecture">
+        <nav class="skip-links">
+            <a href="#main" class="screen-reader-shortcut">Skip to content</a>
+        </nav>
+
+        <div class="masthead">
+            <div class="masthead__inner-wrap">
+                <nav id="site-nav" class="greedy-nav masthead-nav-bar" aria-label="Primary">
+                    <a class="site-title" href="../website-only/index.html">Ahmad Mousavi</a>
+                    <ul class="visible-links">
+                        <li class="masthead__menu-item"><a href="../website-only/index.html">Bio</a></li>
+                        <li class="masthead__menu-item"><a href="../website-only/news.html">News</a></li>
+                        <li class="masthead__menu-item"><a href="../website-only/research.html">Research</a></li>
+                        <li class="masthead__menu-item"><a href="../website-only/publications.html">Publications</a></li>
+                        <li class="masthead__menu-item"><a href="../website-only/teaching.html">Teaching</a></li>
+                        <li class="masthead__menu-item"><a href="../website-only/courses.html" class="active">Courses</a></li>
+                        <li class="masthead__menu-item"><a href="../website-only/cv.html">CV</a></li>
+                    </ul>
+                    <button id="theme-toggle" type="button" aria-label="Toggle theme">
+                        <i id="theme-icon" class="fas fa-sun" aria-hidden="true"></i>
+                    </button>
+                </nav>
+            </div>
+        </div>
+
+        <div id="main" role="main">
+            <div class="sidebar sticky">
+                <div itemscope itemtype="https://schema.org/Person">
+                    <div class="author__avatar">
+                        <img src="../website-only/assets/images/ahmad-profile.png" alt="Ahmad Mousavi" itemprop="image" />
+                    </div>
+                    <div class="author__content">
+                        <h3 class="author__name" itemprop="name">Ahmad Mousavi</h3>
+                        <p class="author__bio" itemprop="description">
+                            Assistant Prof. of Data Science,<br />
+                            Dept. of Math. and Stat.,<br />
+                            American University
+                        </p>
+                    </div>
+                    <div class="author__urls-wrapper">
+                        <button type="button" class="btn btn--inverse">Follow</button>
+                        <ul class="author__urls social-icons">
+                            <li>
+                                <a href="https://scholar.google.com/citations?user=IStw0S4AAAAJ&amp;hl=en" target="_blank" rel="noopener">
+                                    <i class="ai ai-google-scholar-square ai-fw" aria-hidden="true"></i>
+                                    <span class="label">Google Scholar</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="https://orcid.org/0000-0003-4518-5857" target="_blank" rel="noopener">
+                                    <i class="ai ai-orcid-square ai-fw" aria-hidden="true"></i>
+                                    <span class="label">ORCID</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="https://openreview.net/profile?id=%7EAhmad_Mousavi1" target="_blank" rel="noopener">
+                                    <i class="icon-brand icon-openreview" aria-hidden="true"></i>
+                                    <span class="label">OpenReview</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="https://github.com/amousavi1" target="_blank" rel="noopener">
+                                    <i class="fab fa-fw fa-github" aria-hidden="true"></i>
+                                    <span class="label">GitHub</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="https://www.researchgate.net/profile/Ahmad-Mousavi-5?ev=hdr_xprf" target="_blank" rel="noopener">
+                                    <i class="ai ai-researchgate-square ai-fw" aria-hidden="true"></i>
+                                    <span class="label">ResearchGate</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="mailto:mousavi@american.edu">
+                                    <i class="fas fa-fw fa-envelope-square" aria-hidden="true"></i>
+                                    <span class="label">Email</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="https://www.american.edu/cas/faculty/mousavi.cfm" target="_blank" rel="noopener">
+                                    <i class="icon-brand icon-au" aria-hidden="true"></i>
+                                    <span class="label">AU Profile</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="https://www.linkedin.com/in/ahmad-mousavi-635986b0/" target="_blank" rel="noopener">
+                                    <i class="fab fa-fw fa-linkedin" aria-hidden="true"></i>
+                                    <span class="label">LinkedIn</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <article class="page" itemscope itemtype="https://schema.org/LearningResource">
+                <div class="page__inner-wrap">
+                    <header>
+                        <h1 id="page-title" class="page__title" itemprop="name">1.5 Tokens, Subwords, and BPE</h1>
+                    </header>
+                    <section class="page__content" itemprop="text">
+                        <p class="lecture-meta">
+                            <a href="data-643.html">DATA 443/643</a> &middot; <a href="data-643-week-1.html">Week 1</a> &middot; <a href="files/tokenization.pdf" target="_blank" rel="noopener">PDF</a> &middot; <a href="files/slides/1.5-tokenization.pdf" target="_blank" rel="noopener">Slides</a>
+                        </p>
+                        <p>
+                            A model reads token ids. Word, character, and BPE cuts; one merge by hand; a V by d table over tokens.
+                        </p>
+<p>These notes match the lecture slides. Use <strong>(slides)</strong> on the course hub for the deck.</p>
+<p>A language model never sees a raw string. A <strong>tokenizer</strong> turns text into integer ids; the embedding table in note 1.4 looks those ids up. By the end you should be able to contrast word, character, and subword tokens, run one BPE merge by hand, and say why Llama 3.1’s table has 128,256 rows rather than “one row per English word.”</p>
+<hr />
+<h2>1. What tokenization is</h2>
+<p><strong>Tokenization</strong> is the map from a Unicode string to a sequence of tokens from a finite vocabulary <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>V</mi></mrow></math>. The inverse map, <strong>decode</strong>, turns ids back into text. The language model is trained on those ids, not on characters as characters.</p>
+<p>Three families show up in practice:</p>
+<ul>
+<li><strong>Word tokens.</strong> Split on spaces and punctuation. One embedding can line up with one dictionary word. The vocabulary explodes, rare words become <code>UNK</code>, and a new word has no id.</li>
+<li><strong>Character or byte tokens.</strong> Coverage is complete. Sequences become long, and the model spends capacity rebuilding words.</li>
+<li><strong>Subword tokens.</strong> Frequent strings stay whole; rare strings split. That is the default for current LLMs.</li>
+</ul>
+<p>After tokenization, each id is a row index into the table in note 1.4. The new fact is that the rows are <strong>tokens</strong>, not necessarily words.</p>
+<hr />
+<h2>2. Why LLMs do not use a word vocabulary</h2>
+<p>Zipf’s law: a few words are extremely common, and a long tail of words is rare. A word vocabulary either drops the tail or stores a huge table. Names, code, URLs, and other languages make the tail worse.</p>
+<p>Byte-pair encoding (BPE; Sennrich, Haddow, Birch, 2016) starts from characters or bytes and repeatedly merges the most frequent adjacent pair. After training, <code>encode</code> applies those merges. Frequent words become one token; a rare word becomes pieces.</p>
+<p>WordPiece and Unigram LM are cousins. GPT-style tokenizers are usually byte-level BPE. Llama 3.1 uses a 128,256-token vocabulary. You do not need the trainer this week. You do need: <strong>the embedding table is <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>V</mi><mo>&#x000D7;</mo><mi>d</mi></mrow></math> over tokens</strong>.</p>
+<p>Karpathy’s tokenizer lecture is the long version. In class we only need the merge rule and one worked string.</p>
+<hr />
+<h2>3. Architecture</h2>
+<p>The tokenizer is a <strong>separate</strong> trained object from the transformer. It has its own corpus and its own algorithm. After it is frozen, the LLM sees only ids.</p>
+<ol>
+<li>Normalize or leave the raw string, depending on the tokenizer.</li>
+<li>Split into pretokens (often a regex that keeps spaces attached).</li>
+<li>Apply BPE merges until no merge applies.</li>
+<li>Map each token to an integer id.</li>
+<li>Look up row <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>i</mi></mrow></math> of the embedding table.</li>
+</ol>
+<p><code>nn.Embedding(V, d)</code> does not know that id 42 used to be the string <code>ing</code>. The geometry in note 1.4 is over these rows.</p>
+<p>A static word table and a transformer token table are the same data structure. Week 3 changes what happens <strong>after</strong> the lookup: the vector becomes contextual.</p>
+<hr />
+<h2>4. How it works, step by step</h2>
+<p>Toy corpus of pretokens, already split into characters plus a word-end mark:</p>
+<ul>
+<li><code>l o w &lt;/w&gt;</code> appears 5 times</li>
+<li><code>l o w e r &lt;/w&gt;</code> appears 2 times</li>
+<li><code>n e w e s t &lt;/w&gt;</code> appears 6 times</li>
+<li><code>w i d e s t &lt;/w&gt;</code> appears 3 times</li>
+</ul>
+<p>Count adjacent pairs. The pair <code>e s</code> is frequent, so the first merge can be <code>es</code>. Then <code>est</code> may merge, then <code>newest</code> if it keeps winning. After a handful of merges, <code>newest</code> might be one token while <code>lower</code> is <code>low</code> + <code>er</code>.</p>
+<p>That is the whole algorithm: <strong>count pairs, merge the winner, repeat</strong> until the vocabulary hits the budget.</p>
+<p>Worked string: <code>lowest</code>. After those merges it may encode as <code>low</code> + <code>est</code>, not as six characters and not as <code>UNK</code>. A word tokenizer that never saw <code>lowest</code> has nowhere to put it.</p>
+<hr />
+<h2>5. Mathematical formulas</h2>
+<p>BPE does not need a loss. The merge at step <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>t</mi></mrow></math> is</p>
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo stretchy="false">&#x00028;</mo><msup><mi>a</mi><mo>&#x022C6;</mo></msup><mo>&#x0002C;</mo><msup><mi>b</mi><mo>&#x022C6;</mo></msup><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>\arg</mi><msub><mo>max</mo><mrow><mo stretchy="false">&#x00028;</mo><mi>a</mi><mo>&#x0002C;</mo><mi>b</mi><mo stretchy="false">&#x00029;</mo></mrow></msub><mo>count</mo><mo stretchy="false">&#x00028;</mo><mi>a</mi><mo>&#x0002C;</mo><mi>b</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002C;</mo></mrow></math>
+<p>then every adjacent <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>a</mi><mo>&#x022C6;</mo></msup><msup><mi>b</mi><mo>&#x022C6;</mo></msup></mrow></math> is rewritten as a new symbol. The vocabulary size is the initial alphabet plus the number of merges.</p>
+<p>The embedding table after tokenization is the same matrix as note 1.4:</p>
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>E</mi><mo>&#x02208;</mo><msup><mi>&#x0211D;</mi><mrow><mi>V</mi><mo>&#x000D7;</mo><mi>d</mi></mrow></msup><mo>&#x0002C;</mo><mspace width="2em" /><msub><mrow><mi mathvariant="bold-italic">x</mi></mrow><mi>t</mi></msub><mo>&#x0003D;</mo><msub><mi>E</mi><mrow><msub><mi>i</mi><mi>t</mi></msub></mrow></msub><mo>&#x0002E;</mo></mrow></math>
+<p>Here <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>i</mi><mi>t</mi></msub></mrow></math> is a <strong>token</strong> id. For Llama 3.1, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>V</mi><mo>&#x0003D;</mo><mn>128</mn><mrow><mo>&#x0002C;</mo></mrow><mn>256</mn></mrow></math>. If <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>d</mi><mo>&#x0003D;</mo><mn>8192</mn></mrow></math>, the input table alone has <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>128</mn><mrow><mo>&#x0002C;</mo></mrow><mn>256</mn><mo>&#x000D7;</mo><mn>8192</mn><mo>&#x02248;</mo><mn>1.05</mn><mo>&#x000D7;</mo><msup><mn>10</mn><mn>9</mn></msup></mrow></math> parameters, about 2.1 GB at 2 bytes each. That is already larger than many whole models from the Word2Vec era.</p>
+<hr />
+<h2>6. Positive points and negative points</h2>
+<p><strong>Positive.</strong></p>
+<ul>
+<li>Subwords cover rare strings without an <code>UNK</code> sink.</li>
+<li>Frequent words stay short, so sequences stay manageable.</li>
+<li>The same tokenizer can cover code, accents, and several languages if the training mix includes them.</li>
+<li>Token ids make the embedding lookup a single integer index.</li>
+</ul>
+<p><strong>Negative.</strong></p>
+<ul>
+<li>Token boundaries are not linguistic. <code>looked</code> may split even when a person sees one word.</li>
+<li>Arithmetic and spelling quirks often come from tokenization, not from “the model cannot count.”</li>
+<li>A tokenizer trained mostly on English makes other languages longer, which costs context window and compute.</li>
+<li>Changing the tokenizer means retraining or at least retokenizing; the embedding table is tied to <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>V</mi></mrow></math>.</li>
+</ul>
+<p><strong>When not to stop at words.</strong> If a project uses a modern LLM, report the tokenizer name and <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>V</mi></mrow></math>. A word-level Word2Vec baseline is still a fair classical comparison; it is not the input pipeline of the system you ship.</p>
+<hr />
+<h2>7. From static rows to contextual states</h2>
+<p>Note 1.4 stores <strong>one</strong> vector per token type. The string <code>bank</code> has one row, whether the sentence is about a river or a loan. ELMo (Peters et al., 2018) made the vector a function of the whole sentence. BERT and GPT keep that idea: the lookup is only the first layer.</p>
+<p>Week 3 teaches the mixing. This week you only need the distinction:</p>
+<ul>
+<li><strong>static embedding:</strong> type <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02192;</mo></mrow></math> vector</li>
+<li><strong>contextual state:</strong> (type, sentence) <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02192;</mo></mrow></math> vector</li>
+</ul>
+<p>A project that “uses embeddings” should say which of those two it means.</p>
+<hr />
+<h2>8. Teaching this note</h2>
+<p><strong>~12 minutes</strong>, after 1.4 or as the last board block before Lab 1. Write <code>lowest</code> three ways: word, characters, subwords. Do one BPE merge on the toy counts. Point at Llama 3.1’s <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>V</mi><mo>&#x0003D;</mo><mn>128</mn><mrow><mo>&#x0002C;</mo></mrow><mn>256</mn></mrow></math>. Karpathy’s tokenizer video is <strong>homework</strong>: watch <strong>0:00–15:00</strong> and <strong>23:50–35:00</strong> (why tokenization exists, then the BPE walkthrough). The two-hour implementation is optional.</p>
+<hr />
+<h2>9. Worked example</h2>
+<p>Encode <code>newest</code> with a tiny vocabulary that already contains <code>n</code>, <code>e</code>, <code>w</code>, <code>s</code>, <code>t</code>, <code>es</code>, <code>est</code>, <code>newest</code>.</p>
+<ol>
+<li>Start from characters: <code>n e w e s t</code>.</li>
+<li>Merge <code>e s</code> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02192;</mo></mrow></math> <code>n e w est</code> if <code>est</code> is also a token; otherwise <code>n e w es t</code>.</li>
+<li>If <code>newest</code> is in <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>V</mi></mrow></math>, the trainer’s merge list eventually emits one id.</li>
+</ol>
+<p>Count tokens, not characters, when you estimate context length. The sentence “We’d looked at the Milky Way.” is not seven tokens under a GPT-style tokenizer.</p>
+<p>Llama 3.1 70B stores about <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>70.6</mn><mo>&#x000D7;</mo><msup><mn>10</mn><mn>9</mn></msup></mrow></math> parameters. At 2 bytes each the weights file is about 141 GB. The tokenizer vocabulary is part of that count because the embedding table is <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>V</mi><mo>&#x000D7;</mo><mi>d</mi></mrow></math>.</p>
+<hr />
+<h2>10. Where students get stuck</h2>
+<ul>
+<li>Treating tokens as words, then being surprised that <code>tokenization</code> is two or three ids.</li>
+<li>Thinking the tokenizer is inside the transformer weights. It is a separate encode/decode object.</li>
+<li>Using <code>UNK</code> as if modern LLMs still did that for ordinary rare words.</li>
+<li>Calling a static Word2Vec row a “BERT embedding.”</li>
+</ul>
+<hr />
+<h2>11. Video</h2>
+<p>Homework: <a href="https://www.youtube.com/watch?v=zduSFxRajkE">Karpathy: Let’s build the GPT Tokenizer</a>.</p>
+<p>Pause at <strong>5:50</strong> (tokenization in a web UI), <strong>23:50</strong> (BPE walkthrough), and <strong>39:20</strong> (the tokenizer is a separate stage). Stop the required watch at <strong>35:00</strong> unless you are implementing minBPE.</p>
+<hr />
+<h2>12. Practice</h2>
+<ol>
+<li>
+<p>Give one failure of word tokens and one failure of character tokens.</p>
+</li>
+<li>
+<p>In the toy BPE counts in section 4, which pair would you merge first if <code>es</code> occurs 9 times and <code>st</code> occurs 9 times? What extra information do you need to break the tie?</p>
+</li>
+<li>
+<p>Llama 3.1 uses <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>V</mi><mo>&#x0003D;</mo><mn>128</mn><mrow><mo>&#x0002C;</mo></mrow><mn>256</mn></mrow></math> and <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>d</mi><mo>&#x0003D;</mo><mn>8192</mn></mrow></math>. How many parameters are in the input embedding table? At 2 bytes each, how many GB is that table?</p>
+</li>
+<li>
+<p>Why is the tokenizer trained separately from the language model?</p>
+</li>
+<li>
+<p>The word <code>bank</code> appears in “river bank” and “bank loan.” Does a static embedding table give two vectors or one? What would a contextual model do instead?</p>
+</li>
+</ol>
+                    </section>
+                </div>
+            </article>
+        </div>
+
+        <div class="page__footer">
+            <footer>
+                <div class="page__footer-copyright">&copy; 2026 Ahmad Mousavi</div>
+                <div class="page__footer-updated">Last updated: <time class="js-site-last-updated" datetime="2026-12-22T02:32:30-05:00">December 22, 2026, 2:32 AM EST</time></div>
+            </footer>
+        </div>
+
+        <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "__CF_BEACON_TOKEN__"}'></script>
+        <script src="../website-only/assets/js/site.js"></script>
+    </body>
+</html>

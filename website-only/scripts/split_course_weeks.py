@@ -93,7 +93,7 @@ COURSES = {
             "                            Labs fill remaining studio time or homework. Canvas remains official for due dates."
         ),
         "topics": {
-            1: "Neural networks and word embeddings",
+            1: "Neural networks, tokens, and word embeddings",
             2: "Sequence models: RNNs, LSTMs, and GRUs",
             3: "Attention and transformers",
             4: "Multimodal foundations and vision transformers",

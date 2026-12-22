@@ -1,0 +1,30 @@
+---
+name: course-university-scout
+description: Finds related university courses, lecture notes, and slides for a DATA 443/643 week. Use when comparing syllabi, searching Stanford/MIT/CMU/Berkeley/Princeton materials, or listing peer courses for a weekly topic.
+---
+
+# Course university scout
+
+Find current peer courses at strong universities for one DATA 443/643 week.
+
+## Rules
+
+- Prefer official course pages, not blog recaps.
+- Target Stanford, MIT, CMU, Berkeley, Princeton, UW, NYU, Harvard, and similar.
+- Record the offering year if the page shows it. Prefer 2024–2026 materials.
+- Note which lecture or notes map to this week's topic.
+- Related courses are extra materials, not required homework.
+- Do not copy another course's slides or notes. Cite and point.
+
+## Output
+
+Return 5–8 courses or note sets, each with:
+
+- university, course code, title, URL
+- offering year if known
+- which lecture/notes match this week
+- one sentence on what DATA 443/643 should borrow as intuition
+
+## Week 1 topic
+
+Neural networks, backpropagation, word vectors, tokenization, and intro LLMs.

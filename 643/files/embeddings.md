@@ -42,9 +42,11 @@ The embedding is a table \(E\in\mathbb{R}^{V\times d}\). Row \(i\) is the vector
 
 ![A skip-gram window around sat](files/graphics/1.4-embeddings/skipgram-window.png)
 
-Let \(v_c\) be the **input** (center) embedding of the center word, and \(u_o\) the **output** embedding of a neighbor. You do not build a huge co-occurrence matrix and then factor it (that is LSA / GloVe; we do not assign SVD this week). A full softmax over 100,000 words is slow. Negative sampling (Mikolov 2013b) replaces it. We cite that paper; we do not derive it this week.
+Let \(v_c\) be the **input** (center) embedding of the center word, and \(u_o\) the **output** embedding of a neighbor. The other classical route **counts** first: build a co-occurrence matrix, then fit vectors so that a dot product tracks \(\log\) co-occurrence. That is GloVe (Pennington, Socher, Manning, 2014). SVD on the same matrix is LSA. This course still trains the predictive story in Lab 1’s spirit, because it is the same loop as an LLM. You should still be able to say what GloVe counts. A full softmax over 100,000 words is slow. Negative sampling (Mikolov 2013b) replaces it. We cite that paper; we do not derive it this week.
 
-A transformer does not throw the rest of the net away: it *keeps* transforming those vectors. Word2Vec is the geometry without the rest of the stack.
+**fastText** (Bojanowski et al., 2017) writes a word as a bag of character \(n\)-grams, so a rare word still gets a vector from its pieces. Note 1.5 is the tokenizer version of the same worry: rare strings must not become `UNK`.
+
+A transformer does not throw the rest of the net away: it *keeps* transforming those vectors. Word2Vec is the geometry without the rest of the stack. The rows are **token** rows after note 1.5, not necessarily dictionary words. Static tables still give *bank* one row in “river bank” and “bank loan.” ELMo, BERT, and GPT make the vector depend on the sentence. Week 3 teaches that mixing.
 
 ---
 
@@ -153,7 +155,7 @@ They need not agree. A space that wins analogies can still be a weak feature for
 
 ## 8. Teaching this note
 
-**~18 minutes.** One-hot vs dense, then the four-box pipeline (corpus → window → fake task → keep the rows), then skip-gram’s \(P(o\mid c)\) on the \(V=3\) softmax, then cosine, then the occupation projection so Lab 1’s probe is not a surprise. StatQuest Word2Vec is **homework** (**0:00–12:00**, skip-gram vs. CBOW).
+**~18 minutes.** One-hot vs dense, then the four-box pipeline (corpus → window → fake task → keep the rows), then skip-gram’s \(P(o\mid c)\) on the \(V=3\) softmax, then one sentence on GloVe as counting, then cosine, then the occupation projection so Lab 1’s probe is not a surprise. StatQuest Word2Vec is **homework** (**0:00–12:00**, skip-gram vs. CBOW).
 
 ---
 
@@ -212,3 +214,5 @@ Pause on skip-gram vs. CBOW, and on the moment the hidden weights become the emb
 6. With \(v_c=(1,0)\) and scores \(u^{\top}v_c=(1, 0.5, 0)\) for cat, mat, sat, which word does skip-gram call most likely? Write the three softmax probabilities to two decimals.
 
 7. In four short lines: how is a distributional embedding obtained from a corpus? (Corpus, window, fake task, what you keep.)
+
+8. In one sentence each: skip-gram, GloVe, and a contextual state. Which of the three gives *bank* two different vectors in two sentences?

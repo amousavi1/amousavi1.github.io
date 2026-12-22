@@ -3,7 +3,7 @@
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <title>Week 1: Neural networks and word embeddings - DATA 443/643 - Ahmad Mousavi</title>
+        <title>Week 1: Neural networks, tokens, and word embeddings - DATA 443/643 - Ahmad Mousavi</title>
         <link rel="icon" href="../website-only/favicon.ico?v=3" sizes="any" />
         <link rel="icon" type="image/png" sizes="32x32" href="../website-only/assets/images/favicon-32.png?v=3" />
         <link rel="apple-touch-icon" href="../website-only/assets/images/apple-touch-icon.png?v=3" />
@@ -109,13 +109,13 @@
             <article class="page" itemscope itemtype="https://schema.org/LearningResource">
                 <div class="page__inner-wrap">
                     <header>
-                        <h1 id="page-title" class="page__title" itemprop="name">Week 1: Neural networks and word embeddings</h1>
+                        <h1 id="page-title" class="page__title" itemprop="name">Week 1: Neural networks, tokens, and word embeddings</h1>
                     </header>
                     <section class="page__content" itemprop="text">
                         <p class="lecture-meta">
                             <a href="data-643.html">DATA 443/643</a> &middot; Week 1
                         </p>
-                                <p class="course-group-title">Module 1 — Neural networks and word embeddings</p>
+                                <p class="course-group-title">Module 1 — Neural networks, tokens, and word embeddings</p>
                                 <p class="course-group-title">Notes</p>
                                 <ul class="course-materials">
                                     <li>
@@ -134,6 +134,10 @@
                                         <a class="course-material__title" href="data-643-embeddings.html">1.4 Word Embeddings and Semantic Geometry</a
                                         ><a class="course-material__pdf" href="files/slides/1.4-embeddings.pdf" target="_blank" rel="noopener">(slides)</a>
                                     </li>
+                                    <li>
+                                        <a class="course-material__title" href="data-643-tokenization.html">1.5 Tokens, Subwords, and BPE</a
+                                        ><a class="course-material__pdf" href="files/slides/1.5-tokenization.pdf" target="_blank" rel="noopener">(slides)</a>
+                                    </li>
                                 </ul>
                                 <p class="course-group-title">Labs</p>
                                 <ul class="course-materials">
@@ -149,7 +153,11 @@
                                         >
                                     </li>
                                     <li>
-                                        <a class="course-material__title" href="https://www.youtube.com/watch?v=ErnWZxJovaM" target="_blank" rel="noopener">MIT 6.S191 Lecture 1: perceptron through loss and gradient descent (homework, ~17:20–44:22)</a
+                                        <a class="course-material__title" href="https://www.youtube.com/watch?v=alfdI7S6wCY" target="_blank" rel="noopener">MIT 6.S191 2025 Lecture 1: Introduction to Deep Learning (~69 min, homework)</a
+                                        >
+                                    </li>
+                                    <li>
+                                        <a class="course-material__title" href="https://www.youtube.com/watch?v=ErnWZxJovaM" target="_blank" rel="noopener">MIT 6.S191: perceptron through loss and gradient descent (homework, ~17:20–44:22)</a
                                         >
                                     </li>
                                     <li>
@@ -168,6 +176,60 @@
                                         <a class="course-material__title" href="https://www.youtube.com/watch?v=viZrOnJclY0" target="_blank" rel="noopener">StatQuest: Word Embedding and Word2Vec, Clearly Explained (~16 min)</a
                                         >
                                     </li>
+                                    <li>
+                                        <a class="course-material__title" href="https://www.youtube.com/watch?v=zduSFxRajkE" target="_blank" rel="noopener">Karpathy: Let’s build the GPT Tokenizer (homework, 0:00–15:00 and 23:50–35:00)</a
+                                        >
+                                    </li>
+                                </ul>
+                                <p class="course-group-title">Most relevant papers</p>
+                                <ul class="course-materials">
+                                    <li>
+                                        <a class="course-material__title" href="https://www.jmlr.org/papers/v3/bengio03a.html" target="_blank" rel="noopener">Bengio, Ducharme, Vincent, Jauvin 2003: A Neural Probabilistic Language Model (distributed word features; recommended)</a
+                                        >
+                                    </li>
+                                    <li>
+                                        <a class="course-material__title" href="https://arxiv.org/abs/1301.3781" target="_blank" rel="noopener">Mikolov et al. 2013: Efficient estimation of word representations in vector space (skip-gram and CBOW; assigned §§1–3)</a
+                                        >
+                                    </li>
+                                    <li>
+                                        <a class="course-material__title" href="https://aclanthology.org/D14-1162/" target="_blank" rel="noopener">Pennington, Socher, Manning 2014: GloVe: Global Vectors for Word Representation (counting vs predicting; recommended)</a
+                                        >
+                                    </li>
+                                    <li>
+                                        <a class="course-material__title" href="https://arxiv.org/abs/1508.07909" target="_blank" rel="noopener">Sennrich, Haddow, Birch 2016: Neural machine translation of rare words with subword units (BPE; assigned §3.2)</a
+                                        >
+                                    </li>
+                                    <li>
+                                        <a class="course-material__title" href="https://aclanthology.org/N18-1202/" target="_blank" rel="noopener">Peters et al. 2018: Deep contextualized word representations (ELMo; cite as the bridge to Week 3)</a
+                                        >
+                                    </li>
+                                </ul>
+                                <p class="course-group-title">Related university courses</p>
+                                <ul class="course-materials">
+                                    <li>
+                                        <a class="course-material__title" href="https://web.stanford.edu/class/cs224n/slides_w26/cs224n-2026-lecture02-wordvecs.pdf" target="_blank" rel="noopener">Stanford CS224N Winter 2026, Lecture 2: Word Vectors</a
+                                        >
+                                    </li>
+                                    <li>
+                                        <a class="course-material__title" href="https://web.stanford.edu/class/cs224n/slides_w26/cs224n-2026-lecture14-guest-julie-tokenization-multilinguality.pdf" target="_blank" rel="noopener">Stanford CS224N Winter 2026: Tokenization and Multilinguality</a
+                                        >
+                                    </li>
+                                    <li>
+                                        <a class="course-material__title" href="https://cs231n.stanford.edu/" target="_blank" rel="noopener">Stanford CS231N Spring 2026: neural nets, backprop, and optimization</a
+                                        >
+                                    </li>
+                                    <li>
+                                        <a class="course-material__title" href="https://introtodeeplearning.com/2026/" target="_blank" rel="noopener">MIT 6.S191 2026: Introduction to Deep Learning, Lecture 1</a
+                                        >
+                                    </li>
+                                    <li>
+                                        <a class="course-material__title" href="https://cmu-l3.github.io/anlp-spring2025/" target="_blank" rel="noopener">CMU 11-711 Spring 2025, Lecture 2: word representation, CBOW, and BPE</a
+                                        >
+                                    </li>
+                                    <li>
+                                        <a class="course-material__title" href="https://princeton-nlp.github.io/cos484/" target="_blank" rel="noopener">Princeton COS 484: word embeddings and neural networks for NLP</a
+                                        >
+                                    </li>
                                 </ul>
                                 <p class="course-group-title">Additional readings</p>
                                 <ul class="course-materials">
@@ -184,14 +246,6 @@
                                         >
                                     </li>
                                     <li>
-                                        <a class="course-material__title" href="https://arxiv.org/abs/1301.3781" target="_blank" rel="noopener">Mikolov et al. 2013, Efficient estimation of word representations, §§1–3</a
-                                        >
-                                    </li>
-                                    <li>
-                                        <a class="course-material__title" href="https://stanford.edu/class/cs224n/" target="_blank" rel="noopener">Stanford CS224N: word vectors and neural nets (copy intuitions; skip the skip-gram Jacobian)</a
-                                        >
-                                    </li>
-                                    <li>
                                         <a class="course-material__title" href="https://cs231n.github.io/neural-networks-1/" target="_blank" rel="noopener">CS231N notes: neuron, backprop as gates, SGD</a
                                         >
                                     </li>
@@ -202,6 +256,7 @@
                                     <li>Name one way embedding geometry can encode a stereotype. What would you measure with the Lab 1 projection?</li>
                                     <li>Why can this course skip DATA 641 and 642 and still start from neurons this week?</li>
                                     <li>Goodfellow’s two-ReLU XOR vs. Lab 1’s 33-parameter MLP: what did the extra units buy you that the table already showed?</li>
+                                    <li>If lowest is two tokens and a rarer spelling is three, what did the tokenizer optimize that a word list did not?</li>
                                 </ul>
                             
                         <nav class="course-page-nav" aria-label="Page">
@@ -216,7 +271,7 @@
         <div class="page__footer">
             <footer>
                 <div class="page__footer-copyright">&copy; 2026 Ahmad Mousavi</div>
-                <div class="page__footer-updated">Last updated: <time class="js-site-last-updated" datetime="2026-12-19T17:05:00-05:00">December 19, 2026, 5:05 PM EST</time></div>
+                <div class="page__footer-updated">Last updated: <time class="js-site-last-updated" datetime="2026-12-22T02:32:30-05:00">December 22, 2026, 2:32 AM EST</time></div>
             </footer>
         </div>
 

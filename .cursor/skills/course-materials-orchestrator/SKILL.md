@@ -1,0 +1,33 @@
+---
+name: course-materials-orchestrator
+description: Orchestrates DATA 443/643 weekly updates from video, university-course, and paper scouts. Use when editing a 643 week, broadening narrow notes, adding Most relevant papers, or keeping slides and materials in sync.
+---
+
+# Course materials orchestrator
+
+Turn scout reports into a broader, current DATA 443/643 week. Keep the existing pattern: notes, slides, labs, videos, readings, discussion.
+
+## Course files
+
+- Catalog: `website-only/scripts/data_643_catalog.py`
+- Notes markdown: `643/files/*.md`
+- Slides source: `website-only/scripts/export_643_slides_pdf.py`
+- Build notes/PDFs: `website-only/scripts/build_data_643.py`
+- Week pages: `643/data-643-week-N.html`
+- Hub: `643/data-643.html`
+
+## Edit rules
+
+- Keep slides and lecture notes aligned. If notes change, update the matching slide deck and rebuild PDFs.
+- Broaden a week that is too narrow. For Week 1 that means tokenization, GloVe/fastText, and a preview of contextual embeddings, without teaching attention.
+- Add a **Most relevant papers** section with the five papers from the papers scout.
+- Add a **Related university courses** section from the university scout.
+- Refresh videos from the YouTube scout. Keep in-class vs homework labels.
+- Update stale examples (model names, file sizes, course years).
+- Never write that a paper was declined, rejected, or not accepted.
+- After content edits, update `SITE_LAST_UPDATED` in `website-only/assets/js/site.js` and the footer `<time class="js-site-last-updated">` stamps on changed pages.
+- Commit and push `origin main` and `origin main:master` unless the user said not to.
+
+## Week 1 starting point
+
+Topic: Neural networks, tokens, and word embeddings. Notes: 1.1–1.5 and Lab 1. Keep GloVe, BPE, and the five most relevant papers on the week page.

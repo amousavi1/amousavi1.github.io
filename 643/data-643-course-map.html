@@ -116,7 +116,7 @@
                             <a href="data-643.html">DATA 443/643</a> &middot; <a href="data-643-week-1.html">Week 1</a> &middot; <a href="files/course-map.pdf" target="_blank" rel="noopener">PDF</a> &middot; <a href="files/slides/1.1-course-map.pdf" target="_blank" rel="noopener">Slides</a>
                         </p>
                         <p>
-                            Four modules, one stack. Week 1 is the base; next-token NLL is the cost; the project names a layer you will change.
+                            Four modules, one stack. Week 1 is the base: tokenizer, next-token NLL, and a project that names a layer you will change.
                         </p>
 <p>These notes match the lecture slides. Use <strong>(slides)</strong> on the course hub for the deck.</p>
 <p>A yellow bar on the left is Python code. A gray bar is the output.</p>
@@ -146,9 +146,9 @@
 <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>L</mi><mo>&#x0003D;</mo><mo>&#x02212;</mo><munderover><mo>&#x02211;</mo><mrow><mi>t</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>T</mi></mrow></munderover><mi>log</mi><mi>P</mi><mo stretchy="false">&#x00028;</mo><msub><mi>w</mi><mi>t</mi></msub><mo>&#x02223;</mo><msub><mi>w</mi><mrow><mo>&#x0003C;</mo><mi>t</mi></mrow></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0002E;</mo></mrow></math>
 <p>Tiny numeric: suppose the model assigns <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mtext>mat</mtext><mo>&#x02223;</mo><mtext>the&#x000A0;cat&#x000A0;sat&#x000A0;on&#x000A0;the</mtext><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>0.70</mn></mrow></math>. The NLL of that one token is <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02212;</mo><mi>log</mi><mn>0.70</mn><mo>&#x02248;</mo><mn>0.357</mn></mrow></math>. If it had assigned <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0.10</mn></mrow></math>, the NLL would be <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02248;</mo><mn>2.30</mn></mrow></math>. That scalar is what gradient descent (note 1.3) walks downhill on, at web scale.</p>
 <p>You will not train a transformer this week. You will train the same kind of scalar on XOR and on a three-word skip-gram softmax.</p>
-<p>Those trained numbers have to live somewhere. Karpathy’s running example is Llama 2 <strong>70B</strong>. Each parameter is stored as 2 bytes (float16), so the weights file is</p>
-<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mn>70</mn><mo>&#x000D7;</mo><msup><mn>10</mn><mrow><mn>9</mn></mrow></msup><mo>&#x000D7;</mo><mn>2</mn><mtext>&#x000A0;</mtext><mtext>bytes</mtext><mo>&#x0003D;</mo><mn>1.4</mn><mo>&#x000D7;</mo><msup><mn>10</mn><mrow><mn>11</mn></mrow></msup><mtext>&#x000A0;</mtext><mtext>bytes</mtext><mo>&#x0003D;</mo><mn>140</mn><mtext>&#x000A0;</mtext><mtext>GB</mtext><mo>&#x0002E;</mo></mrow></math>
-<p>Write two columns: <strong>parameters file</strong> vs <strong>run file</strong>. Running the model needs extra memory for activations; 140 GB is only the file of numbers. In that picture an LLM is two files: the weights and a little code that reads them.</p>
+<p>Those trained numbers have to live somewhere. A current open example is Llama 3.1 <strong>70B</strong>: about <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>70.6</mn><mo>&#x000D7;</mo><msup><mn>10</mn><mrow><mn>9</mn></mrow></msup></mrow></math> parameters. Each parameter is stored as 2 bytes (bfloat16), so the weights file is about</p>
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mn>70.6</mn><mo>&#x000D7;</mo><msup><mn>10</mn><mrow><mn>9</mn></mrow></msup><mo>&#x000D7;</mo><mn>2</mn><mtext>&#x000A0;</mtext><mtext>bytes</mtext><mo>&#x02248;</mo><mn>1.41</mn><mo>&#x000D7;</mo><msup><mn>10</mn><mrow><mn>11</mn></mrow></msup><mtext>&#x000A0;</mtext><mtext>bytes</mtext><mo>&#x02248;</mo><mn>141</mn><mtext>&#x000A0;</mtext><mtext>GB</mtext><mo>&#x0002E;</mo></mrow></math>
+<p>Write two columns: <strong>parameters file</strong> vs <strong>run file</strong>. Running the model needs extra memory for activations and the KV cache; 141 GB is only the file of numbers. In that picture an LLM is two files: the weights and a little code that reads them. Before either file is useful, a <strong>tokenizer</strong> has already turned the prompt into integer ids (note 1.5).</p>
 <hr />
 <h2>4. The project names one layer</h2>
 <p>Walk a chat product down the stack you just drew: next-token pretraining (Weeks 1–3), post-training (Weeks 8–9), retrieval and tools (Week 14). Circle the one layer a student project can actually change. Then write a sentence that is a <strong>question plus a metric</strong>, not a method.</p>
@@ -165,24 +165,26 @@
 <p>Do <strong>not</strong> wait until October. After Lab 1 you should be able to name a domain (news, clinical notes, code, speech, images+captions) even if the method is still “we will fine-tune something.”</p>
 <hr />
 <h2>5. What Week 1 is for</h2>
-<p>Notes <strong>1.2–1.4</strong> and Lab 1 <em>are</em> the base of the stack in the figure. By the end of this meeting you should be able to:</p>
+<p>Notes <strong>1.2–1.5</strong> and Lab 1 <em>are</em> the base of the stack in the figure. By the end of this meeting you should be able to:</p>
 <ul>
 <li>write the forward pass of one neuron and of a small MLP, including sigmoid, ReLU, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mo>ReLU</mo><mi>&#x02032;</mi></msup></mrow></math>, and softmax</li>
 <li>take two gradient-descent steps by hand, and write one ReLU unit’s chain rule</li>
 <li>explain skip-gram’s softmax over a tiny vocabulary, and why Word2Vec keeps the lookup table</li>
+<li>contrast counting (GloVe) with predicting (skip-gram), and static rows with contextual states</li>
+<li>run one BPE merge by hand, and say why an LLM embedding table is indexed by tokens</li>
 <li>tell intrinsic evaluation of embeddings from extrinsic evaluation</li>
 <li>name one way geometry can encode bias, with the signed-projection probe from Lab 1</li>
 </ul>
-<p>This week does <strong>not</strong> include attention, LoRA, GloVe, or a history-of-NLP lecture. Those wait.</p>
+<p>This week does <strong>not</strong> include attention, LoRA, or a history-of-NLP lecture. Those wait. GloVe and tokenization do belong here: they are how a string becomes a vector.</p>
 <hr />
 <h2>6. Teaching this note</h2>
-<p><strong>~26 minutes</strong>, including a short Karpathy clip. Draw the four-module roadmap, then the stack, then the next-token product and the 140 GB file. Spend the remaining minutes turning “I want to use an LLM” into a measurable project sentence. Play <strong>0:00–8:00</strong> of Karpathy in class (two files, then next-token compression). Stop before the post-training tour.</p>
-<p>The rest of the two-hour meeting: 1.2 neuron / XOR (~16 min) → 1.3 gradient descent (~18 min) → 1.4 skip-gram and bias (~18 min) → Lab 1 start (~32 min). Remaining videos are homework, not in-class playback.</p>
+<p><strong>~22 minutes</strong>, including a short Karpathy clip. Draw the four-module roadmap, then the stack (tokenizer first), then the next-token product and the 141 GB file. Spend the remaining minutes turning “I want to use an LLM” into a measurable project sentence. Play <strong>0:00–8:00</strong> of Karpathy in class (two files, then next-token compression). Stop before the post-training tour.</p>
+<p>The rest of the two-hour meeting: 1.2 neuron / XOR (~16 min) → 1.3 gradient descent (~16 min) → 1.4 skip-gram, GloVe, and bias (~18 min) → 1.5 tokens and BPE (~12 min) → Lab 1 start (~26 min). Remaining videos are homework, not in-class playback.</p>
 <hr />
 <h2>7. Worked example</h2>
-<p>Put Llama 2 70B and a chat box on the same board.</p>
+<p>Put Llama 3.1 70B and a chat box on the same board.</p>
 <ol>
-<li>Parameters file: <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>70</mn><mo>&#x000D7;</mo><msup><mn>10</mn><mrow><mn>9</mn></mrow></msup><mo>&#x000D7;</mo><mn>2</mn></mrow></math> bytes <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x0003D;</mo><mn>140</mn></mrow></math> GB. The run file is larger.</li>
+<li>Parameters file: about <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>70.6</mn><mo>&#x000D7;</mo><msup><mn>10</mn><mrow><mn>9</mn></mrow></msup><mo>&#x000D7;</mo><mn>2</mn></mrow></math> bytes <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02248;</mo><mn>141</mn></mrow></math> GB. The run file is larger.</li>
 <li>Walk the chat box down the stack. Circle one layer a project can change.</li>
 <li>Rewrite the topic. “Use LoRA on news” becomes the better sentence in section 4.</li>
 </ol>
@@ -192,13 +194,14 @@
 <li>Treating the course as “how to prompt ChatGPT” instead of a stack you can measure.</li>
 <li>Picking a method first (“we will fine-tune”) before a question and a dataset.</li>
 <li>Assuming DATA 641/642 is required, then tuning out of Week 1.</li>
-<li>Confusing the 140 GB <strong>weights file</strong> with the extra memory needed to <strong>run</strong> the model.</li>
+<li>Confusing the 141 GB <strong>weights file</strong> with the extra memory needed to <strong>run</strong> the model.</li>
+<li>Treating the tokenizer as optional. The net never sees the raw string.</li>
 </ul>
 <hr />
 <h2>9. Video</h2>
 <p>In class: <a href="https://www.youtube.com/watch?v=zjkBMFhNj_g">Karpathy: Intro to Large Language Models</a>, <strong>0:00–8:00</strong> (two files, then next-token compression).</p>
 <p>Homework: finish <strong>0:00–20:00</strong>. Pause at <strong>0:20</strong> (an LLM is two files: weights + a little code), <strong>4:17</strong> (pretraining as next-token compression of the internet), <strong>8:58</strong> (“dreams” / fluent but ungrounded text), and <strong>14:14</strong> (fine-tuning into an assistant). Stop at the <strong>17:52</strong> summary. The rest of the hour is optional.</p>
-<p>Also after class, not in the meeting: <a href="https://www.youtube.com/watch?v=ErnWZxJovaM">Intro to deep learning: perceptron through gradient descent</a> from the perceptron (~17:20) through loss and gradient descent (~44:22). That is the homework-video twin of notes 1.2–1.3.</p>
+<p>Also after class, not in the meeting: <a href="https://www.youtube.com/watch?v=alfdI7S6wCY">MIT 6.S191 2025 Lecture 1</a> (foundations of deep learning, ~69 min). The older 6.S191 cut from perceptron through gradient descent remains a shorter twin of notes 1.2–1.3: <a href="https://www.youtube.com/watch?v=ErnWZxJovaM">ErnWZxJovaM</a>, ~17:20–44:22.</p>
 <hr />
 <h2>10. Sources</h2>
 <p>Karpathy’s intro talk is this note’s video. For the rest of Week 1, read rather than skim-cite:</p>
@@ -207,9 +210,10 @@
 <li>Nielsen, <em>Neural Networks and Deep Learning</em>, Chapter 1 on gradient descent (stop before the long MNIST writeup): <a href="http://neuralnetworksanddeeplearning.com/chap1.html">neuralnetworksanddeeplearning.com/chap1.html</a></li>
 <li>Jurafsky &amp; Martin, <em>Speech and Language Processing</em> (draft of 19 August 2026), <strong>Chapter 5 Embeddings</strong>: <a href="https://web.stanford.edu/~jurafsky/slp3/5.pdf">web.stanford.edu/~jurafsky/slp3/5.pdf</a>. The live draft moved vector semantics here; do not follow an older “Chapter 6 = embeddings” label.</li>
 <li>Mikolov et al. (2013a), <em>Efficient estimation of word representations</em>, §§1–3: <a href="https://arxiv.org/abs/1301.3781">arXiv:1301.3781</a></li>
+<li>Sennrich, Haddow, Birch (2016), <em>Neural machine translation of rare words with subword units</em>, §3.2 BPE: <a href="https://arxiv.org/abs/1508.07909">arXiv:1508.07909</a></li>
 </ul>
-<p>Cite, do not assign: Rumelhart, Hinton, Williams (1986) on backpropagation; Mikolov et al. (2013b) on negative sampling.</p>
-<p>Related university courses appear once on the title slide and under <strong>Extra materials</strong> on the hub. They are not homework.</p>
+<p>The week page lists the five <strong>most relevant papers</strong>. Cite, do not assign in full: Rumelhart, Hinton, Williams (1986) on backpropagation; Mikolov et al. (2013b) on negative sampling; Peters et al. (2018) on ELMo.</p>
+<p>Related university courses appear on the Week 1 page. They are not homework.</p>
 <hr />
 <h2>11. Practice</h2>
 <ol>
@@ -223,7 +227,7 @@
 <p>Write one sentence that could be a project question (not a method). Example: “Can retrieval cut hallucination on AU policy PDFs?” is a question. “Use LoRA” is not.</p>
 </li>
 <li>
-<p>Llama 2 70B stores each parameter as 2 bytes. Compute the weights-file size in GB. If you instead stored the same 70 billion parameters as 1-byte integers, what would the file size be?</p>
+<p>Llama 3.1 70B stores about <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>70.6</mn><mo>&#x000D7;</mo><msup><mn>10</mn><mrow><mn>9</mn></mrow></msup></mrow></math> parameters as 2 bytes each. Compute the weights-file size in GB. If you instead stored the same parameters as 1-byte integers, what would the file size be?</p>
 </li>
 <li>
 <p>A model assigns <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mtext>cat</mtext><mo>&#x02223;</mo><mtext>the</mtext><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>0.40</mn></mrow></math> and <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mtext>sat</mtext><mo>&#x02223;</mo><mtext>the&#x000A0;cat</mtext><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>0.25</mn></mrow></math>. What is the NLL of the two-token continuation “cat sat”? (Natural log is fine; leave it as <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02212;</mo><mi>log</mi><mn>0.40</mn><mo>&#x02212;</mo><mi>log</mi><mn>0.25</mn></mrow></math>.)</p>
@@ -237,7 +241,7 @@
         <div class="page__footer">
             <footer>
                 <div class="page__footer-copyright">&copy; 2026 Ahmad Mousavi</div>
-                <div class="page__footer-updated">Last updated: <time class="js-site-last-updated" datetime="2026-12-19T17:05:00-05:00">December 19, 2026, 5:05 PM EST</time></div>
+                <div class="page__footer-updated">Last updated: <time class="js-site-last-updated" datetime="2026-12-22T02:32:30-05:00">December 22, 2026, 2:32 AM EST</time></div>
             </footer>
         </div>
 

@@ -36,7 +36,9 @@ Stack as many linear layers as you want: you still have a linear classifier. The
 
 A single linear unit cannot separate XOR: the positive class is not on one side of a line. Two hidden units, then a linear output, can fold the space so the classes become linearly separable. That is the whole argument for depth, in miniature. Language models stack many such nonlinear maps (and, from Week 3, attention) so that “cat sat on the mat” and “the mat sat on the cat” do not look like the same vector.
 
-GELU is a smooth cousin of ReLU; you will see it in transformer MLPs. You do not need its formula today. You do need: **no bend \(\Rightarrow\) no extra function class**.
+The input \(\boldsymbol{x}\) is not a raw character. After note 1.5, \(\boldsymbol{x}\) is a token embedding: one row of a \(V\times d\) table. This note is still the map that sits on that row.
+
+GELU is a smooth cousin of ReLU; you will see it in transformer MLPs. A common writing is \(\operatorname{GELU}(z)=z\,\Phi(z)\), with \(\Phi\) the standard normal CDF. You do not need to evaluate \(\Phi\) today. You do need: **no bend \(\Rightarrow\) no extra function class**.
 
 ---
 

@@ -51,13 +51,13 @@ Tiny numeric: suppose the model assigns \(P(\text{mat}\mid \text{the cat sat on 
 
 You will not train a transformer this week. You will train the same kind of scalar on XOR and on a three-word skip-gram softmax.
 
-Those trained numbers have to live somewhere. Karpathy’s running example is Llama 2 **70B**. Each parameter is stored as 2 bytes (float16), so the weights file is
+Those trained numbers have to live somewhere. A current open example is Llama 3.1 **70B**: about \(70.6\times 10^{9}\) parameters. Each parameter is stored as 2 bytes (bfloat16), so the weights file is about
 
 \[
-70 \times 10^{9} \times 2~\text{bytes} = 1.4 \times 10^{11}~\text{bytes} = 140~\text{GB}.
+70.6 \times 10^{9} \times 2~\text{bytes} \approx 1.41 \times 10^{11}~\text{bytes} \approx 141~\text{GB}.
 \]
 
-Write two columns: **parameters file** vs **run file**. Running the model needs extra memory for activations; 140 GB is only the file of numbers. In that picture an LLM is two files: the weights and a little code that reads them.
+Write two columns: **parameters file** vs **run file**. Running the model needs extra memory for activations and the KV cache; 141 GB is only the file of numbers. In that picture an LLM is two files: the weights and a little code that reads them. Before either file is useful, a **tokenizer** has already turned the prompt into integer ids (note 1.5).
 
 ---
 
@@ -83,31 +83,33 @@ Do **not** wait until October. After Lab 1 you should be able to name a domain (
 
 ## 5. What Week 1 is for
 
-Notes **1.2–1.4** and Lab 1 *are* the base of the stack in the figure. By the end of this meeting you should be able to:
+Notes **1.2–1.5** and Lab 1 *are* the base of the stack in the figure. By the end of this meeting you should be able to:
 
 - write the forward pass of one neuron and of a small MLP, including sigmoid, ReLU, \(\operatorname{ReLU}'\), and softmax
 - take two gradient-descent steps by hand, and write one ReLU unit’s chain rule
 - explain skip-gram’s softmax over a tiny vocabulary, and why Word2Vec keeps the lookup table
+- contrast counting (GloVe) with predicting (skip-gram), and static rows with contextual states
+- run one BPE merge by hand, and say why an LLM embedding table is indexed by tokens
 - tell intrinsic evaluation of embeddings from extrinsic evaluation
 - name one way geometry can encode bias, with the signed-projection probe from Lab 1
 
-This week does **not** include attention, LoRA, GloVe, or a history-of-NLP lecture. Those wait.
+This week does **not** include attention, LoRA, or a history-of-NLP lecture. Those wait. GloVe and tokenization do belong here: they are how a string becomes a vector.
 
 ---
 
 ## 6. Teaching this note
 
-**~26 minutes**, including a short Karpathy clip. Draw the four-module roadmap, then the stack, then the next-token product and the 140 GB file. Spend the remaining minutes turning “I want to use an LLM” into a measurable project sentence. Play **0:00–8:00** of Karpathy in class (two files, then next-token compression). Stop before the post-training tour.
+**~22 minutes**, including a short Karpathy clip. Draw the four-module roadmap, then the stack (tokenizer first), then the next-token product and the 141 GB file. Spend the remaining minutes turning “I want to use an LLM” into a measurable project sentence. Play **0:00–8:00** of Karpathy in class (two files, then next-token compression). Stop before the post-training tour.
 
-The rest of the two-hour meeting: 1.2 neuron / XOR (~16 min) → 1.3 gradient descent (~18 min) → 1.4 skip-gram and bias (~18 min) → Lab 1 start (~32 min). Remaining videos are homework, not in-class playback.
+The rest of the two-hour meeting: 1.2 neuron / XOR (~16 min) → 1.3 gradient descent (~16 min) → 1.4 skip-gram, GloVe, and bias (~18 min) → 1.5 tokens and BPE (~12 min) → Lab 1 start (~26 min). Remaining videos are homework, not in-class playback.
 
 ---
 
 ## 7. Worked example
 
-Put Llama 2 70B and a chat box on the same board.
+Put Llama 3.1 70B and a chat box on the same board.
 
-1. Parameters file: \(70\times 10^{9}\times 2\) bytes \(=140\) GB. The run file is larger.
+1. Parameters file: about \(70.6\times 10^{9}\times 2\) bytes \(\approx 141\) GB. The run file is larger.
 2. Walk the chat box down the stack. Circle one layer a project can change.
 3. Rewrite the topic. “Use LoRA on news” becomes the better sentence in section 4.
 
@@ -118,7 +120,8 @@ Put Llama 2 70B and a chat box on the same board.
 - Treating the course as “how to prompt ChatGPT” instead of a stack you can measure.
 - Picking a method first (“we will fine-tune”) before a question and a dataset.
 - Assuming DATA 641/642 is required, then tuning out of Week 1.
-- Confusing the 140 GB **weights file** with the extra memory needed to **run** the model.
+- Confusing the 141 GB **weights file** with the extra memory needed to **run** the model.
+- Treating the tokenizer as optional. The net never sees the raw string.
 
 ---
 
@@ -128,7 +131,7 @@ In class: [Karpathy: Intro to Large Language Models](https://www.youtube.com/wat
 
 Homework: finish **0:00–20:00**. Pause at **0:20** (an LLM is two files: weights + a little code), **4:17** (pretraining as next-token compression of the internet), **8:58** (“dreams” / fluent but ungrounded text), and **14:14** (fine-tuning into an assistant). Stop at the **17:52** summary. The rest of the hour is optional.
 
-Also after class, not in the meeting: [Intro to deep learning: perceptron through gradient descent](https://www.youtube.com/watch?v=ErnWZxJovaM) from the perceptron (~17:20) through loss and gradient descent (~44:22). That is the homework-video twin of notes 1.2–1.3.
+Also after class, not in the meeting: [MIT 6.S191 2025 Lecture 1](https://www.youtube.com/watch?v=alfdI7S6wCY) (foundations of deep learning, ~69 min). The older 6.S191 cut from perceptron through gradient descent remains a shorter twin of notes 1.2–1.3: [ErnWZxJovaM](https://www.youtube.com/watch?v=ErnWZxJovaM), ~17:20–44:22.
 
 ---
 
@@ -140,10 +143,11 @@ Karpathy’s intro talk is this note’s video. For the rest of Week 1, read rat
 - Nielsen, *Neural Networks and Deep Learning*, Chapter 1 on gradient descent (stop before the long MNIST writeup): [neuralnetworksanddeeplearning.com/chap1.html](http://neuralnetworksanddeeplearning.com/chap1.html)
 - Jurafsky & Martin, *Speech and Language Processing* (draft of 19 August 2026), **Chapter 5 Embeddings**: [web.stanford.edu/~jurafsky/slp3/5.pdf](https://web.stanford.edu/~jurafsky/slp3/5.pdf). The live draft moved vector semantics here; do not follow an older “Chapter 6 = embeddings” label.
 - Mikolov et al. (2013a), *Efficient estimation of word representations*, §§1–3: [arXiv:1301.3781](https://arxiv.org/abs/1301.3781)
+- Sennrich, Haddow, Birch (2016), *Neural machine translation of rare words with subword units*, §3.2 BPE: [arXiv:1508.07909](https://arxiv.org/abs/1508.07909)
 
-Cite, do not assign: Rumelhart, Hinton, Williams (1986) on backpropagation; Mikolov et al. (2013b) on negative sampling.
+The week page lists the five **most relevant papers**. Cite, do not assign in full: Rumelhart, Hinton, Williams (1986) on backpropagation; Mikolov et al. (2013b) on negative sampling; Peters et al. (2018) on ELMo.
 
-Related university courses appear once on the title slide and under **Extra materials** on the hub. They are not homework.
+Related university courses appear on the Week 1 page. They are not homework.
 
 ---
 
@@ -155,6 +159,6 @@ Related university courses appear once on the title slide and under **Extra mate
 
 3. Write one sentence that could be a project question (not a method). Example: “Can retrieval cut hallucination on AU policy PDFs?” is a question. “Use LoRA” is not.
 
-4. Llama 2 70B stores each parameter as 2 bytes. Compute the weights-file size in GB. If you instead stored the same 70 billion parameters as 1-byte integers, what would the file size be?
+4. Llama 3.1 70B stores about \(70.6\times 10^{9}\) parameters as 2 bytes each. Compute the weights-file size in GB. If you instead stored the same parameters as 1-byte integers, what would the file size be?
 
 5. A model assigns \(P(\text{cat}\mid \text{the})=0.40\) and \(P(\text{sat}\mid \text{the cat})=0.25\). What is the NLL of the two-token continuation “cat sat”? (Natural log is fine; leave it as \(-\log 0.40-\log 0.25\).)

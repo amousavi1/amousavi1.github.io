@@ -116,7 +116,7 @@
                             <a href="data-643.html">DATA 443/643</a> &middot; <a href="data-643-week-1.html">Week 1</a> &middot; <a href="files/embeddings.pdf" target="_blank" rel="noopener">PDF</a> &middot; <a href="files/slides/1.4-embeddings.pdf" target="_blank" rel="noopener">Slides</a>
                         </p>
                         <p>
-                            Dense vectors from a corpus window, skip-gram softmax, analogies, and a signed-projection bias probe.
+                            Dense vectors from a corpus window, skip-gram softmax, GloVe as counting, analogies, and a signed-projection bias probe.
                         </p>
 <p>These notes match the lecture slides. Use <strong>(slides)</strong> on the course hub for the deck.</p>
 <p>A language model does not read characters as characters. It reads <strong>vectors</strong>. This week those vectors are word embeddings. From Week 3 they are token embeddings inside a transformer. The geometry is the same idea. By the end you should be able to write skip-gram’s softmax, compute a cosine, and run Lab 1’s occupation probe.</p>
@@ -139,8 +139,9 @@
 <p>The embedding is a table <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>E</mi><mo>&#x02208;</mo><msup><mi>&#x0211D;</mi><mrow><mi>V</mi><mo>&#x000D7;</mo><mi>d</mi></mrow></msup></mrow></math>. Row <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>i</mi></mrow></math> is the vector for token <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>i</mi></mrow></math>. Input is a token id. <code>nn.Embedding(V, d)</code> is a lookup: row <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>c</mi></mrow></math> of that matrix. A one-hot times the matrix is the same map.</p>
 <p><strong>Word2Vec</strong> trains a small two-layer net on a fake task. <strong>Skip-gram:</strong> from the center word, predict each neighbor in a window. <strong>CBOW:</strong> from the neighbors, predict the center. After training, <strong>keep the center rows</strong>. Those rows are the embeddings. Throw away the softmax classifier (<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>U</mi></mrow></math>).</p>
 <p><img alt="A skip-gram window around sat" src="files/graphics/1.4-embeddings/skipgram-window.png" /></p>
-<p>Let <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>v</mi><mi>c</mi></msub></mrow></math> be the <strong>input</strong> (center) embedding of the center word, and <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>u</mi><mi>o</mi></msub></mrow></math> the <strong>output</strong> embedding of a neighbor. You do not build a huge co-occurrence matrix and then factor it (that is LSA / GloVe; we do not assign SVD this week). A full softmax over 100,000 words is slow. Negative sampling (Mikolov 2013b) replaces it. We cite that paper; we do not derive it this week.</p>
-<p>A transformer does not throw the rest of the net away: it <em>keeps</em> transforming those vectors. Word2Vec is the geometry without the rest of the stack.</p>
+<p>Let <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>v</mi><mi>c</mi></msub></mrow></math> be the <strong>input</strong> (center) embedding of the center word, and <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>u</mi><mi>o</mi></msub></mrow></math> the <strong>output</strong> embedding of a neighbor. The other classical route <strong>counts</strong> first: build a co-occurrence matrix, then fit vectors so that a dot product tracks <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>log</mi></mrow></math> co-occurrence. That is GloVe (Pennington, Socher, Manning, 2014). SVD on the same matrix is LSA. This course still trains the predictive story in Lab 1’s spirit, because it is the same loop as an LLM. You should still be able to say what GloVe counts. A full softmax over 100,000 words is slow. Negative sampling (Mikolov 2013b) replaces it. We cite that paper; we do not derive it this week.</p>
+<p><strong>fastText</strong> (Bojanowski et al., 2017) writes a word as a bag of character <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math>-grams, so a rare word still gets a vector from its pieces. Note 1.5 is the tokenizer version of the same worry: rare strings must not become <code>UNK</code>.</p>
+<p>A transformer does not throw the rest of the net away: it <em>keeps</em> transforming those vectors. Word2Vec is the geometry without the rest of the stack. The rows are <strong>token</strong> rows after note 1.5, not necessarily dictionary words. Static tables still give <em>bank</em> one row in “river bank” and “bank loan.” ELMo, BERT, and GPT make the vector depend on the sentence. Week 3 teaches that mixing.</p>
 <hr />
 <h2>4. How it works, step by step</h2>
 <p>How a distributional embedding is obtained from a corpus:</p>
@@ -199,7 +200,7 @@
 <p>They need not agree. A space that wins analogies can still be a weak feature for your classifier. For a project, extrinsic is the number that matters. Intrinsic is how you debug.</p>
 <hr />
 <h2>8. Teaching this note</h2>
-<p><strong>~18 minutes.</strong> One-hot vs dense, then the four-box pipeline (corpus → window → fake task → keep the rows), then skip-gram’s <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>o</mi><mo>&#x02223;</mo><mi>c</mi><mo stretchy="false">&#x00029;</mo></mrow></math> on the <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>V</mi><mo>&#x0003D;</mo><mn>3</mn></mrow></math> softmax, then cosine, then the occupation projection so Lab 1’s probe is not a surprise. StatQuest Word2Vec is <strong>homework</strong> (<strong>0:00–12:00</strong>, skip-gram vs. CBOW).</p>
+<p><strong>~18 minutes.</strong> One-hot vs dense, then the four-box pipeline (corpus → window → fake task → keep the rows), then skip-gram’s <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>o</mi><mo>&#x02223;</mo><mi>c</mi><mo stretchy="false">&#x00029;</mo></mrow></math> on the <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>V</mi><mo>&#x0003D;</mo><mn>3</mn></mrow></math> softmax, then one sentence on GloVe as counting, then cosine, then the occupation projection so Lab 1’s probe is not a surprise. StatQuest Word2Vec is <strong>homework</strong> (<strong>0:00–12:00</strong>, skip-gram vs. CBOW).</p>
 <hr />
 <h2>9. Worked example</h2>
 <p>Three 2-D vectors:</p>
@@ -244,6 +245,9 @@
 <li>
 <p>In four short lines: how is a distributional embedding obtained from a corpus? (Corpus, window, fake task, what you keep.)</p>
 </li>
+<li>
+<p>In one sentence each: skip-gram, GloVe, and a contextual state. Which of the three gives <em>bank</em> two different vectors in two sentences?</p>
+</li>
 </ol>
                     </section>
                 </div>
@@ -253,7 +257,7 @@
         <div class="page__footer">
             <footer>
                 <div class="page__footer-copyright">&copy; 2026 Ahmad Mousavi</div>
-                <div class="page__footer-updated">Last updated: <time class="js-site-last-updated" datetime="2026-12-19T17:05:00-05:00">December 19, 2026, 5:05 PM EST</time></div>
+                <div class="page__footer-updated">Last updated: <time class="js-site-last-updated" datetime="2026-12-22T02:32:30-05:00">December 22, 2026, 2:32 AM EST</time></div>
             </footer>
         </div>
 

@@ -1,7 +1,7 @@
 (() => {
   // Single source of truth for the site-wide "Last updated" footer stamp.
   // Bump this ISO datetime whenever website content is changed.
-  const SITE_LAST_UPDATED = '2026-12-19T17:05:00-05:00';
+  const SITE_LAST_UPDATED = '2026-12-22T02:32:30-05:00';
 
   function formatSiteLastUpdated(isoDateTime) {
     const date = new Date(isoDateTime);
@@ -422,7 +422,7 @@
       { n: 15, title: 'GANs' },
     ],
     643: [
-      { n: 1, title: 'Neural networks and word embeddings' },
+      { n: 1, title: 'Neural networks, tokens, and word embeddings' },
       { n: 2, title: 'Sequence models: RNNs, LSTMs, and GRUs' },
       { n: 3, title: 'Attention and transformers' },
       { n: 4, title: 'Multimodal foundations and vision transformers' },

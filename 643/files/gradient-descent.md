@@ -91,7 +91,7 @@ L=\max(z,0)-z\,y+\log(1+e^{-\lvert z\rvert}),
 
 which is numerically stable BCE. The extra line you need: **pass \(z\), never `sigmoid(z)`, into that loss.** If you sigmoid first, you squash twice.
 
-SGD uses a minibatch, not the full dataset. That is how you train on Wikipedia-scale text. We do not need Adam’s derivation this week.
+SGD uses a minibatch, not the full dataset. That is how you train on Wikipedia-scale text. Current LLM training usually calls **AdamW**: the same four-step loop, with a per-coordinate step size and decoupled weight decay. We do not derive Adam this week. Lab 1 can stay on plain SGD so the update you wrote by hand is the update the code takes.
 
 ---
 

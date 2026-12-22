@@ -5,7 +5,7 @@ NOTES = [
         "slug": "course-map",
         "week": 1,
         "title": "1.1 Course Map and the Semester Project",
-        "lead": "Four modules, one stack. Week 1 is the base; next-token NLL is the cost; the project names a layer you will change.",
+        "lead": "Four modules, one stack. Week 1 is the base: tokenizer, next-token NLL, and a project that names a layer you will change.",
         "slide": "1.1-course-map",
     },
     {
@@ -26,14 +26,21 @@ NOTES = [
         "slug": "embeddings",
         "week": 1,
         "title": "1.4 Word Embeddings and Semantic Geometry",
-        "lead": "Dense vectors from a corpus window, skip-gram softmax, analogies, and a signed-projection bias probe.",
+        "lead": "Dense vectors from a corpus window, skip-gram softmax, GloVe as counting, analogies, and a signed-projection bias probe.",
         "slide": "1.4-embeddings",
+    },
+    {
+        "slug": "tokenization",
+        "week": 1,
+        "title": "1.5 Tokens, Subwords, and BPE",
+        "lead": "A model reads token ids. Word, character, and BPE cuts; one merge by hand; a V by d table over tokens.",
+        "slide": "1.5-tokenization",
     },
     {
         "slug": "lab-1-xor-embeddings",
         "week": 1,
         "title": "Lab 1: XOR, Autograd, and a Tiny Embedding Space",
-        "lead": "PyTorch tensors, a two-layer net on XOR, then cosine and a bias probe on constructed 2-D vectors.",
+        "lead": "PyTorch tensors, a two-layer net on XOR, cosine and a bias probe, then a tokenizer count.",
     },
     {
         "slug": "project-overview",
@@ -428,6 +435,10 @@ VIDEOS = {
         "StatQuest: Word Embedding and Word2Vec, Clearly Explained (~16 min)",
         "https://www.youtube.com/watch?v=viZrOnJclY0",
     ),
+    "tokenization": (
+        "Karpathy: Let's build the GPT Tokenizer (homework, 0:00–15:00 and 23:50–35:00)",
+        "https://www.youtube.com/watch?v=zduSFxRajkE",
+    ),
     "sequence-rnns": (
         "StatQuest: Recurrent Neural Networks, Clearly Explained (~21 min)",
         "https://www.youtube.com/watch?v=AsNTP8Kwu80",
@@ -596,8 +607,8 @@ VIDEOS = {
 
 VIDEO_EXTRA = {
     "course-map": (
-        "MIT 6.S191 Lecture 1: perceptron through loss and gradient descent (homework, ~17:20–44:22)",
-        "https://www.youtube.com/watch?v=ErnWZxJovaM",
+        "MIT 6.S191 2025 Lecture 1: Introduction to Deep Learning (~69 min, homework)",
+        "https://www.youtube.com/watch?v=alfdI7S6wCY",
     ),
     "gpt-bert": (
         "CodeEmporium: BERT Neural Network — EXPLAINED!",
@@ -615,15 +626,15 @@ VIDEO_EXTRA = {
 
 WEEKS = {
     1: {
-        "label": "Module 1 — Neural networks and word embeddings",
-        "lectures": ["course-map", "neurons-activations", "gradient-descent", "embeddings"],
+        "label": "Module 1 — Neural networks, tokens, and word embeddings",
+        "lectures": ["course-map", "neurons-activations", "gradient-descent", "embeddings", "tokenization"],
         "labs": [("lab-1-xor-embeddings", False)],
         "readings": [
             ("Goodfellow, Bengio, Courville: Deep feedforward networks, Ch. 6 opening and §6.1 XOR", "https://www.deeplearningbook.org/contents/mlp.html"),
             ("Nielsen, Neural Networks and Deep Learning, Ch. 1 (gradient descent; stop before long MNIST)", "http://neuralnetworksanddeeplearning.com/chap1.html"),
             ("Jurafsky & Martin, Speech and Language Processing, Ch. 5 Embeddings (draft of 19 Aug 2026)", "https://web.stanford.edu/~jurafsky/slp3/5.pdf"),
-            ("Mikolov et al. 2013, Efficient estimation of word representations, §§1–3", "https://arxiv.org/abs/1301.3781"),
-            ("Stanford CS224N: word vectors and neural nets (copy intuitions; skip the skip-gram Jacobian)", "https://stanford.edu/class/cs224n/"),
+            ("Stanford CS224N W26 L2: word vectors (copy intuitions; skip the skip-gram Jacobian)", "https://web.stanford.edu/class/cs224n/slides_w26/cs224n-2026-lecture02-wordvecs.pdf"),
+            ("Stanford CS224N W26 tokenization lecture (BPE, WordPiece, Unigram)", "https://web.stanford.edu/class/cs224n/slides_w26/cs224n-2026-lecture14-guest-julie-tokenization-multilinguality.pdf"),
             ("CS231N notes: neuron, backprop as gates, SGD", "https://cs231n.github.io/neural-networks-1/"),
         ],
         "discussion": [
@@ -631,6 +642,7 @@ WEEKS = {
             "Name one way embedding geometry can encode a stereotype. What would you measure with the Lab 1 projection?",
             "Why can this course skip DATA 641 and 642 and still start from neurons this week?",
             "Goodfellow’s two-ReLU XOR vs. Lab 1’s 33-parameter MLP: what did the extra units buy you that the table already showed?",
+            "If lowest is two tokens and lowestly is three, what did the tokenizer optimize that a word list did not?",
         ],
     },
     2: {
