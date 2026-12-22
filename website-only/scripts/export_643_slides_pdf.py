@@ -1090,7 +1090,7 @@ DECKS = [
                 "title": "Lecture plan",
                 "agenda": [
                     ("1", "The seq2seq bottleneck"),
-                    ("2", "Bahdanau rereads; Vaswani drops the loop"),
+                    ("2", "Bahdanau rereads; Luong dots; Vaswani drops the loop"),
                     ("3", "Path length 1 is not cost 1"),
                     ("4", "Why a GPU likes attention"),
                 ],
@@ -1122,7 +1122,7 @@ DECKS = [
                 "left_title": "Bahdanau 2015",
                 "left": "Attention on an RNN. Queries from the decoder; keys from the encoder.",
                 "right_title": "Vaswani 2017",
-                "right": "Attention instead of an RNN. Self-attention: Q, K, V from the same sequence.",
+                "right": "Attention instead of an RNN. Luong dots, then Vaswani scaled self-attention: Q, K, V from the same sequence.",
             },
             {
                 "layout": "split",
@@ -1164,7 +1164,7 @@ DECKS = [
                 "title": "Self-Attention (Q, K, V)",
                 "subtitle": "DATA 443/643  ·  Week 3, note 3.2",
                 "meta": "Week 3  ·  American University  ·  Ahmad Mousavi",
-                "credit": "Ideas from CMU 11-711 (scaled dots, multi-head, causal mask). Original slides; that course is not copied.",
+                "credit": "Ideas from CMU 11-711 Spring 2026 (scaled dots, multi-head, causal mask). Original slides; that course is not copied.",
             },
             {
                 "layout": "agenda",

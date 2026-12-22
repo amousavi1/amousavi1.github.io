@@ -12,7 +12,7 @@ A seq2seq RNN encodes the source into **one** vector, then the decoder must gene
 
 ![One vector versus rereading the source](files/graphics/3.1-attention-need/bottleneck.png)
 
-Bahdanau et al. (2015) added that reread **on top of** an RNN. Queries come from the decoder; keys and values come from the encoder. Vaswani et al. (2017) dropped the recurrence: **self-attention** is the layer, and every token in the **same** sequence plays all three roles.
+Bahdanau et al. (2015) added that reread **on top of** an RNN. Queries come from the decoder; keys and values come from the encoder. Luong et al. (2015) replaced the additive score with a dot product; Vaswani et al. (2017) then scaled that dot by \(\sqrt{d_k}\). Vaswani dropped the recurrence: **self-attention** is the layer, and every token in the **same** sequence plays all three roles.
 
 Draw *The cat … it* with 40 dots. RNN: 39 arrows in a line. Attention: one arrow from *it* to *cat*, plus arrows to everyone else, with **weights**. Note 3.2 turns those weights into softmax.
 
@@ -103,7 +103,7 @@ RNN versus attention, in one line: path length from token 1 to \(T\) is \(T\) ve
 
 ## 7. Teaching this note
 
-**~16 minutes.** Bottleneck picture, Bahdanau vs self-attention in one sentence, then the path-length table and the \(T=4\) vs \(T=4096\) arithmetic. Play **0:00–12:00** of 3Blue1Brown’s GPT visual intro (next-token prediction and the first all-to-all cartoon). Do **not** derive QKV here; that is note 3.2.
+**~16 minutes.** Bottleneck picture, Bahdanau vs Luong vs self-attention in one sentence, then the path-length table and the \(T=4\) vs \(T=4096\) arithmetic. Play **0:00–6:36** of 3Blue1Brown’s transformer intro (next-token prediction and the first all-to-all cartoon). If the room still has time, play StatQuest attention **3:14–14:22** (Bahdanau reread on an RNN). Do **not** derive QKV here; that is note 3.2.
 
 ---
 
@@ -125,15 +125,16 @@ If each RNN Jacobian factor is \(0.9\), the product over 39 steps is \(0.9^{39}\
 
 - Hearing “path length 1” and thinking attention is \(O(1)\) compute (it is \(O(T^{2})\)).
 - Mixing Bahdanau (attention **on** an RNN) with Vaswani (attention **instead of** an RNN).
+- Treating Luong’s dot-product score as already the full transformer. Luong still sits on an RNN; Vaswani scales the dot and drops the recurrence.
 - Believing the RNN state “contains the whole sentence” in a lossless way.
 
 ---
 
 ## 10. Video
 
-Watch [3Blue1Brown: But what is a GPT? Visual intro to transformers](https://www.youtube.com/watch?v=wjZofJX0v4M).
+Watch [3Blue1Brown: Transformers, the tech behind LLMs](https://www.youtube.com/watch?v=wjZofJX0v4M). Play **0:00–6:36**. Pause when next-token prediction is a stack of vectors, and at the first all-to-all attention cartoon. After **6:36** the video reviews embeddings and softmax from Week 1.
 
-Pause when next-token prediction is a stack of vectors, and at the first all-to-all attention cartoon. Stop before the full QKV derivation if you are teaching 3.2 next.
+Also [StatQuest: Attention for Neural Networks, Clearly Explained](https://www.youtube.com/watch?v=PSs6nxngL6k). Play **3:14–14:22**. This is Bahdanau/Luong attention **on** an encoder–decoder, not self-attention.
 
 ---
 
@@ -149,6 +150,6 @@ Pause when next-token prediction is a stack of vectors, and at the first all-to-
 
 5. An RNN of length \(T=50\) has path length \(49\) from token 1 to token 50. Write the attention path length. If each RNN Jacobian factor is \(0.9\), bound the RNN product \(0.9^{49}\) vs attention’s single hop of \(1\).
 
-6. Bahdanau versus Vaswani, in one sentence each: where do the queries come from?
+6. Bahdanau versus Luong versus Vaswani, in one sentence each: additive score, dot-product score, or scaled self-attention?
 
 7. Caching keys and values at decode time makes each new token cheaper. Does that change the **training** cost of a full attention map? Why or why not?

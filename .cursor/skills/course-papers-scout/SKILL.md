@@ -27,3 +27,7 @@ Neural nets, backprop, neural language models, word embeddings, subword tokeniza
 ## Week 2 topic
 
 RNNs, BPTT, vanishing and exploding gradients, LSTMs, GRUs, encoder-decoder seq2seq. Do not pick attention papers as the Week 2 five.
+
+## Week 3 topic
+
+Attention, transformers, GPT, and BERT. Do not pick ViT or CLIP papers as the Week 3 five.

@@ -125,7 +125,7 @@
 <p><strong>Attention</strong> is a path of length one between any two positions. Instead of squeezing a sentence into one RNN hidden state, each output position <strong>looks at</strong> all encoder states with a weighted sum.</p>
 <p>A seq2seq RNN encodes the source into <strong>one</strong> vector, then the decoder must generate from that vector. Long source, same-size bottle. Attention is a <strong>direct connection</strong> from the decoder to the encoder states, so the model can reread instead of remember.</p>
 <p><img alt="One vector versus rereading the source" src="files/graphics/3.1-attention-need/bottleneck.png" /></p>
-<p>Bahdanau et al. (2015) added that reread <strong>on top of</strong> an RNN. Queries come from the decoder; keys and values come from the encoder. Vaswani et al. (2017) dropped the recurrence: <strong>self-attention</strong> is the layer, and every token in the <strong>same</strong> sequence plays all three roles.</p>
+<p>Bahdanau et al. (2015) added that reread <strong>on top of</strong> an RNN. Queries come from the decoder; keys and values come from the encoder. Luong et al. (2015) replaced the additive score with a dot product; Vaswani et al. (2017) then scaled that dot by <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msqrt><msub><mi>d</mi><mi>k</mi></msub></msqrt></mrow></math>. Vaswani dropped the recurrence: <strong>self-attention</strong> is the layer, and every token in the <strong>same</strong> sequence plays all three roles.</p>
 <p>Draw <em>The cat … it</em> with 40 dots. RNN: 39 arrows in a line. Attention: one arrow from <em>it</em> to <em>cat</em>, plus arrows to everyone else, with <strong>weights</strong>. Note 3.2 turns those weights into softmax.</p>
 <hr />
 <h2>2. Why we use it</h2>
@@ -203,7 +203,7 @@
 <p><strong>When not to.</strong> For tiny <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>T</mi></mrow></math>, an RNN’s <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>O</mi><mo stretchy="false">&#x00028;</mo><mi>T</mi><mo stretchy="false">&#x00029;</mo></mrow></math> loop can be enough and cheaper. When <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>T</mi><mrow><mn>2</mn></mrow></msup></mrow></math> no longer fits, you change the <em>pattern</em> (sparse or sliding window) after you understand full attention.</p>
 <hr />
 <h2>7. Teaching this note</h2>
-<p><strong>~16 minutes.</strong> Bottleneck picture, Bahdanau vs self-attention in one sentence, then the path-length table and the <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>T</mi><mo>&#x0003D;</mo><mn>4</mn></mrow></math> vs <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>T</mi><mo>&#x0003D;</mo><mn>4096</mn></mrow></math> arithmetic. Play <strong>0:00–12:00</strong> of 3Blue1Brown’s GPT visual intro (next-token prediction and the first all-to-all cartoon). Do <strong>not</strong> derive QKV here; that is note 3.2.</p>
+<p><strong>~16 minutes.</strong> Bottleneck picture, Bahdanau vs Luong vs self-attention in one sentence, then the path-length table and the <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>T</mi><mo>&#x0003D;</mo><mn>4</mn></mrow></math> vs <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>T</mi><mo>&#x0003D;</mo><mn>4096</mn></mrow></math> arithmetic. Play <strong>0:00–6:36</strong> of 3Blue1Brown’s transformer intro (next-token prediction and the first all-to-all cartoon). If the room still has time, play StatQuest attention <strong>3:14–14:22</strong> (Bahdanau reread on an RNN). Do <strong>not</strong> derive QKV here; that is note 3.2.</p>
 <hr />
 <h2>8. Worked example</h2>
 <p>Sentence length <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>T</mi><mo>&#x0003D;</mo><mn>4</mn></mrow></math> tokens: <code>cat</code>, <code>sat</code>, <code>on</code>, <code>it</code>.</p>
@@ -216,12 +216,13 @@
 <ul>
 <li>Hearing “path length 1” and thinking attention is <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>O</mi><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo></mrow></math> compute (it is <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>O</mi><mo stretchy="false">&#x00028;</mo><msup><mi>T</mi><mrow><mn>2</mn></mrow></msup><mo stretchy="false">&#x00029;</mo></mrow></math>).</li>
 <li>Mixing Bahdanau (attention <strong>on</strong> an RNN) with Vaswani (attention <strong>instead of</strong> an RNN).</li>
+<li>Treating Luong’s dot-product score as already the full transformer. Luong still sits on an RNN; Vaswani scales the dot and drops the recurrence.</li>
 <li>Believing the RNN state “contains the whole sentence” in a lossless way.</li>
 </ul>
 <hr />
 <h2>10. Video</h2>
-<p>Watch <a href="https://www.youtube.com/watch?v=wjZofJX0v4M">3Blue1Brown: But what is a GPT? Visual intro to transformers</a>.</p>
-<p>Pause when next-token prediction is a stack of vectors, and at the first all-to-all attention cartoon. Stop before the full QKV derivation if you are teaching 3.2 next.</p>
+<p>Watch <a href="https://www.youtube.com/watch?v=wjZofJX0v4M">3Blue1Brown: Transformers, the tech behind LLMs</a>. Play <strong>0:00–6:36</strong>. Pause when next-token prediction is a stack of vectors, and at the first all-to-all attention cartoon. After <strong>6:36</strong> the video reviews embeddings and softmax from Week 1.</p>
+<p>Also <a href="https://www.youtube.com/watch?v=PSs6nxngL6k">StatQuest: Attention for Neural Networks, Clearly Explained</a>. Play <strong>3:14–14:22</strong>. This is Bahdanau/Luong attention <strong>on</strong> an encoder–decoder, not self-attention.</p>
 <hr />
 <h2>11. Practice</h2>
 <ol>
@@ -241,7 +242,7 @@
 <p>An RNN of length <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>T</mi><mo>&#x0003D;</mo><mn>50</mn></mrow></math> has path length <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>49</mn></mrow></math> from token 1 to token 50. Write the attention path length. If each RNN Jacobian factor is <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0.9</mn></mrow></math>, bound the RNN product <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mn>0.9</mn><mrow><mn>49</mn></mrow></msup></mrow></math> vs attention’s single hop of <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn></mrow></math>.</p>
 </li>
 <li>
-<p>Bahdanau versus Vaswani, in one sentence each: where do the queries come from?</p>
+<p>Bahdanau versus Luong versus Vaswani, in one sentence each: additive score, dot-product score, or scaled self-attention?</p>
 </li>
 <li>
 <p>Caching keys and values at decode time makes each new token cheaper. Does that change the <strong>training</strong> cost of a full attention map? Why or why not?</p>
@@ -255,7 +256,7 @@
         <div class="page__footer">
             <footer>
                 <div class="page__footer-copyright">&copy; 2026 Ahmad Mousavi</div>
-                <div class="page__footer-updated">Last updated: <time class="js-site-last-updated" datetime="2026-12-22T05:34:00-05:00">December 22, 2026, 5:34 AM EST</time></div>
+                <div class="page__footer-updated">Last updated: <time class="js-site-last-updated" datetime="2026-12-22T06:32:00-05:00">December 22, 2026, 6:32 AM EST</time></div>
             </footer>
         </div>
 

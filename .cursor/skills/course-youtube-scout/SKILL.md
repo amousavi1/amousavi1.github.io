@@ -32,3 +32,7 @@ Neural networks, gradient descent, word embeddings, tokenization, and the LLM st
 ## Week 2 topic
 
 RNNs, vanishing gradients, LSTMs, GRUs, and seq2seq. Do not steal Week 3 attention videos. If a lecture mixes RNNs and attention, assign only the RNN portion.
+
+## Week 3 topic
+
+Attention, self-attention, transformers, GPT, and BERT. Do not steal Week 4 ViT or CLIP videos. If a lecture mixes RNNs and attention, assign only the attention portion.

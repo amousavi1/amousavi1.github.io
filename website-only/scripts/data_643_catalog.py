@@ -463,7 +463,7 @@ VIDEOS = {
         "https://www.youtube.com/watch?v=Ba6Fn1-Jsfw",
     ),
     "attention-need": (
-        "3Blue1Brown: But what is a GPT? Visual intro to transformers (~27 min)",
+        "3Blue1Brown: Transformers, the tech behind LLMs (~27 min, in class 0:00-6:36)",
         "https://www.youtube.com/watch?v=wjZofJX0v4M",
     ),
     "self-attention": (
@@ -471,7 +471,7 @@ VIDEOS = {
         "https://www.youtube.com/watch?v=eMlx5fFNoYc",
     ),
     "transformer-block": (
-        "Umar Jamil: Transformer explained (architecture + code; watch the block walkthrough)",
+        "Umar Jamil: Attention is all you need, model explanation (watch the block walkthrough)",
         "https://www.youtube.com/watch?v=bCz4OMemCcA",
     ),
     "gpt-bert": (
@@ -690,13 +690,21 @@ WEEKS = {
         "lectures": ["attention-need", "self-attention", "transformer-block", "gpt-bert"],
         "labs": [("lab-3-self-attention", False)],
         "readings": [
-            ("Vaswani et al., Attention is all you need (architecture; skip the appendix training tricks)", "https://arxiv.org/abs/1706.03762"),
-            ("Bahdanau, Cho, Bengio 2015: Neural machine translation by jointly learning to align (cite the reread)", "https://arxiv.org/abs/1409.0473"),
-            ("Jurafsky & Martin, Speech and Language Processing, Ch. 9 The Transformer (SLP3 draft)", "https://web.stanford.edu/~jurafsky/slp3/9.pdf"),
-            ("Jurafsky & Martin, Ch. 10 Masked and Generative Language Models (SLP3 draft)", "https://web.stanford.edu/~jurafsky/slp3/10.pdf"),
-            ("Stanford CS224N W26 L5: attention and transformers (copy the bottleneck; skip NMT training)", "https://web.stanford.edu/class/cs224n/slides_w26/cs224n-2026-lecture05-transformers.pdf"),
-            ("CMU 11-711: attention and transformers (copy scaled dots, multi-head, the causal mask)", "https://cmu-l3.github.io/anlp-spring2025/static_files/anlp-s2025-05-attention-transformers.pdf"),
-            ("Princeton COS 484 L8 and L10: encoder vs decoder, then GPT vs BERT", "https://princeton-nlp.github.io/cos484/lectures/L8_sp26.pdf"),
+            ("Jurafsky and Martin, SLP3 Ch. 7 Transformers and Pretraining (draft of 19 Aug 2026)", "https://web.stanford.edu/~jurafsky/slp3/7.pdf"),
+            ("Jurafsky and Martin, SLP3 Ch. 9 Masked Language Models (draft of 19 Aug 2026; BERT)", "https://web.stanford.edu/~jurafsky/slp3/9.pdf"),
+            ("Stanford CS224N W26 L5: attention and transformers (skip the opening RNN recap)", "https://web.stanford.edu/class/cs224n/slides_w26/cs224n-2026-lecture05-transformers.pdf"),
+            ("Stanford CS224N W26 pretraining: GPT, BERT, encoder-decoder (stop before scaling laws)", "https://web.stanford.edu/class/cs224n/slides_w26/cs224n-2026-lecture07-pretraining.pdf"),
+            ("CMU 11-711 Spring 2026 Lecture 5: attention and transformers (scaled dots, multi-head, causal mask)", "https://cmu-l3.github.io/anlp-spring2026/static_files/anlp-s2026-05-attention-transformers.pdf"),
+            ("CMU 11-711 Spring 2026 Lecture 6: pretraining (MLM versus autoregressive LMs)", "https://cmu-l3.github.io/anlp-spring2026/static_files/anlp-s2026-06-pretraining.pdf"),
+            ("Stanford CS231N 2026 Lecture 8: attention and transformers (stop before Vision Transformers)", "https://cs231n.stanford.edu/slides/2026/lecture_8.pdf"),
+            ("MIT 6.S191 2026 Lecture 2: attention and transformers half", "https://introtodeeplearning.com/2026/slides/6S191_MIT_DeepLearning_L2.pdf"),
+            ("Berkeley CS 288 Spring 2026 Lecture 7: transformers", "https://cal-cs288.github.io/sp26/assets/slides/CS288_sp26_07_Transformers.pdf"),
+            ("Princeton COS 484 Spring 2026 L8: self-attention and transformers", "https://princeton-nlp.github.io/cos484/lectures/L8_sp26.pdf"),
+            ("Princeton COS 484 Spring 2026 L9: transformers continued (skip the ViT reading)", "https://princeton-nlp.github.io/cos484/lectures/L9_sp26.pdf"),
+            ("Princeton COS 484 Spring 2026 L10: GPT and BERT", "https://princeton-nlp.github.io/cos484/lectures/L10_sp26.pdf"),
+            ("UW CSE 447/517 Winter 2026: attention and the transformer architecture", "https://minneker.github.io/nlp-26wi/assets/lectures/transformers-01.pdf"),
+            ("NYU DS-GA 1011 Fall 2026 Lecture 4: transformer language modeling", "https://gregdurrett.github.io/courses/fa2026/lec-pdfs/lec4.pdf"),
+            ("MIT 6.7960 Fall 2024 Lecture 8: transformers (skip ViT / image-patch sections)", "https://ocw.mit.edu/courses/6-7960-deep-learning-fall-2024/mit6_7960_f24_lec8.pdf"),
             ("Illustrated transformer (Alammar), after 3.3", "https://jalammar.github.io/illustrated-transformer/"),
         ],
         "discussion": [

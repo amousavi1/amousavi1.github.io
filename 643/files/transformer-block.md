@@ -164,7 +164,7 @@ Layer-norm of \(\boldsymbol{u}=\begin{bmatrix}3\\1\end{bmatrix}\): mean \(2\), p
 
 ## 10. Video
 
-Watch [Umar Jamil: Transformer Neural Network — architecture and PyTorch](https://www.youtube.com/watch?v=bCz4OMemCcA).
+Watch [Umar Jamil: Attention is all you need (Transformer) — model explanation](https://www.youtube.com/watch?v=bCz4OMemCcA).
 
 Play the architecture / block walkthrough (roughly **10:00–25:00**). Pause on positional encodings and on the residual+norm sandwich. The hour of typing `nn.Linear` is optional homework, not this meeting.
 

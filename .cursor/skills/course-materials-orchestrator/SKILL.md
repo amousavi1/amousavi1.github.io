@@ -35,3 +35,7 @@ Topic: Neural networks, tokens, and word embeddings. Notes: 1.1–1.5 and Lab 1.
 ## Week 2 starting point
 
 Topic: Sequence models, RNNs, BPTT, vanishing/exploding gradients, LSTMs, GRUs, and the seq2seq bottleneck. Notes: 2.1–2.4 and Lab 2. Do not teach attention this week. Keep the five most relevant papers on the week page.
+
+## Week 3 starting point
+
+Topic: Attention, self-attention QKV, the transformer block, GPT vs BERT. Notes: 3.1–3.4 and Lab 3. Do not steal Week 4 ViT or CLIP. Keep the five most relevant papers on the week page.

@@ -32,3 +32,7 @@ Neural networks, backpropagation, word vectors, tokenization, and intro LLMs.
 ## Week 2 topic
 
 RNNs, language modeling, BPTT, LSTMs/GRUs, and encoder-decoder models. Prefer 2024–2026 lecture slides. Attention lectures belong to Week 3.
+
+## Week 3 topic
+
+Attention, transformers, GPT, and BERT. Prefer 2024–2026 lecture slides. ViT and CLIP lectures belong to Week 4.

@@ -160,6 +160,8 @@ Watch [Karpathy: Let’s build GPT](https://www.youtube.com/watch?v=kCc8FmEb1nY)
 
 Also [CodeEmporium: BERT Neural Network — EXPLAINED!](https://www.youtube.com/watch?v=xI0HHN5XKDo). Pause on masked language modeling and next-sentence prediction. You do not need to train BERT today.
 
+Homework: [Stanford CS224N Lecture 9: Pretraining](https://www.youtube.com/watch?v=DGfCRXuNA2w). Pause on BERT masked LM and on GPT as decoder pretraining. Skip later PEFT if this note is only mask and loss.
+
 ---
 
 ## 11. Practice
