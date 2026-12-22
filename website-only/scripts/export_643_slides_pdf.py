@@ -1792,7 +1792,7 @@ DECKS = [
                 "cards": [
                     ("Filter", "Do not train LM on DSC0001.jpg."),
                     ("Three verbs", "Align, match, decode. Different losses."),
-                    ("BLIP video", "Kilcher walks the paper. Whisper is only a short encoder–decoder analog."),
+                    ("BLIP video", "NPTEL walks ITC, ITM, LM, and CapFilt. Kilcher is the paper homework."),
                 ],
             },
         ],

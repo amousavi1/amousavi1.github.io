@@ -24,7 +24,7 @@ CoCa (Yu et al.) adds a captioning loss on top of contrastive training. It does 
 
 CLIP retrieves an existing string from a gallery. Many products need a **new** sentence: a caption, an alt-text rewrite, a description that was never in the index. That job is generation, and it needs a decoder.
 
-The web is the other reason. Alt-text is messy. Training language-model loss on `DSC0001.jpg` teaches garbage. BLIP’s filter is the method that tries to keep only captions that still match the image. Whisper, which you will watch as an analog, is an encoder–decoder for **speech \(\to\) text**. BLIP is encoder–decoder for **image \(\to\) text**, plus ITC and ITM.
+The web is the other reason. Alt-text is messy. Training language-model loss on `DSC0001.jpg` teaches garbage. BLIP’s filter is the method that tries to keep only captions that still match the image. Week 6’s Whisper is an encoder–decoder for **speech \(\to\) text**. BLIP is encoder–decoder for **image \(\to\) text**, plus ITC and ITM.
 
 If your project only retrieves, stop at ITC (or CLIP). If it must write, you need LM. If web text is junk, you need the filter (ITM).
 
@@ -109,9 +109,9 @@ CLIP-score as a caption metric is circular if your captioner was trained to matc
 
 ## 8. Teaching this note
 
-**30–40 minutes.** CLIP retrieves vs BLIP writes, then the three-loss table, then one numeric ITM vs ITC contrast. Reading: the BLIP paper (ITC+ITM+LM). Play Kilcher’s BLIP paper video in class: overview **3:40**, architecture **14:30**, CapFilt **29:45**. Keep Whisper as a **short encoder–decoder analog** only (**0:00–8:00**). Say explicitly: Whisper does not add ITC+ITM; **BLIP does**. Week 6 owns Whisper as a speech model.
+**30–40 minutes.** CLIP retrieves vs BLIP writes, then the three-loss table, then one numeric ITM vs ITC contrast. Reading: the BLIP paper (ITC+ITM+LM). Play NPTEL’s BLIP lecture in class: CLIP cannot caption (**0:00**), architecture (**3:26**), CapFilt (**10:26**). Stop before BLIP-2. Then CS231N **17:35–25:55** for CoCa. Say explicitly: a speech decoder is not ITC+ITM; **BLIP adds those**. Week 6 owns Whisper as a speech model.
 
-Minute plan: 8 min retrieve vs generate; 10 min ITC/ITM/LM table; 8 min ITM numbers; 12 min BLIP architecture clip. Whisper stays a two-minute analog, not the lecture.
+Minute plan: 8 min retrieve vs generate; 10 min ITC/ITM/LM table; 8 min ITM numbers; 12 min NPTEL BLIP through CapFilt.
 
 ---
 
@@ -152,11 +152,9 @@ ITC wants a **batch**. ITM can score one pair. LM wants a **token sequence**. If
 
 ## 11. Video
 
-In class: [Yannic Kilcher: BLIP](https://www.youtube.com/watch?v=X2k7n4FuI7c) (~47 min). Pause on the three-mode architecture (**14:30**), data flow (**19:50**), and captioning-and-filtering (**29:45**). That is the paper, not a speech model.
+In class: [NPTEL-NOC IITM: Beyond CLIP, BLIP, BLIP-2 and CoCA](https://www.youtube.com/watch?v=M8vZ_alld5I) **0:00–15:53**. Pause at CLIP cannot caption (**0:00**), BLIP architecture (**3:26**), and CapFilt (**10:26**). Stop before BLIP-2 (**15:53**). Then [Stanford CS231N Spring 2025 Lecture 16](https://www.youtube.com/watch?v=mQOK0Mfyrkk) **17:35–25:55**: CoCa adds a captioning decoder. Stop before LLaVA. Week 4 stopped before CoCa. Pair the 2026 CS231N slides; the 2026 recording is not public.
 
-Keep [OpenAI’s Whisper Model Explained](https://www.youtube.com/watch?v=uFOkMme19Zs) as a **short encoder–decoder analog** (**0:00–8:00**): audio encoder, text decoder, cross-attention. Then say: **BLIP adds ITC + ITM + LM** on image–text pairs, and bootstraps noisy web captions. Whisper transcribes; BLIP captions and matches. Week 6 teaches Whisper as speech.
-
-Homework: CS231N Spring 2025 Lecture 16 from **17:35** (CoCa adds a decoder) and, if you want a later VLM, MIT Spring 2026 Lecture 6 after the alignment recap.
+Homework: [Yannic Kilcher: BLIP](https://www.youtube.com/watch?v=X2k7n4FuI7c) **14:30–41:10** (architecture, data flow, CapFilt). Optional: the [BLIP author interview](https://www.youtube.com/watch?v=Z3knUzwuIgo) **4:40–16:20** and **21:15–23:50**. If you want a later VLM, MIT Spring 2026 Lecture 6 after the alignment recap. Week 6 owns Whisper as speech.
 
 ---
 

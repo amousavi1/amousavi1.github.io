@@ -3,10 +3,10 @@
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <title>5.2 BLIP and Captioning - DATA 443/643 - Ahmad Mousavi</title>
         <link rel="icon" href="../website-only/favicon.ico?v=3" sizes="any" />
         <link rel="icon" type="image/png" sizes="32x32" href="../website-only/assets/images/favicon-32.png?v=3" />
         <link rel="apple-touch-icon" href="../website-only/assets/images/apple-touch-icon.png?v=3" />
+        <title>5.2 BLIP and Captioning - DATA 443/643 - Ahmad Mousavi</title>
         <link rel="stylesheet" href="../website-only/assets/css/main.css" />
         <link rel="stylesheet" href="../website-only/assets/css/site.css?v=8" />
         <link rel="stylesheet" href="../website-only/assets/css/academicons.css" />
@@ -131,7 +131,7 @@
 <hr />
 <h2>2. Why we use it</h2>
 <p>CLIP retrieves an existing string from a gallery. Many products need a <strong>new</strong> sentence: a caption, an alt-text rewrite, a description that was never in the index. That job is generation, and it needs a decoder.</p>
-<p>The web is the other reason. Alt-text is messy. Training language-model loss on <code>DSC0001.jpg</code> teaches garbage. BLIP’s filter is the method that tries to keep only captions that still match the image. Whisper, which you will watch as an analog, is an encoder–decoder for <strong>speech <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02192;</mo></mrow></math> text</strong>. BLIP is encoder–decoder for <strong>image <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02192;</mo></mrow></math> text</strong>, plus ITC and ITM.</p>
+<p>The web is the other reason. Alt-text is messy. Training language-model loss on <code>DSC0001.jpg</code> teaches garbage. BLIP’s filter is the method that tries to keep only captions that still match the image. Week 6’s Whisper is an encoder–decoder for <strong>speech <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02192;</mo></mrow></math> text</strong>. BLIP is encoder–decoder for <strong>image <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02192;</mo></mrow></math> text</strong>, plus ITC and ITM.</p>
 <p>If your project only retrieves, stop at ITC (or CLIP). If it must write, you need LM. If web text is junk, you need the filter (ITM).</p>
 <hr />
 <h2>3. Architecture</h2>
@@ -201,8 +201,8 @@
 <p>CLIP-score as a caption metric is circular if your captioner was trained to match CLIP. Prefer at least one human or task-specific check. CIDEr rewards n-gram overlap with reference captions; it punishes valid paraphrases. Report both and show two example captions, one good and one hallucinated.</p>
 <hr />
 <h2>8. Teaching this note</h2>
-<p><strong>30–40 minutes.</strong> CLIP retrieves vs BLIP writes, then the three-loss table, then one numeric ITM vs ITC contrast. Reading: the BLIP paper (ITC+ITM+LM). Play Kilcher’s BLIP paper video in class: overview <strong>3:40</strong>, architecture <strong>14:30</strong>, CapFilt <strong>29:45</strong>. Keep Whisper as a <strong>short encoder–decoder analog</strong> only (<strong>0:00–8:00</strong>). Say explicitly: Whisper does not add ITC+ITM; <strong>BLIP does</strong>. Week 6 owns Whisper as a speech model.</p>
-<p>Minute plan: 8 min retrieve vs generate; 10 min ITC/ITM/LM table; 8 min ITM numbers; 12 min BLIP architecture clip. Whisper stays a two-minute analog, not the lecture.</p>
+<p><strong>30–40 minutes.</strong> CLIP retrieves vs BLIP writes, then the three-loss table, then one numeric ITM vs ITC contrast. Reading: the BLIP paper (ITC+ITM+LM). Play NPTEL’s BLIP lecture in class: CLIP cannot caption (<strong>0:00</strong>), architecture (<strong>3:26</strong>), CapFilt (<strong>10:26</strong>). Stop before BLIP-2. Then CS231N <strong>17:35–25:55</strong> for CoCa. Say explicitly: a speech decoder is not ITC+ITM; <strong>BLIP adds those</strong>. Week 6 owns Whisper as a speech model.</p>
+<p>Minute plan: 8 min retrieve vs generate; 10 min ITC/ITM/LM table; 8 min ITM numbers; 12 min NPTEL BLIP through CapFilt.</p>
 <hr />
 <h2>9. Worked example</h2>
 <p>One image, two captions: true “a red mug on a desk,” false “a blue bicycle.”</p>
@@ -224,9 +224,8 @@
 </ul>
 <hr />
 <h2>11. Video</h2>
-<p>In class: <a href="https://www.youtube.com/watch?v=X2k7n4FuI7c">Yannic Kilcher: BLIP</a> (~47 min). Pause on the three-mode architecture (<strong>14:30</strong>), data flow (<strong>19:50</strong>), and captioning-and-filtering (<strong>29:45</strong>). That is the paper, not a speech model.</p>
-<p>Keep <a href="https://www.youtube.com/watch?v=uFOkMme19Zs">OpenAI’s Whisper Model Explained</a> as a <strong>short encoder–decoder analog</strong> (<strong>0:00–8:00</strong>): audio encoder, text decoder, cross-attention. Then say: <strong>BLIP adds ITC + ITM + LM</strong> on image–text pairs, and bootstraps noisy web captions. Whisper transcribes; BLIP captions and matches. Week 6 teaches Whisper as speech.</p>
-<p>Homework: CS231N Spring 2025 Lecture 16 from <strong>17:35</strong> (CoCa adds a decoder) and, if you want a later VLM, MIT Spring 2026 Lecture 6 after the alignment recap.</p>
+<p>In class: <a href="https://www.youtube.com/watch?v=M8vZ_alld5I">NPTEL-NOC IITM: Beyond CLIP, BLIP, BLIP-2 and CoCA</a> <strong>0:00–15:53</strong>. Pause at CLIP cannot caption (<strong>0:00</strong>), BLIP architecture (<strong>3:26</strong>), and CapFilt (<strong>10:26</strong>). Stop before BLIP-2 (<strong>15:53</strong>). Then <a href="https://www.youtube.com/watch?v=mQOK0Mfyrkk">Stanford CS231N Spring 2025 Lecture 16</a> <strong>17:35–25:55</strong>: CoCa adds a captioning decoder. Stop before LLaVA. Week 4 stopped before CoCa. Pair the 2026 CS231N slides; the 2026 recording is not public.</p>
+<p>Homework: <a href="https://www.youtube.com/watch?v=X2k7n4FuI7c">Yannic Kilcher: BLIP</a> <strong>14:30–41:10</strong> (architecture, data flow, CapFilt). Optional: the <a href="https://www.youtube.com/watch?v=Z3knUzwuIgo">BLIP author interview</a> <strong>4:40–16:20</strong> and <strong>21:15–23:50</strong>. If you want a later VLM, MIT Spring 2026 Lecture 6 after the alignment recap. Week 6 owns Whisper as speech.</p>
 <hr />
 <h2>12. Practice</h2>
 <ol>
@@ -254,7 +253,7 @@
         <div class="page__footer">
             <footer>
                 <div class="page__footer-copyright">&copy; 2026 Ahmad Mousavi</div>
-                <div class="page__footer-updated">Last updated: <time class="js-site-last-updated" datetime="2026-12-22T17:44:00-05:00">December 22, 2026, 5:44 PM EST</time></div>
+                <div class="page__footer-updated">Last updated: <time class="js-site-last-updated" datetime="2026-12-22T17:51:00-05:00">December 22, 2026, 5:51 PM EST</time></div>
             </footer>
         </div>
 

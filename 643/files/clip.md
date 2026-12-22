@@ -44,7 +44,7 @@ The image tower can be a ResNet or a ViT (note **4.2**). The text tower is a tra
 
 You never call `generate`. Hugging Face `CLIPModel` plus a processor is enough for Lab 5’s *idea*; the lab itself uses a toy space so nobody waits on a download. If a project cites “CLIP,” name the Hugging Face id. Freezing is allowed. Pretending freeze is fine-tune is not.
 
-SigLIP keeps the same two-tower picture and changes the pairwise loss. Do not treat a new checkpoint name as a new architecture unless the paper adds a decoder.
+SigLIP keeps the same two-tower picture and changes the pairwise loss. The recommended paper is Zhai et al., 2023: same towers, a sigmoid on each pair, and a later study of batch size. Do not treat a new checkpoint name as a new architecture unless the paper adds a decoder.
 
 ---
 
@@ -155,7 +155,7 @@ A batch of 2 still has only **one** negative. CLIP cannot emit “a cat sits on 
 
 Watch [Yannic Kilcher: OpenAI CLIP, Connecting Text and Images](https://www.youtube.com/watch?v=T9XSU0pKX2E) (~48 min). Week 4 already used **4:40–22:25**. This week owns the rest of the paper: **encoder choices (22:25)**, zero-shot versus linear ResNet-50 (**25:00**), and scaling (**35:35**). Stop before robustness (**37:40**); that stretch is note **5.3**.
 
-Homework: [Stanford CS231N Spring 2025 Lecture 16](https://www.youtube.com/watch?v=mQOK0Mfyrkk) from CoCa / captioning (**17:35**). Week 4 stopped before CoCa. Pair the 2026 slides for SigLIP and CoCa; the 2026 recording is not public.
+Homework: [AI Coffee Break with Letitia: OpenAI’s CLIP explained](https://www.youtube.com/watch?v=dh8Rxhf7cLU) **9:12–12:39** (CLIP scores existing pairs; it does not write a caption). Then [NPTEL CLIP](https://www.youtube.com/watch?v=g8q7h9N0MyE) **11:23–13:31** for temperature **0.07** and batch **32,768**. Skip that lecture’s contrastive / zero-shot stretch; Week 4 already taught it. CoCa / captioning is note **5.2**.
 
 ---
 

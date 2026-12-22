@@ -3,10 +3,10 @@
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <title>5.1 CLIP - DATA 443/643 - Ahmad Mousavi</title>
         <link rel="icon" href="../website-only/favicon.ico?v=3" sizes="any" />
         <link rel="icon" type="image/png" sizes="32x32" href="../website-only/assets/images/favicon-32.png?v=3" />
         <link rel="apple-touch-icon" href="../website-only/assets/images/apple-touch-icon.png?v=3" />
+        <title>5.1 CLIP - DATA 443/643 - Ahmad Mousavi</title>
         <link rel="stylesheet" href="../website-only/assets/css/main.css" />
         <link rel="stylesheet" href="../website-only/assets/css/site.css?v=8" />
         <link rel="stylesheet" href="../website-only/assets/css/academicons.css" />
@@ -144,7 +144,7 @@
 <p>Two separate encoders, a shared embedding dimension, and a cosine. No concatenated pixels-and-tokens vector during pretraining.</p>
 <p>The image tower can be a ResNet or a ViT (note <strong>4.2</strong>). The text tower is a transformer that encodes a whole caption into one vector. Both outputs are <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x02113;</mi><mn>2</mn></msub></mrow></math>-normalized before the cosine, so the score is a dot product of unit vectors.</p>
 <p>You never call <code>generate</code>. Hugging Face <code>CLIPModel</code> plus a processor is enough for Lab 5’s <em>idea</em>; the lab itself uses a toy space so nobody waits on a download. If a project cites “CLIP,” name the Hugging Face id. Freezing is allowed. Pretending freeze is fine-tune is not.</p>
-<p>SigLIP keeps the same two-tower picture and changes the pairwise loss. Do not treat a new checkpoint name as a new architecture unless the paper adds a decoder.</p>
+<p>SigLIP keeps the same two-tower picture and changes the pairwise loss. The recommended paper is Zhai et al., 2023: same towers, a sigmoid on each pair, and a later study of batch size. Do not treat a new checkpoint name as a new architecture unless the paper adds a decoder.</p>
 <hr />
 <h2>4. How it works, step by step</h2>
 <p>Train on web image–text pairs. At test, embed the image and a list of prompts. Note 5.2 adds a decoder (BLIP).</p>
@@ -208,7 +208,7 @@
 <hr />
 <h2>10. Video</h2>
 <p>Watch <a href="https://www.youtube.com/watch?v=T9XSU0pKX2E">Yannic Kilcher: OpenAI CLIP, Connecting Text and Images</a> (~48 min). Week 4 already used <strong>4:40–22:25</strong>. This week owns the rest of the paper: <strong>encoder choices (22:25)</strong>, zero-shot versus linear ResNet-50 (<strong>25:00</strong>), and scaling (<strong>35:35</strong>). Stop before robustness (<strong>37:40</strong>); that stretch is note <strong>5.3</strong>.</p>
-<p>Homework: <a href="https://www.youtube.com/watch?v=mQOK0Mfyrkk">Stanford CS231N Spring 2025 Lecture 16</a> from CoCa / captioning (<strong>17:35</strong>). Week 4 stopped before CoCa. Pair the 2026 slides for SigLIP and CoCa; the 2026 recording is not public.</p>
+<p>Homework: <a href="https://www.youtube.com/watch?v=dh8Rxhf7cLU">AI Coffee Break with Letitia: OpenAI’s CLIP explained</a> <strong>9:12–12:39</strong> (CLIP scores existing pairs; it does not write a caption). Then <a href="https://www.youtube.com/watch?v=g8q7h9N0MyE">NPTEL CLIP</a> <strong>11:23–13:31</strong> for temperature <strong>0.07</strong> and batch <strong>32,768</strong>. Skip that lecture’s contrastive / zero-shot stretch; Week 4 already taught it. CoCa / captioning is note <strong>5.2</strong>.</p>
 <hr />
 <h2>11. Practice</h2>
 <ol>
@@ -236,7 +236,7 @@
         <div class="page__footer">
             <footer>
                 <div class="page__footer-copyright">&copy; 2026 Ahmad Mousavi</div>
-                <div class="page__footer-updated">Last updated: <time class="js-site-last-updated" datetime="2026-12-22T17:44:00-05:00">December 22, 2026, 5:44 PM EST</time></div>
+                <div class="page__footer-updated">Last updated: <time class="js-site-last-updated" datetime="2026-12-22T17:51:00-05:00">December 22, 2026, 5:51 PM EST</time></div>
             </footer>
         </div>
 

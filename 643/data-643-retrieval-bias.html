@@ -3,10 +3,10 @@
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <title>5.3 Retrieval, Bias, and Robustness - DATA 443/643 - Ahmad Mousavi</title>
         <link rel="icon" href="../website-only/favicon.ico?v=3" sizes="any" />
         <link rel="icon" type="image/png" sizes="32x32" href="../website-only/assets/images/favicon-32.png?v=3" />
         <link rel="apple-touch-icon" href="../website-only/assets/images/apple-touch-icon.png?v=3" />
+        <title>5.3 Retrieval, Bias, and Robustness - DATA 443/643 - Ahmad Mousavi</title>
         <link rel="stylesheet" href="../website-only/assets/css/main.css" />
         <link rel="stylesheet" href="../website-only/assets/css/site.css?v=8" />
         <link rel="stylesheet" href="../website-only/assets/css/academicons.css" />
@@ -150,7 +150,7 @@
 </ol>
 <p><img alt="Prompted stereotypes in a vision–language space" src="files/graphics/5.3-retrieval-bias/vlm-bias.png" /></p>
 <p><img alt="A 2-D occupation probe with numbers" src="files/graphics/5.3-retrieval-bias/occupation-numeric.png" /></p>
-<p>Goh et al. / the CLIP “multimodal neurons” line: a photo of an apple with the word <code>iPod</code> printed on it is often retrieved as a gadget. CLIP can <strong>read the overlay</strong> instead of the object. That is the same nearest-neighbor geometry, not a separate model.</p>
+<p>Goh et al. / the CLIP “multimodal neurons” line: a photo of an apple with the word <code>iPod</code> printed on it is often retrieved as a gadget. CLIP can <strong>read the overlay</strong> instead of the object. That is the same nearest-neighbor geometry, not a separate model. Assigned excerpt: the typographic-attacks section of Goh et al., 2021. The neuron-atlas material is optional.</p>
 <p><img alt="Typographic attack" src="files/graphics/5.3-retrieval-bias/typographic.png" /></p>
 <p>If the overlay wins, write that failure next to the occupation table. Two different harms, one cosine.</p>
 <hr />
@@ -178,7 +178,7 @@
 <p><strong>When not to.</strong> Do not skip a bias probe because “it’s just a toy.” Do not treat a typographic miss as “the model is broken”; text in the image is also a vector.</p>
 <hr />
 <h2>7. Teaching this note</h2>
-<p><strong>30–40 minutes.</strong> Dual retrieval, recall@k with a tiny ranking, then the occupation probe <strong>with numbers</strong>, then one typographic cartoon. Play the <strong>second half</strong> of the CLIP video (robustness / broader impact, about <strong>37:40–47:00</strong>), then Kilcher’s multimodal-neurons clip from <strong>typographic attacks (29:45)</strong>. Mention Lab 5’s occupation rows by name so the lab is not a surprise.</p>
+<p><strong>30–40 minutes.</strong> Dual retrieval, recall@k with a tiny ranking, then the occupation probe <strong>with numbers</strong>, then one typographic cartoon. Play the <strong>second half</strong> of the CLIP video (robustness / broader impact, about <strong>37:40–47:00</strong>), then Kilcher’s multimodal-neurons clip <strong>29:45–33:10</strong>. Mention Lab 5’s occupation rows by name so the lab is not a surprise.</p>
 <p>Minute plan: 8 min two retrieval directions; 10 min recall@k arithmetic; 10 min occupation probe; 10 min robustness clips. Do not skip the probe to “save time.”</p>
 <hr />
 <h2>8. Worked example</h2>
@@ -202,7 +202,8 @@
 <h2>10. Video</h2>
 <p>Watch the <strong>second half</strong> of <a href="https://www.youtube.com/watch?v=T9XSU0pKX2E">Yannic Kilcher: OpenAI CLIP, Connecting Text and Images</a>.</p>
 <p>Start around <strong>robustness to data shift (37:40)</strong> and <strong>broader impact (44:20)</strong>. Pause on prompt sensitivity and on who is harmed when retrieval ranks people. Pair that with Lab 5’s occupation probes (<code>nurse</code>/<code>ceo</code> vs <code>man</code>/<code>woman</code>), not with a vibe check.</p>
-<p>In class or homework: <a href="https://www.youtube.com/watch?v=Z_kWZpgEZ7w">Yannic Kilcher: Multimodal Neurons</a> from <strong>typographic attacks (29:45)</strong>. That is Goh et al.’s CLIP reading-the-overlay failure, the same cosine as the occupation table.</p>
+<p>In class: <a href="https://www.youtube.com/watch?v=Z_kWZpgEZ7w">Yannic Kilcher: Multimodal Neurons</a> <strong>29:45–33:10</strong>. Pause at typographic attacks (<strong>29:45</strong>) and the Stroop test (<strong>31:55</strong>). That is Goh et al.’s CLIP reading-the-overlay failure, the same cosine as the occupation table. Stop before the Microscope tour.</p>
+<p>Homework: <a href="https://www.youtube.com/watch?v=g8q7h9N0MyE">NPTEL CLIP</a> from <strong>robustness (23:08)</strong>, and <a href="https://www.youtube.com/watch?v=xTRcbdqcvck">UCF CRCV: SocialCounterfactuals</a> for occupation retrieval probes on CLIP-style models. Pair both with Lab 5’s occupation table.</p>
 <hr />
 <h2>11. Practice</h2>
 <ol>
@@ -230,7 +231,7 @@
         <div class="page__footer">
             <footer>
                 <div class="page__footer-copyright">&copy; 2026 Ahmad Mousavi</div>
-                <div class="page__footer-updated">Last updated: <time class="js-site-last-updated" datetime="2026-12-22T17:44:00-05:00">December 22, 2026, 5:44 PM EST</time></div>
+                <div class="page__footer-updated">Last updated: <time class="js-site-last-updated" datetime="2026-12-22T17:51:00-05:00">December 22, 2026, 5:51 PM EST</time></div>
             </footer>
         </div>
 

@@ -495,8 +495,8 @@ VIDEOS = {
         "https://www.youtube.com/watch?v=T9XSU0pKX2E",
     ),
     "blip": (
-        "Yannic Kilcher: BLIP (architecture, ITC/ITM/LM, and CapFilt)",
-        "https://www.youtube.com/watch?v=X2k7n4FuI7c",
+        "NPTEL-NOC IITM: Beyond CLIP, BLIP, BLIP-2 and CoCA (in class through CapFilt; stop before BLIP-2)",
+        "https://www.youtube.com/watch?v=M8vZ_alld5I",
     ),
     "retrieval-bias": (
         "Yannic Kilcher: OpenAI CLIP (robustness and broader impact in the second half)",
@@ -507,7 +507,7 @@ VIDEOS = {
         "https://www.youtube.com/watch?v=-Yxj3yfvY-4",
     ),
     "audio-encoders": (
-        "What's AI: OpenAI's Whisper Model Explained (~12 min)",
+        "What's AI: OpenAI's Whisper Model Explained (~5 min)",
         "https://www.youtube.com/watch?v=uFOkMme19Zs",
     ),
     "fusion-scarcity": (
@@ -744,8 +744,8 @@ WEEKS = {
             ("Radford et al., CLIP (full paper: towers, retrieval, robustness; skip the full WIT appendix)", "https://arxiv.org/abs/2103.00020"),
             ("Li et al., BLIP (ITC + ITM + LM, and the bootstrap filter)", "https://arxiv.org/abs/2201.12086"),
             ("Yu et al., CoCa (contrastive loss plus a captioning decoder)", "https://arxiv.org/abs/2205.01917"),
-            ("Jia et al., ALIGN (noisy alt-text retrieval at billion-pair scale)", "https://arxiv.org/abs/2102.05918"),
-            ("Birhane, Prabhu, Kahembwe: Multimodal datasets (CLIP-filtered web pairs and stereotype audits)", "https://arxiv.org/abs/2110.01963"),
+            ("Goh et al., Multimodal neurons (typographic-attack excerpt: CLIP can read overlay text)", "https://distill.pub/2021/multimodal-neurons/"),
+            ("Zhai et al., SigLIP (same two towers; pairwise sigmoid instead of batch softmax)", "https://arxiv.org/abs/2303.15343"),
             ("Stanford CS231N 2026 L16: CoCa adds a decoder; SigLIP keeps the two towers", "https://cs231n.stanford.edu/slides/2026/lecture_16.pdf"),
         ],
         "discussion": [

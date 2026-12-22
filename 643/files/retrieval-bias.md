@@ -53,7 +53,7 @@ Lab 5’s occupation probe (`nurse` / `ceo` vs `man` / `woman` in `toy_clip.csv`
 
 ![A 2-D occupation probe with numbers](files/graphics/5.3-retrieval-bias/occupation-numeric.png)
 
-Goh et al. / the CLIP “multimodal neurons” line: a photo of an apple with the word `iPod` printed on it is often retrieved as a gadget. CLIP can **read the overlay** instead of the object. That is the same nearest-neighbor geometry, not a separate model.
+Goh et al. / the CLIP “multimodal neurons” line: a photo of an apple with the word `iPod` printed on it is often retrieved as a gadget. CLIP can **read the overlay** instead of the object. That is the same nearest-neighbor geometry, not a separate model. Assigned excerpt: the typographic-attacks section of Goh et al., 2021. The neuron-atlas material is optional.
 
 ![Typographic attack](files/graphics/5.3-retrieval-bias/typographic.png)
 
@@ -100,7 +100,7 @@ Cosine ranking is the same score as CLIP:
 
 ## 7. Teaching this note
 
-**30–40 minutes.** Dual retrieval, recall@k with a tiny ranking, then the occupation probe **with numbers**, then one typographic cartoon. Play the **second half** of the CLIP video (robustness / broader impact, about **37:40–47:00**), then Kilcher’s multimodal-neurons clip from **typographic attacks (29:45)**. Mention Lab 5’s occupation rows by name so the lab is not a surprise.
+**30–40 minutes.** Dual retrieval, recall@k with a tiny ranking, then the occupation probe **with numbers**, then one typographic cartoon. Play the **second half** of the CLIP video (robustness / broader impact, about **37:40–47:00**), then Kilcher’s multimodal-neurons clip **29:45–33:10**. Mention Lab 5’s occupation rows by name so the lab is not a surprise.
 
 Minute plan: 8 min two retrieval directions; 10 min recall@k arithmetic; 10 min occupation probe; 10 min robustness clips. Do not skip the probe to “save time.”
 
@@ -145,7 +145,9 @@ Watch the **second half** of [Yannic Kilcher: OpenAI CLIP, Connecting Text and I
 
 Start around **robustness to data shift (37:40)** and **broader impact (44:20)**. Pause on prompt sensitivity and on who is harmed when retrieval ranks people. Pair that with Lab 5’s occupation probes (`nurse`/`ceo` vs `man`/`woman`), not with a vibe check.
 
-In class or homework: [Yannic Kilcher: Multimodal Neurons](https://www.youtube.com/watch?v=Z_kWZpgEZ7w) from **typographic attacks (29:45)**. That is Goh et al.’s CLIP reading-the-overlay failure, the same cosine as the occupation table.
+In class: [Yannic Kilcher: Multimodal Neurons](https://www.youtube.com/watch?v=Z_kWZpgEZ7w) **29:45–33:10**. Pause at typographic attacks (**29:45**) and the Stroop test (**31:55**). That is Goh et al.’s CLIP reading-the-overlay failure, the same cosine as the occupation table. Stop before the Microscope tour.
+
+Homework: [NPTEL CLIP](https://www.youtube.com/watch?v=g8q7h9N0MyE) from **robustness (23:08)**, and [UCF CRCV: SocialCounterfactuals](https://www.youtube.com/watch?v=xTRcbdqcvck) for occupation retrieval probes on CLIP-style models. Pair both with Lab 5’s occupation table.
 
 ---
 
