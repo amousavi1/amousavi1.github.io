@@ -111,7 +111,7 @@ is a fused vector of width \(h\). You need **both** streams at test time, and a 
 
 ## 7. Teaching this note
 
-**~16 minutes.** Five-job table, then joint vs coordinated with the 2-D cosine example. Play Yannic Kilcher CLIP **4:40–14:40** (two towers as a coordinated space). Homework: CMU 11-777 Fall 2023 Lecture 3.2 on coordinated representations, and MIT How2AI Spring 2025 Lecture 4 on alignment. Zero-shot details wait for 4.3; captioning waits for BLIP.
+**~16 minutes.** Five-job table, then joint vs coordinated with the 2-D cosine example. Play Yannic Kilcher CLIP **4:40–14:40** (two towers as a coordinated space). Homework: CMU 11-777 Fall 2023 Lecture 3.2 on coordinated representations, and MIT How2AI Spring 2026 Lecture 5 from **~35:07**. Zero-shot details wait for 4.3; captioning waits for BLIP.
 
 ---
 
@@ -146,7 +146,7 @@ Watch [Yannic Kilcher: OpenAI CLIP, Connecting Text and Images](https://www.yout
 
 Play **4:40–14:40**. Pause when the two encoders emit vectors in one space, and when a cosine (not a concatenating MLP) is the interaction. That is coordinated representation.
 
-Homework, if you want the university lecture: [CMU 11-777 Fall 2023 Lecture 3.2, Multimodal Coordination and Fission](https://www.youtube.com/watch?v=8sQDq5XzXDA), and [MIT How2AI Spring 2025 Lecture 4, Multimodal Alignment](https://www.youtube.com/watch?v=kixc1mh55yY) from **18:34** (six challenges) and **36:10** (contrastive alignment). The newer [MIT How2AI Spring 2026 Lecture 5](https://www.youtube.com/watch?v=u-H43tRgYJg) covers the same alignment job; skip the opening fusion recap. Skip fusion-as-captioning; that is later.
+Homework, if you want the university lecture: [CMU 11-777 Fall 2023 Lecture 3.2, Multimodal Coordination and Fission](https://www.youtube.com/watch?v=8sQDq5XzXDA), and [MIT How2AI Spring 2025 Lecture 4, Multimodal Alignment](https://www.youtube.com/watch?v=kixc1mh55yY) from **18:34** (six challenges) and **36:10** (contrastive alignment). The newer [MIT How2AI Spring 2026 Lecture 5](https://www.youtube.com/watch?v=u-H43tRgYJg) covers the same alignment job from **~35:07–52:00**; skip the opening fusion recap. Skip fusion-as-captioning; that is later.
 
 ---
 

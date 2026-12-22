@@ -188,7 +188,7 @@
 <p><strong>When not to.</strong> Do not train a ViT from scratch on 800 scans. Start from a pretrained tower. Do not count overlapping CNN windows and then write <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi><mo>&#x0003D;</mo><mi>H</mi><mi>W</mi><mo>&#x0002F;</mo><msup><mi>P</mi><mrow><mn>2</mn></mrow></msup></mrow></math>.</p>
 <hr />
 <h2>7. Teaching this note</h2>
-<p><strong>~16 minutes.</strong> Count patches on a square image, flatten one toy <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn><mo>&#x000D7;</mo><mn>2</mn></mrow></math> patch, add [CLS]+positions, then “same block as Week 3, no causal mask.” Play Yannic Kilcher’s ViT paper video <strong>6:55–16:30</strong> (patches as tokens, then the architecture). Lab 4 will flatten patches in numpy; do one flatten on the board first. Do not train a ViT in this block.</p>
+<p><strong>~16 minutes.</strong> Count patches on a square image, flatten one toy <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn><mo>&#x000D7;</mo><mn>2</mn></mrow></math> patch, add [CLS]+positions, then “same block as Week 3, no causal mask.” Play Yannic Kilcher’s ViT paper video <strong>6:55–16:30</strong> (patches as tokens, then the architecture), or CS231N Spring 2025 Lecture 9 <strong>0:00–14:13</strong> for the same patch recipe. Lab 4 will flatten patches in numpy; do one flatten on the board first. Do not train a ViT in this block.</p>
 <hr />
 <h2>8. Worked example</h2>
 <p>Image <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>H</mi><mo>&#x0003D;</mo><mi>W</mi><mo>&#x0003D;</mo><mn>4</mn></mrow></math>, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>P</mi><mo>&#x0003D;</mo><mn>2</mn></mrow></math>, 1 channel. Then <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi><mo>&#x0003D;</mo><mn>4</mn></mrow></math> patches. Top-left patch</p>
@@ -211,7 +211,7 @@
 <h2>10. Video</h2>
 <p>Watch <a href="https://www.youtube.com/watch?v=TrdevFK_am4">Yannic Kilcher: An Image is Worth 16x16 Words (Paper Explained)</a>.</p>
 <p>Play <strong>6:55–16:30</strong>. Pause on <strong>image patches as tokens</strong>, the linear patch embedding, and positional encodings. That is the ViT; CLIP wraps an extra text tower around it. Skip the review rant at <strong>0:30–5:20</strong>.</p>
-<p>Homework: <a href="https://www.youtube.com/watch?v=Yt5tcbqLPxU">Soheil Feizi, Vision Transformers</a> (~40 min; patches, <code>[CLS]</code>, and why a from-scratch ViT wants more data than a ResNet).</p>
+<p>Homework: <a href="https://www.youtube.com/watch?v=PTypu6GqEd4">Stanford CS231N Spring 2025 Lecture 9</a> <strong>0:00–14:13</strong> (ViT recap; stop before detection), then <a href="https://www.youtube.com/watch?v=Yt5tcbqLPxU">Soheil Feizi, Vision Transformers</a> (~40 min; patches, <code>[CLS]</code>, and why a from-scratch ViT wants more data than a ResNet). CS231N Lecture 8’s ViT tail starts around <strong>1:04:40</strong>.</p>
 <hr />
 <h2>11. Practice</h2>
 <ol>
@@ -245,7 +245,7 @@
         <div class="page__footer">
             <footer>
                 <div class="page__footer-copyright">&copy; 2026 Ahmad Mousavi</div>
-                <div class="page__footer-updated">Last updated: <time class="js-site-last-updated" datetime="2026-12-22T14:20:00-05:00">December 22, 2026, 2:20 PM EST</time></div>
+                <div class="page__footer-updated">Last updated: <time class="js-site-last-updated" datetime="2026-12-22T14:24:00-05:00">December 22, 2026, 2:24 PM EST</time></div>
             </footer>
         </div>
 

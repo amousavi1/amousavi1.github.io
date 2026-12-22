@@ -115,7 +115,7 @@ Both are transfer. Zero-shot is what makes CLIP a **foundation** model. Captioni
 
 ## 8. Teaching this note
 
-**~18 minutes.** Draw the \(N\times N\) grid, mark the diagonal, write InfoNCE for \(N=2\), then swap the text side for class prompts, then probe vs zero-shot. Play the CLIP video on **zero-shot** and **the similarity matrix** (**9:00–22:25**). Lab 4’s tiny InfoNCE is this grid with \(N=4\). Homework: Umar Jamil’s 14-minute CLIP training-and-inference walkthrough, then CS231N 2026 Lecture 16 only through CLIP zero-shot. Stop before LLaVA.
+**~18 minutes.** Draw the \(N\times N\) grid, mark the diagonal, write InfoNCE for \(N=2\), then swap the text side for class prompts, then probe vs zero-shot. Play the CLIP video on **zero-shot** and **the similarity matrix** (**9:00–22:25**). Lab 4’s tiny InfoNCE is this grid with \(N=4\). In class, Umar Jamil’s 14-minute CLIP walkthrough is the short version of the same grid. Homework: CS231N Spring 2025 Lecture 16 **4:18–17:35**, then Lecture 12 **59:07–end**. Stop before CoCa and LLaVA.
 
 ---
 
@@ -152,7 +152,7 @@ Watch [Yannic Kilcher: OpenAI CLIP, Connecting Text and Images](https://www.yout
 
 Pause on **zero-shot** (**9:00**) — class names as text — and on **InfoNCE / the \(N\times N\) matrix** (**14:40**). That matrix is the whole note.
 
-Homework: [Umar Jamil: CLIP — Paper explanation (training and inference)](https://www.youtube.com/watch?v=L3BTG8ETY_Y) (~14 min; the same matrix, then `"a photo of"` prompts). Week 5 owns the full CLIP paper; this week is the loss and the zero-shot trick.
+In class or Lab 4: [Umar Jamil: CLIP — Paper explanation (training and inference)](https://www.youtube.com/watch?v=L3BTG8ETY_Y) (~14 min; two towers at **3:14**, the matrix at **4:59**, InfoNCE at **6:48**, then `"a photo of"` at **8:03**). Homework: [CS231N Spring 2025 Lecture 16](https://www.youtube.com/watch?v=mQOK0Mfyrkk) **4:18–17:35**, stop before CoCa. Week 5 owns the full CLIP paper; this week is the loss and the zero-shot trick.
 
 ---
 

@@ -113,7 +113,7 @@ Attention cost is quadratic in the number of tokens: \(O((T+1)^{2})\) scores per
 
 ## 7. Teaching this note
 
-**~16 minutes.** Count patches on a square image, flatten one toy \(2\times 2\) patch, add [CLS]+positions, then “same block as Week 3, no causal mask.” Play Yannic Kilcher’s ViT paper video **6:55–16:30** (patches as tokens, then the architecture). Lab 4 will flatten patches in numpy; do one flatten on the board first. Do not train a ViT in this block.
+**~16 minutes.** Count patches on a square image, flatten one toy \(2\times 2\) patch, add [CLS]+positions, then “same block as Week 3, no causal mask.” Play Yannic Kilcher’s ViT paper video **6:55–16:30** (patches as tokens, then the architecture), or CS231N Spring 2025 Lecture 9 **0:00–14:13** for the same patch recipe. Lab 4 will flatten patches in numpy; do one flatten on the board first. Do not train a ViT in this block.
 
 ---
 
@@ -154,7 +154,7 @@ Watch [Yannic Kilcher: An Image is Worth 16x16 Words (Paper Explained)](https://
 
 Play **6:55–16:30**. Pause on **image patches as tokens**, the linear patch embedding, and positional encodings. That is the ViT; CLIP wraps an extra text tower around it. Skip the review rant at **0:30–5:20**.
 
-Homework: [Soheil Feizi, Vision Transformers](https://www.youtube.com/watch?v=Yt5tcbqLPxU) (~40 min; patches, `[CLS]`, and why a from-scratch ViT wants more data than a ResNet).
+Homework: [Stanford CS231N Spring 2025 Lecture 9](https://www.youtube.com/watch?v=PTypu6GqEd4) **0:00–14:13** (ViT recap; stop before detection), then [Soheil Feizi, Vision Transformers](https://www.youtube.com/watch?v=Yt5tcbqLPxU) (~40 min; patches, `[CLS]`, and why a from-scratch ViT wants more data than a ResNet). CS231N Lecture 8’s ViT tail starts around **1:04:40**.
 
 ---
 
