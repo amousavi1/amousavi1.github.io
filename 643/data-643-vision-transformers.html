@@ -3,10 +3,10 @@
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <title>4.2 Vision Transformers - DATA 443/643 - Ahmad Mousavi</title>
         <link rel="icon" href="../website-only/favicon.ico?v=3" sizes="any" />
         <link rel="icon" type="image/png" sizes="32x32" href="../website-only/assets/images/favicon-32.png?v=3" />
         <link rel="apple-touch-icon" href="../website-only/assets/images/apple-touch-icon.png?v=3" />
+        <title>4.2 Vision Transformers - DATA 443/643 - Ahmad Mousavi</title>
         <link rel="stylesheet" href="../website-only/assets/css/main.css" />
         <link rel="stylesheet" href="../website-only/assets/css/site.css?v=8" />
         <link rel="stylesheet" href="../website-only/assets/css/academicons.css" />
@@ -113,7 +113,7 @@
                     </header>
                     <section class="page__content" itemprop="text">
                         <p class="lecture-meta">
-                            <a href="data-643.html">DATA 443/643</a> &middot; <a href="data-643-week-4.html">Week 4</a> &middot; <a href="files/vision-transformers.pdf" target="_blank" rel="noopener">PDF</a> &middot; <a href="files/slides/4.2-vision-transformers.pdf" target="_blank" rel="noopener">Slides</a>
+                            <a href="data-643.html">DATA 443/643</a> &middot; Week 4 &middot; <a href="files/vision-transformers.pdf" target="_blank" rel="noopener">PDF</a> &middot; <a href="files/slides/4.2-vision-transformers.pdf" target="_blank" rel="noopener">Slides</a>
                         </p>
                         <p>
                             Non-overlapping patches, a linear map, positions, no causal mask.
@@ -126,7 +126,7 @@
 <p><img alt="An image cut into a sequence of patches" src="files/graphics/4.2-vision-transformers/patches.png" /></p>
 <p>The sequence length for a tiled image is</p>
 <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>N</mi><mo>&#x0003D;</mo><mi>H</mi><mi>W</mi><mo>&#x0002F;</mo><msup><mi>P</mi><mrow><mn>2</mn></mrow></msup><mo>&#x0002E;</mo></mrow></math>
-<p>A CNN shares a small kernel and builds a hierarchy. A ViT sees global context in layer 1, at <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>O</mi><mo stretchy="false">&#x00028;</mo><msup><mi>N</mi><mrow><mn>2</mn></mrow></msup><mo stretchy="false">&#x00029;</mo></mrow></math> cost. For a 224 image and <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>P</mi><mo>&#x0003D;</mo><mn>16</mn></mrow></math>, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi><mo>&#x0003D;</mo><mn>196</mn></mrow></math>, which is a short paragraph.</p>
+<p>A CNN shares a small kernel and builds a hierarchy. A ViT sees global context in layer 1, at <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>O</mi><mo stretchy="false">&#x00028;</mo><msup><mi>N</mi><mrow><mn>2</mn></mrow></msup><mo stretchy="false">&#x00029;</mo></mrow></math> cost. For a 224 image and <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>P</mi><mo>&#x0003D;</mo><mn>16</mn></mrow></math>, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi><mo>&#x0003D;</mo><mn>196</mn></mrow></math>, which is a short paragraph. Stanford CS231N 2026 Lecture 9 opens on this patch recipe: flatten, linear map, positions, then the Week 3 encoder.</p>
 <p>Flattening a <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>16</mn><mo>&#x000D7;</mo><mn>16</mn><mo>&#x000D7;</mo><mn>3</mn></mrow></math> patch is <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>768</mn></mrow></math> numbers. That linear map is the same as a convolution with kernel <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>P</mi></mrow></math>, stride <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>P</mi></mrow></math>, and <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>d</mi></mrow></math> output channels. RGB is just three extra channels in the flatten.</p>
 <p>Do not count overlapping CNN windows and then write <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi><mo>&#x0003D;</mo><mi>H</mi><mi>W</mi><mo>&#x0002F;</mo><msup><mi>P</mi><mrow><mn>2</mn></mrow></msup></mrow></math>. ViT patches <strong>tile</strong>.</p>
 <hr />
@@ -188,7 +188,7 @@
 <p><strong>When not to.</strong> Do not train a ViT from scratch on 800 scans. Start from a pretrained tower. Do not count overlapping CNN windows and then write <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi><mo>&#x0003D;</mo><mi>H</mi><mi>W</mi><mo>&#x0002F;</mo><msup><mi>P</mi><mrow><mn>2</mn></mrow></msup></mrow></math>.</p>
 <hr />
 <h2>7. Teaching this note</h2>
-<p><strong>~16 minutes.</strong> Count patches on a square image, flatten one toy <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn><mo>&#x000D7;</mo><mn>2</mn></mrow></math> patch, add [CLS]+positions, then “same block as Week 3, no causal mask.” Play the <strong>patch embedding</strong> stretch of the Umar Jamil video. Lab 4 will flatten patches in numpy; do one flatten on the board first. Do not train a ViT in this block.</p>
+<p><strong>~16 minutes.</strong> Count patches on a square image, flatten one toy <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn><mo>&#x000D7;</mo><mn>2</mn></mrow></math> patch, add [CLS]+positions, then “same block as Week 3, no causal mask.” Play Yannic Kilcher’s ViT paper video <strong>6:55–16:30</strong> (patches as tokens, then the architecture). Lab 4 will flatten patches in numpy; do one flatten on the board first. Do not train a ViT in this block.</p>
 <hr />
 <h2>8. Worked example</h2>
 <p>Image <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>H</mi><mo>&#x0003D;</mo><mi>W</mi><mo>&#x0003D;</mo><mn>4</mn></mrow></math>, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>P</mi><mo>&#x0003D;</mo><mn>2</mn></mrow></math>, 1 channel. Then <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi><mo>&#x0003D;</mo><mn>4</mn></mrow></math> patches. Top-left patch</p>
@@ -209,8 +209,9 @@
 </ul>
 <hr />
 <h2>10. Video</h2>
-<p>Watch <a href="https://www.youtube.com/watch?v=j6kuzuy2ZZo">Umar Jamil: Vision Transformer / VLM walkthrough</a>.</p>
-<p>Pause on <strong>image patches as tokens</strong>, the linear patch embedding, and positional encodings. That is the ViT; CLIP/BLIP wrap extra towers around it.</p>
+<p>Watch <a href="https://www.youtube.com/watch?v=TrdevFK_am4">Yannic Kilcher: An Image is Worth 16x16 Words (Paper Explained)</a>.</p>
+<p>Play <strong>6:55–16:30</strong>. Pause on <strong>image patches as tokens</strong>, the linear patch embedding, and positional encodings. That is the ViT; CLIP wraps an extra text tower around it. Skip the review rant at <strong>0:30–5:20</strong>.</p>
+<p>Homework: <a href="https://www.youtube.com/watch?v=Yt5tcbqLPxU">Soheil Feizi, Vision Transformers</a> (~40 min; patches, <code>[CLS]</code>, and why a from-scratch ViT wants more data than a ResNet).</p>
 <hr />
 <h2>11. Practice</h2>
 <ol>
@@ -244,7 +245,7 @@
         <div class="page__footer">
             <footer>
                 <div class="page__footer-copyright">&copy; 2026 Ahmad Mousavi</div>
-                <div class="page__footer-updated">Last updated: <time class="js-site-last-updated" datetime="2026-12-22T06:32:00-05:00">December 22, 2026, 6:32 AM EST</time></div>
+                <div class="page__footer-updated">Last updated: <time class="js-site-last-updated" datetime="2026-12-22T14:20:00-05:00">December 22, 2026, 2:20 PM EST</time></div>
             </footer>
         </div>
 

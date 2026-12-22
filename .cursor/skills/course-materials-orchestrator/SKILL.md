@@ -39,3 +39,7 @@ Topic: Sequence models, RNNs, BPTT, vanishing/exploding gradients, LSTMs, GRUs, 
 ## Week 3 starting point
 
 Topic: Attention, self-attention QKV, the transformer block, GPT vs BERT. Notes: 3.1–3.4 and Lab 3. Do not steal Week 4 ViT or CLIP. Keep the five most relevant papers on the week page.
+
+## Week 4 starting point
+
+Topic: Multimodal jobs, joint vs coordinated towers, vision transformers on patches, contrastive InfoNCE, and zero-shot prompts. Notes: 4.1–4.3 and Lab 4. Week 5 owns the full CLIP and BLIP papers; this week is the loss, the patch recipe, and the five multimodal jobs. Keep the five most relevant papers on the week page.

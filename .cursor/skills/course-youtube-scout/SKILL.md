@@ -36,3 +36,7 @@ RNNs, vanishing gradients, LSTMs, GRUs, and seq2seq. Do not steal Week 3 attenti
 ## Week 3 topic
 
 Attention, self-attention, transformers, GPT, and BERT. Do not steal Week 4 ViT or CLIP videos. If a lecture mixes RNNs and attention, assign only the attention portion.
+
+## Week 4 topic
+
+Multimodal foundations, vision transformers, contrastive learning, and zero-shot transfer. Do not steal Week 5 BLIP, captioning, or retrieval-bias videos. If a CLIP video covers the full paper, assign only the two-tower, InfoNCE, and zero-shot stretch.

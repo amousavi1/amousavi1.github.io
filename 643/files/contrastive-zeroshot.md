@@ -10,7 +10,7 @@ These notes match the lecture slides. Use **(slides)** on the course hub for the
 
 ![Matched pairs on the diagonal](files/graphics/4.3-contrastive-zeroshot/contrastive.png)
 
-This is coordinated representation (note **4.1**) with a specific loss. You never fuse pixels and words into one vector during pretraining; you only score pairs. SimCLR is the vision-only cousin (two crops of the same image). We cite it; we do not assign it.
+This is coordinated representation (note **4.1**) with a specific loss. You never fuse pixels and words into one vector during pretraining; you only score pairs. SimCLR is the vision-only cousin (two crops of the same image, same InfoNCE shape). Stanford CS231N 2026 Lecture 12 and MIT 6.7960 Fall 2024 Lecture 12 teach that vision-only grid; CS231N Lecture 16 then puts a text tower on the other side. We assign SimCLR as a recommended paper; Lab 4 stays image–text.
 
 **Zero-shot** classification is: classify by nearest prompt, not a \(C\)-way trained head. At test time, encode the image once. Encode prompts `"a photo of a dog"`, `"a photo of a cat"`, and so on. Take the nearest prompt. There is no trained softmax over ImageNet. New classes are new strings.
 
@@ -115,7 +115,7 @@ Both are transfer. Zero-shot is what makes CLIP a **foundation** model. Captioni
 
 ## 8. Teaching this note
 
-**~18 minutes.** Draw the \(N\times N\) grid, mark the diagonal, write InfoNCE for \(N=2\), then swap the text side for class prompts, then probe vs zero-shot. Play the CLIP video on **zero-shot** and **the similarity matrix** (**9:00–22:25**). Lab 4’s tiny InfoNCE is this grid with \(N=4\).
+**~18 minutes.** Draw the \(N\times N\) grid, mark the diagonal, write InfoNCE for \(N=2\), then swap the text side for class prompts, then probe vs zero-shot. Play the CLIP video on **zero-shot** and **the similarity matrix** (**9:00–22:25**). Lab 4’s tiny InfoNCE is this grid with \(N=4\). Homework: Umar Jamil’s 14-minute CLIP training-and-inference walkthrough, then CS231N 2026 Lecture 16 only through CLIP zero-shot. Stop before LLaVA.
 
 ---
 
@@ -151,6 +151,8 @@ Zero-shot: image \(\boldsymbol{v}=\begin{bmatrix}1\\0\end{bmatrix}\), prompts \(
 Watch [Yannic Kilcher: OpenAI CLIP, Connecting Text and Images](https://www.youtube.com/watch?v=T9XSU0pKX2E).
 
 Pause on **zero-shot** (**9:00**) — class names as text — and on **InfoNCE / the \(N\times N\) matrix** (**14:40**). That matrix is the whole note.
+
+Homework: [Umar Jamil: CLIP — Paper explanation (training and inference)](https://www.youtube.com/watch?v=L3BTG8ETY_Y) (~14 min; the same matrix, then `"a photo of"` prompts). Week 5 owns the full CLIP paper; this week is the loss and the zero-shot trick.
 
 ---
 

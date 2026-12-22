@@ -8,6 +8,8 @@ Module 2 leaves pure text. **Multimodal** systems see more than one stream: imag
 
 **Multimodal learning** is not “glue an image to a caption.” It is a family of jobs on more than one stream of data. Baltrušaitis et al. name five of them: **representation, alignment, fusion, translation, co-learning**. A model can score a pair (CLIP) without ever decoding a sentence. Another model can write a caption (BLIP) without being a good retriever. The word “multimodal” without the job is not a method.
 
+Liang, Zadeh, and Morency (2022) regroup the same field as six challenges: representation, alignment, reasoning, generation, transference, and quantification. CMU 11-777 Fall 2026 still teaches that map. This hour keeps the five verbs because they match the jobs a project must name. Generation is translation plus other writers. Quantification is Week 5’s bias hour.
+
 ![Represent, align, fuse, translate, co-learn](files/graphics/4.1-multimodal-foundations/five-challenges.png)
 
 | Job | Question | This course |
@@ -109,7 +111,7 @@ is a fused vector of width \(h\). You need **both** streams at test time, and a 
 
 ## 7. Teaching this note
 
-**~16 minutes.** Five-job table, then joint vs coordinated with the 2-D cosine example. Play Yannic Kilcher CLIP **4:40–14:40** (two towers as a coordinated space). Zero-shot details wait for 4.3; captioning waits for BLIP.
+**~16 minutes.** Five-job table, then joint vs coordinated with the 2-D cosine example. Play Yannic Kilcher CLIP **4:40–14:40** (two towers as a coordinated space). Homework: CMU 11-777 Fall 2023 Lecture 3.2 on coordinated representations, and MIT How2AI Spring 2025 Lecture 4 on alignment. Zero-shot details wait for 4.3; captioning waits for BLIP.
 
 ---
 
@@ -143,6 +145,8 @@ If the image is missing, a joint MLP trained on concatenations cannot score the 
 Watch [Yannic Kilcher: OpenAI CLIP, Connecting Text and Images](https://www.youtube.com/watch?v=T9XSU0pKX2E).
 
 Play **4:40–14:40**. Pause when the two encoders emit vectors in one space, and when a cosine (not a concatenating MLP) is the interaction. That is coordinated representation.
+
+Homework, if you want the university lecture: [CMU 11-777 Fall 2023 Lecture 3.2, Multimodal Coordination and Fission](https://www.youtube.com/watch?v=8sQDq5XzXDA), and [MIT How2AI Spring 2025 Lecture 4, Multimodal Alignment](https://www.youtube.com/watch?v=kixc1mh55yY) from **18:34** (six challenges) and **36:10** (contrastive alignment). The newer [MIT How2AI Spring 2026 Lecture 5](https://www.youtube.com/watch?v=u-H43tRgYJg) covers the same alignment job; skip the opening fusion recap. Skip fusion-as-captioning; that is later.
 
 ---
 

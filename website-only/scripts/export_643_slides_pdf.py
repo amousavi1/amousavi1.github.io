@@ -1418,7 +1418,7 @@ DECKS = [
                 "title": "Multimodal Foundations",
                 "subtitle": "DATA 443/643  ·  Week 4, note 4.1",
                 "meta": "Week 4  ·  American University  ·  Ahmad Mousavi",
-                "credit": "Ideas from CMU 11-777 (five jobs; joint vs coordinated). Original slides; that course is not copied.",
+                "credit": "Ideas from CMU 11-777 Fall 2026 (five jobs; joint vs coordinated). Original slides; that course is not copied.",
             },
             {
                 "layout": "agenda",
@@ -1489,7 +1489,7 @@ DECKS = [
                 "title": "Vision Transformers",
                 "subtitle": "DATA 443/643  ·  Week 4, note 4.2",
                 "meta": "Week 4  ·  American University  ·  Ahmad Mousavi",
-                "credit": "Ideas from Stanford CS231N 2025 L8 (ViT patches). Original slides; that course is not copied.",
+                "credit": "Ideas from Stanford CS231N 2026 L9 (ViT patches). Original slides; that course is not copied.",
             },
             {
                 "layout": "agenda",
@@ -1561,7 +1561,7 @@ DECKS = [
                 "title": "Contrastive Learning and Zero-Shot Transfer",
                 "subtitle": "DATA 443/643  ·  Week 4, note 4.3",
                 "meta": "Week 4  ·  American University  ·  Ahmad Mousavi",
-                "credit": "Ideas from Stanford CS231N 2025 L16 (InfoNCE, zero-shot prompts). Original slides; that course is not copied.",
+                "credit": "Ideas from Stanford CS231N 2026 L12 and L16 (InfoNCE, zero-shot prompts). Original slides; that course is not copied.",
             },
             {
                 "layout": "agenda",

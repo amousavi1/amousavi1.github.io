@@ -16,7 +16,7 @@ The sequence length for a tiled image is
 N = HW/P^{2}.
 \]
 
-A CNN shares a small kernel and builds a hierarchy. A ViT sees global context in layer 1, at \(O(N^{2})\) cost. For a 224 image and \(P=16\), \(N=196\), which is a short paragraph.
+A CNN shares a small kernel and builds a hierarchy. A ViT sees global context in layer 1, at \(O(N^{2})\) cost. For a 224 image and \(P=16\), \(N=196\), which is a short paragraph. Stanford CS231N 2026 Lecture 9 opens on this patch recipe: flatten, linear map, positions, then the Week 3 encoder.
 
 Flattening a \(16\times 16\times 3\) patch is \(768\) numbers. That linear map is the same as a convolution with kernel \(P\), stride \(P\), and \(d\) output channels. RGB is just three extra channels in the flatten.
 
@@ -113,7 +113,7 @@ Attention cost is quadratic in the number of tokens: \(O((T+1)^{2})\) scores per
 
 ## 7. Teaching this note
 
-**~16 minutes.** Count patches on a square image, flatten one toy \(2\times 2\) patch, add [CLS]+positions, then “same block as Week 3, no causal mask.” Play the **patch embedding** stretch of the Umar Jamil video. Lab 4 will flatten patches in numpy; do one flatten on the board first. Do not train a ViT in this block.
+**~16 minutes.** Count patches on a square image, flatten one toy \(2\times 2\) patch, add [CLS]+positions, then “same block as Week 3, no causal mask.” Play Yannic Kilcher’s ViT paper video **6:55–16:30** (patches as tokens, then the architecture). Lab 4 will flatten patches in numpy; do one flatten on the board first. Do not train a ViT in this block.
 
 ---
 
@@ -150,9 +150,11 @@ You do not implement ViT from random init in this course. You count patches, you
 
 ## 10. Video
 
-Watch [Umar Jamil: Vision Transformer / VLM walkthrough](https://www.youtube.com/watch?v=j6kuzuy2ZZo).
+Watch [Yannic Kilcher: An Image is Worth 16x16 Words (Paper Explained)](https://www.youtube.com/watch?v=TrdevFK_am4).
 
-Pause on **image patches as tokens**, the linear patch embedding, and positional encodings. That is the ViT; CLIP/BLIP wrap extra towers around it.
+Play **6:55–16:30**. Pause on **image patches as tokens**, the linear patch embedding, and positional encodings. That is the ViT; CLIP wraps an extra text tower around it. Skip the review rant at **0:30–5:20**.
+
+Homework: [Soheil Feizi, Vision Transformers](https://www.youtube.com/watch?v=Yt5tcbqLPxU) (~40 min; patches, `[CLS]`, and why a from-scratch ViT wants more data than a ResNet).
 
 ---
 

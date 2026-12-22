@@ -31,3 +31,7 @@ RNNs, BPTT, vanishing and exploding gradients, LSTMs, GRUs, encoder-decoder seq2
 ## Week 3 topic
 
 Attention, transformers, GPT, and BERT. Do not pick ViT or CLIP papers as the Week 3 five.
+
+## Week 4 topic
+
+Multimodal learning, vision transformers, contrastive learning, and zero-shot transfer. CLIP may appear for the loss and zero-shot idea; leave BLIP, captioning, and retrieval-bias papers for Week 5.

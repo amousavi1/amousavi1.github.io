@@ -483,8 +483,8 @@ VIDEOS = {
         "https://www.youtube.com/watch?v=T9XSU0pKX2E",
     ),
     "vision-transformers": (
-        "Umar Jamil: Vision Transformer explained (watch the patch embedding section)",
-        "https://www.youtube.com/watch?v=j6kuzuy2ZZo",
+        "Yannic Kilcher: An Image is Worth 16x16 Words (watch the patch embedding and architecture)",
+        "https://www.youtube.com/watch?v=TrdevFK_am4",
     ),
     "contrastive-zeroshot": (
         "Yannic Kilcher: OpenAI CLIP (InfoNCE batch and zero-shot prompts)",
@@ -720,11 +720,13 @@ WEEKS = {
         "labs": [("lab-4-patches-contrastive", False)],
         "readings": [
             ("Baltrušaitis, Ahuja, Morency: Multimodal machine learning (the five challenges)", "https://arxiv.org/abs/1705.09406"),
-            ("CMU 11-777: Multimodal Machine Learning (joint vs coordinated; copy slogans, skip DCCA)", "https://cmu-multicomp-lab.github.io/mmml-course/fall2023/"),
+            ("CMU 11-777 Fall 2026: Multimodal Machine Learning (joint vs coordinated; copy slogans, skip DCCA)", "https://multicomp.cs.cmu.edu/mmml-course/fall2026/"),
             ("Dosovitskiy et al., An image is worth 16x16 words (ViT; architecture, not the full scaling appendix)", "https://arxiv.org/abs/2010.11929"),
-            ("Stanford CS231N 2025 L8: attention and transformers, including ViT patchification", "https://cs231n.stanford.edu/slides/2025/lecture_8.pdf"),
+            ("Stanford CS231N 2026 L9: ViT patches, CLS, and no causal mask", "https://cs231n.stanford.edu/slides/2026/lecture_9.pdf"),
+            ("Chen et al., SimCLR (vision-only InfoNCE; two crops of one image)", "https://arxiv.org/abs/2002.05709"),
             ("Oord et al., Contrastive predictive coding (InfoNCE; cite the loss, skip the audio CPC setup)", "https://arxiv.org/abs/1807.03748"),
-            ("Stanford CS231N 2025 L16: vision and language (CLIP contrastive, zero-shot, a photo of)", "https://cs231n.stanford.edu/slides/2025/lecture_16.pdf"),
+            ("Stanford CS231N 2026 L12: self-supervised learning (contrastive InfoNCE, SimCLR)", "https://cs231n.stanford.edu/slides/2026/lecture_12.pdf"),
+            ("Stanford CS231N 2026 L16: vision and language (CLIP contrastive, zero-shot, a photo of; stop before LLaVA)", "https://cs231n.stanford.edu/slides/2026/lecture_16.pdf"),
             ("Radford et al., CLIP (Week 5 owns the paper; this week is the loss and zero-shot)", "https://arxiv.org/abs/2103.00020"),
         ],
         "discussion": [

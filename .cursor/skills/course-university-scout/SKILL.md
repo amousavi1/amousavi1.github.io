@@ -36,3 +36,7 @@ RNNs, language modeling, BPTT, LSTMs/GRUs, and encoder-decoder models. Prefer 20
 ## Week 3 topic
 
 Attention, transformers, GPT, and BERT. Prefer 2024–2026 lecture slides. ViT and CLIP lectures belong to Week 4.
+
+## Week 4 topic
+
+Multimodal foundations, vision transformers, contrastive learning, and zero-shot transfer. Prefer 2024–2026 lecture slides. Full CLIP retrieval, BLIP, and captioning belong to Week 5.
