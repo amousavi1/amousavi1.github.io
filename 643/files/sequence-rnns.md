@@ -135,7 +135,7 @@ Perplexity is \(\exp(\text{mean NLL})\) in nats (or \(2^{\text{mean NLL}}\) in b
 
 ## 7. Teaching this note
 
-**~18 minutes.** Why a window is not enough, then the cell, then unroll three tokens with **shared** \(W_h\), then the 2-D numeric table, then the RNN-LM diagram so next-token NLL has a hidden state. Play **0:00–12:00** of StatQuest RNNs (the loop and the unroll). Save vanishing gradients for note 2.2 even if the video teases them.
+**~18 minutes.** Why a window is not enough, then the cell, then unroll three tokens with **shared** \(W_h\), then the 2-D numeric table, then the RNN-LM diagram so next-token NLL has a hidden state. Play **4:13–16:37** of StatQuest RNNs (the loop and the unroll; skip the opening song). Save vanishing gradients for note 2.2 even if the video teases them.
 
 ---
 
@@ -175,7 +175,7 @@ Watch [StatQuest: Recurrent Neural Networks, Clearly Explained](https://www.yout
 
 Pause on the first unroll (same weights copied) and on the moment the hidden state is described as memory. Skip any long software demo; the board math is the point.
 
-Homework: [Stanford CS224N Spring 2024 Lecture 5](https://www.youtube.com/watch?v=fyc0Jzr74y4) from the RNN language-model block (after the opening neural-net recap). Pause on teacher forcing and on the claim that the hidden state is supposed to hold the whole past.
+Homework: [Stanford CS224N Spring 2024 Lecture 5](https://www.youtube.com/watch?v=fyc0Jzr74y4) from **50:47**, the RNN language-model block after the opening neural-net recap. Pause on teacher forcing and on the claim that the hidden state is supposed to hold the whole past.
 
 ---
 

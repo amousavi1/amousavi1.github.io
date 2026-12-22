@@ -128,7 +128,7 @@ That is the same as \(g \leftarrow g \cdot \min(1, C/\lVert g\rVert)\) in one di
 
 ## 7. Teaching this note
 
-**~18 minutes.** BPTT as a **sum over copies**, then the product of Jacobians, then the 1-D geometric example (\(0.5^{T}\) vs \(1.5^{T}\)), then \(\lvert\lambda_{\max}\rvert^t\), then clipping as a cap on a tall arrow. Play the vanishing/exploding opening of CS224N 2024 Lecture 6 (about the first **20 minutes**). LSTM details wait for 2.3.
+**~18 minutes.** BPTT as a **sum over copies**, then the product of Jacobians, then the 1-D geometric example (\(0.5^{T}\) vs \(1.5^{T}\)), then \(\lvert\lambda_{\max}\rvert^t\), then clipping as a cap on a tall arrow. Play the vanishing/exploding and clipping stretch of CS224N 2024 Lecture 6 (about **9:12–20:21**). LSTM details wait for 2.3.
 
 ---
 
@@ -163,11 +163,11 @@ Vector clip: \(\boldsymbol{g}=[-6,8]\) has Euclidean norm \(10\). With \(c=1\), 
 
 ## 10. Video
 
-Watch [Stanford CS224N Spring 2024 Lecture 6](https://www.youtube.com/watch?v=Ba6Fn1-Jsfw), the exploding and vanishing gradients opening (about **0:00–20:00**).
+Watch [Stanford CS224N Spring 2024 Lecture 6](https://www.youtube.com/watch?v=Ba6Fn1-Jsfw), the exploding and vanishing gradients opening (about **9:12–20:21**).
 
 Pause on the product of Jacobians and on clipping as a shorter step. LSTM starts after that block; save it for note 2.3. The later NMT introduction belongs to note 2.4.
 
-Optional extra: [MIT 6.S191 2026 Lecture 2](https://www.youtube.com/watch?v=d02VkQ9MP44), the BPTT and vanishing/exploding stretch. Stop before the attention half of that lecture.
+Homework extras: [Stanford CS231N Spring 2025 Lecture 7](https://www.youtube.com/watch?v=kG2lAPBF7zA) for BPTT, truncated BPTT, and clipping (skip the captioning stretch), and [CMU 11-785 Spring 2026 Lecture 14](https://www.youtube.com/watch?v=Nk_vT-nnf1Y) for the eigenvalue picture of memory. Optional: [MIT 6.S191 2026 Lecture 2](https://www.youtube.com/watch?v=d02VkQ9MP44), the BPTT and vanishing/exploding stretch. Stop before the attention half of that lecture.
 
 ---
 

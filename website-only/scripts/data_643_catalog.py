@@ -447,11 +447,11 @@ VIDEOS = {
         "https://www.youtube.com/watch?v=zduSFxRajkE",
     ),
     "sequence-rnns": (
-        "StatQuest: Recurrent Neural Networks, Clearly Explained (~21 min)",
+        "StatQuest: Recurrent Neural Networks, Clearly Explained (~17 min)",
         "https://www.youtube.com/watch?v=AsNTP8Kwu80",
     ),
     "vanishing-gradients": (
-        "Stanford CS224N Spring 2024 Lecture 6: vanishing and exploding gradients (0:00–20:00)",
+        "Stanford CS224N Spring 2024 Lecture 6: vanishing and exploding gradients (9:12–20:21)",
         "https://www.youtube.com/watch?v=Ba6Fn1-Jsfw",
     ),
     "lstm-gru": (
@@ -674,6 +674,7 @@ WEEKS = {
             ("Stanford CS224N W26 L4: language models, RNNs, and the seq2seq bottleneck (skip any later attention lecture)", "https://web.stanford.edu/class/cs224n/slides_w26/cs224n-2026-lecture04-rnnlm.pdf"),
             ("Stanford CS231N Lecture 7: RNNs, BPTT, singular values (copy the computational-graph form)", "https://cs231n.stanford.edu/slides/2026/lecture_7.pdf"),
             ("CMU 11-711 Spring 2026 Lecture 4: recurrent nets, gates, encoder-decoder (stop before attention)", "https://cmu-l3.github.io/anlp-spring2026/static_files/anlp-s2026-04-rnns.pdf"),
+            ("CMU 11-785 Fall 2026 Lecture 14: stability analysis and LSTMs (eigenvalue slogan)", "https://deeplearning.cs.cmu.edu/F26/documents/slides/lec14.recurrent.pdf"),
             ("Understanding LSTM networks (Olah), after 2.3", "https://colah.github.io/posts/2015-08-Understanding-LSTMs/"),
         ],
         "discussion": [
