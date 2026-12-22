@@ -607,8 +607,8 @@ VIDEOS = {
 
 VIDEO_EXTRA = {
     "course-map": (
-        "MIT 6.S191 2025 Lecture 1: Introduction to Deep Learning (~69 min, homework)",
-        "https://www.youtube.com/watch?v=alfdI7S6wCY",
+        "MIT 6.S191 2026 Lecture 1: Introduction to Deep Learning (~56 min, homework)",
+        "https://www.youtube.com/watch?v=II4giR4vOOo",
     ),
     "gpt-bert": (
         "CodeEmporium: BERT Neural Network — EXPLAINED!",
@@ -634,8 +634,16 @@ WEEKS = {
             ("Nielsen, Neural Networks and Deep Learning, Ch. 1 (gradient descent; stop before long MNIST)", "http://neuralnetworksanddeeplearning.com/chap1.html"),
             ("Jurafsky & Martin, Speech and Language Processing, Ch. 5 Embeddings (draft of 19 Aug 2026)", "https://web.stanford.edu/~jurafsky/slp3/5.pdf"),
             ("Stanford CS224N W26 L2: word vectors (copy intuitions; skip the skip-gram Jacobian)", "https://web.stanford.edu/class/cs224n/slides_w26/cs224n-2026-lecture02-wordvecs.pdf"),
+            ("Stanford CS224N W26 L3: neural network foundations", "https://web.stanford.edu/class/cs224n/slides_w26/cs224n-2026-lecture03-neuralnets.pdf"),
             ("Stanford CS224N W26 tokenization lecture (BPE, WordPiece, Unigram)", "https://web.stanford.edu/class/cs224n/slides_w26/cs224n-2026-lecture14-guest-julie-tokenization-multilinguality.pdf"),
+            ("Stanford CS336 Spring 2026 Lecture 1: overview and tokenization", "https://cs336.stanford.edu/"),
+            ("CS231N 2026 Lecture 4: neural networks and backpropagation", "https://cs231n.stanford.edu/slides/2026/lecture_4.pdf"),
             ("CS231N notes: neuron, backprop as gates, SGD", "https://cs231n.github.io/neural-networks-1/"),
+            ("CMU 11-711 Spring 2026 Lecture 2: learned representations", "https://cmu-l3.github.io/anlp-spring2026/static_files/anlp-s2026-02-representations.pdf"),
+            ("Berkeley CS 288 Spring 2026 Lecture 3: word representation", "https://cal-cs288.github.io/sp26/assets/slides/CS288_sp26_03_Word_Representation.pdf"),
+            ("Princeton COS 484 Spring 2026 Lecture 3: word embeddings", "https://princeton-nlp.github.io/cos484/lectures/L3_sp26.pdf"),
+            ("UW CSE 447/517 Winter 2026: words and tokens", "https://minneker.github.io/nlp-26wi/assets/lectures/02-words-and-tokens-cc.pdf"),
+            ("MIT 6.S191 2026 Lecture 1 slides", "https://introtodeeplearning.com/2026/slides/6S191_MIT_DeepLearning_L1.pdf"),
         ],
         "discussion": [
             "Intrinsic vs. extrinsic evaluation of embeddings: which number belongs in a project report, and which one is for debugging?",

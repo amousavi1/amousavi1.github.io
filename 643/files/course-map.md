@@ -131,7 +131,9 @@ In class: [Karpathy: Intro to Large Language Models](https://www.youtube.com/wat
 
 Homework: finish **0:00–20:00**. Pause at **0:20** (an LLM is two files: weights + a little code), **4:17** (pretraining as next-token compression of the internet), **8:58** (“dreams” / fluent but ungrounded text), and **14:14** (fine-tuning into an assistant). Stop at the **17:52** summary. The rest of the hour is optional.
 
-Also after class, not in the meeting: [MIT 6.S191 2025 Lecture 1](https://www.youtube.com/watch?v=alfdI7S6wCY) (foundations of deep learning, ~69 min). The older 6.S191 cut from perceptron through gradient descent remains a shorter twin of notes 1.2–1.3: [ErnWZxJovaM](https://www.youtube.com/watch?v=ErnWZxJovaM), ~17:20–44:22.
+Then watch [Karpathy: Deep Dive into LLMs like ChatGPT](https://www.youtube.com/watch?v=7xTGNNLPyMI), **0:00–42:52** (tokenization, next-token training, inference, Llama 3.1). Stop before post-training.
+
+Also after class, not in the meeting: [MIT 6.S191 2026 Lecture 1](https://www.youtube.com/watch?v=II4giR4vOOo) (foundations of deep learning, ~56 min). Start at the perceptron around **15:27**.
 
 ---
 
@@ -143,9 +145,9 @@ Karpathy’s intro talk is this note’s video. For the rest of Week 1, read rat
 - Nielsen, *Neural Networks and Deep Learning*, Chapter 1 on gradient descent (stop before the long MNIST writeup): [neuralnetworksanddeeplearning.com/chap1.html](http://neuralnetworksanddeeplearning.com/chap1.html)
 - Jurafsky & Martin, *Speech and Language Processing* (draft of 19 August 2026), **Chapter 5 Embeddings**: [web.stanford.edu/~jurafsky/slp3/5.pdf](https://web.stanford.edu/~jurafsky/slp3/5.pdf). The live draft moved vector semantics here; do not follow an older “Chapter 6 = embeddings” label.
 - Mikolov et al. (2013a), *Efficient estimation of word representations*, §§1–3: [arXiv:1301.3781](https://arxiv.org/abs/1301.3781)
-- Sennrich, Haddow, Birch (2016), *Neural machine translation of rare words with subword units*, §3.2 BPE: [arXiv:1508.07909](https://arxiv.org/abs/1508.07909)
+- Sennrich, Haddow, Birch (2016), *Neural machine translation of rare words with subword units*, §3.2 BPE: [ACL P16-1162](https://aclanthology.org/P16-1162/)
 
-The week page lists the five **most relevant papers**. Cite, do not assign in full: Rumelhart, Hinton, Williams (1986) on backpropagation; Mikolov et al. (2013b) on negative sampling; Peters et al. (2018) on ELMo.
+The week page lists the five **most relevant papers**: Mikolov 2013, Bengio 2003, GloVe 2014, BPE 2016, and Rumelhart, Hinton, Williams 1986. Cite, do not assign in full: Mikolov et al. (2013b) on negative sampling; Bojanowski et al. (2017) on fastText; Peters et al. (2018) on ELMo.
 
 Related university courses appear on the Week 1 page. They are not homework.
 

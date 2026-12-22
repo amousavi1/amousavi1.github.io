@@ -151,6 +151,8 @@ Homework: [Karpathy: Let’s build the GPT Tokenizer](https://www.youtube.com/wa
 
 Pause at **5:50** (tokenization in a web UI), **23:50** (BPE walkthrough), and **39:20** (the tokenizer is a separate stage). Stop the required watch at **35:00** unless you are implementing minBPE.
 
+Also homework: [Stanford CS336 Spring 2026 Lecture 1](https://www.youtube.com/watch?v=JuoVZkPBiKk) from **60:23** (why characters, bytes, and words fail, then BPE).
+
 ---
 
 ## 12. Practice

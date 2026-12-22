@@ -197,6 +197,8 @@ Watch [StatQuest: Word Embedding and Word2Vec, Clearly Explained](https://www.yo
 
 Pause on skip-gram vs. CBOW, and on the moment the hidden weights become the embedding table. You can skip the neural-net-from-scratch recap if note 1.2 already landed.
 
+Homework, after StatQuest: [Stanford CS224N Spring 2024 Lecture 1](https://www.youtube.com/watch?v=DzpHeXVSC5I) from **28:01** (one-hot limits, then Word2Vec), then the GloVe block in [Lecture 2](https://www.youtube.com/watch?v=nBor4jfWetQ) **40:15–51:08**.
+
 ---
 
 ## 12. Practice
