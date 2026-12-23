@@ -1,6 +1,6 @@
 These notes match the lecture slides. Use **(slides)** on the course hub for the deck.
 
-Two audio systems you will cite: **Whisper** transcribes (encoder–decoder), **CLAP** retrieves (two towers, like CLIP). Same spectrogram tokens, different heads. Whisper takes log-mel in, two convs, a transformer encoder, a GPT-style decoder, 30-second chunks, and no CTC. If someone says “both take spectrograms so they are the same,” point at the head.
+Two audio systems you will cite: **Whisper** transcribes (encoder–decoder), **CLAP** retrieves (two towers, like CLIP). Same spectrogram tokens, different heads. Whisper takes log-mel in, two convs, a transformer encoder, a GPT-style decoder, 30-second chunks, and no CTC. A third family sits beside them: **wav2vec 2.0** and **HuBERT** are self-supervised speech encoders. They learn from unlabeled audio, then a small head is trained where transcripts are scarce. If someone says “both take spectrograms so they are the same,” point at the head.
 
 ---
 
@@ -20,6 +20,8 @@ The output is text, plus special tokens for language, timestamps, and task (tran
 
 Zero-shot tagging: encode `"a dog barking"`, rank clips by cosine. Retrieval both ways. It is not a transcriber. If you need words, use Whisper (or a CTC ASR). If you need “find the clip that matches this sentence,” use CLAP.
 
+**wav2vec 2.0** (Baevski et al., 2020) and **HuBERT** (Hsu et al., 2021) are encoder-only. wav2vec 2.0 masks latent speech frames and solves a contrastive task over quantized units. HuBERT predicts masked hidden units from an offline clustering step, BERT-style. Neither writes a transcript until you add a head. Stanford CS224S 2025 Lecture 13 is the speech-foundation-model lecture for this stretch: unlabeled hours are thick; paired transcripts are thinner. Whisper’s bet was the opposite: keep weak transcripts and scale them.
+
 ---
 
 ## 2. Why we use it
@@ -29,6 +31,8 @@ ASR needs a decoder. Retrieval needs a score. Do not use Whisper as a search ind
 Whisper’s pretraining is weakly supervised: a huge pile of audio paired with transcripts from the web, filtered rather than hand-labeled (on the order of 680{,}000 hours). Multilingual is the point. You do not train this from scratch in the lab; you would load a checkpoint. The architecture is what you need to draw.
 
 CLAP exists because a transcript is the wrong object for search. A gallery of podcast clips plus a typed query wants a cosine, not a decoder. The text tower can be bidirectional (BERT-style) because you encode a **whole** caption as one vector. Whisper’s decoder is causal because it **emits** tokens left to right.
+
+wav2vec 2.0 exists because labeled speech is scarce. You can pretrain on tens of thousands of unlabeled hours, then fine-tune on one hour or even ten minutes. That is the scarcity half of note **6.3**, sitting on an audio encoder. Do not call wav2vec 2.0 a Whisper replacement: the encoder is not a decoder.
 
 Fusing audio with vision or text is next (note **6.3**). Do not concatenate a Whisper hidden state into CLIP and call it a paper; say how you aligned the rates and the losses.
 
@@ -109,6 +113,8 @@ A 30 s chunk at a 10 ms hop is \(30/0.010=3000\) mel frames. After a stride-2 co
 | ---- | ----- |
 | Transcript, subtitles, timestamps | Whisper |
 | Search / zero-shot tags / audio–text retrieval | CLAP |
+| Encoder features when transcripts are scarce | wav2vec 2.0 or HuBERT, then a small head |
+| Classify a spectrogram (event, command) | AST (note **6.1**) |
 | Generate a caption in free text | a decoder with an audio encoder (Whisper-like, or a BLIP-style audio LM) |
 
 You should leave the hour able to pick Whisper vs CLAP without hedging. If someone says “both take spectrograms so they are the same,” stop and point at the head: causal decoder vs a cosine.
@@ -117,9 +123,9 @@ You should leave the hour able to pick Whisper vs CLAP without hedging. If someo
 
 ## 8. Teaching this note
 
-About **30–35 minutes** at the board: draw the Whisper encoder–decoder (cross-attention arrows, 30 s chunk, special tokens), then the CLAP two-tower picture, then fill the table with a project prompt from the room. Play the Whisper video **in full** (~5–12 min). This is not Lab 6; the lab stays on a sine STFT and toy fusion.
+About **30–35 minutes** at the board: draw the Whisper encoder–decoder (cross-attention arrows, 30 s chunk, special tokens), then the CLAP two-tower picture, then one box for wav2vec 2.0 / HuBERT as encoder-only, then fill the table with a project prompt from the room. Play the Whisper spectrogram-to-decoder stretch in class (see Video). This is not Lab 6; the lab stays on a sine STFT and toy fusion.
 
-Board order: (1) 30 s \(\to\) 3000 frames, (2) decoder special tokens and “no CTC,” (3) CLAP cosine rank, (4) “which model for this app?”
+Board order: (1) 30 s \(\to\) 3000 frames, (2) decoder special tokens and “no CTC,” (3) CLAP cosine rank, (4) wav2vec 2.0 as unlabeled pretraining, (5) “which model for this app?”
 
 ---
 
@@ -141,12 +147,13 @@ CLAP retrieval: three clips with audio embeddings \(a_1,a_2,a_3\) and a query te
 - Forgetting Whisper’s decoder is **causal** and CLAP’s text tower need not be.
 - Stuffing Whisper encoder states into a CLIP image slot without resampling time. Rates (10 ms frames vs patch tokens) have to be named.
 - Assuming Whisper still uses CTC. Whisper’s decoder is GPT-2 style; there is no CTC.
+- Calling wav2vec 2.0 a transcriber. It is an encoder until a head is trained.
 
 ---
 
 ## 11. Video
 
-[What's AI — OpenAI's Whisper Model Explained](https://www.youtube.com/watch?v=uFOkMme19Zs). Play **0:00–end**. Pause on the encoder–decoder sketch and on the 30-second chunk. CLAP is the board comparison; this clip is Whisper only.
+In class: [Aleksa Gordić — Whisper paper and code](https://www.youtube.com/watch?v=AwJf8aQfChE) (~63 min), **30:25–37:50**. Pause at **30:25** on the architecture, and at **34:10** when the clip becomes a mel spectrogram. Homework: [Jong Wook Kim’s Whisper talk](https://www.youtube.com/watch?v=fZMiD8sDzzg) (architecture at **10:51**; stop before VoxPopuli at **58:49**), and [AJ Wallace — CLAP semantic search](https://www.youtube.com/watch?v=MFRmpCmrBLo) (~42 min) for the typed-search head. CLAP is the board comparison; the Whisper clips do not retrieve.
 
 ---
 
@@ -161,3 +168,5 @@ CLAP retrieval: three clips with audio embeddings \(a_1,a_2,a_3\) and a query te
 4. A 10 s clip, 10 ms hop, 80 mel bins, no extra pooling. How many time frames hit the encoder? If you then cut non-overlapping 2-frame patches along time only, how many patch tokens?
 
 5. Two captions score \(0.9\) and \(0.1\) cosine against one clip. You want words that were actually spoken. Which model, and what does the \(0.9\) number **not** tell you?
+
+6. You have 20{,}000 hours of unlabeled speech and 1 hour of transcripts. wav2vec 2.0, Whisper from scratch, or CLAP? Why?

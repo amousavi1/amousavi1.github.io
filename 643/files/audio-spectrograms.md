@@ -1,6 +1,6 @@
 These notes match the lecture slides. Use **(slides)** on the course hub for the deck.
 
-A waveform is a 1-D list of samples. A **spectrogram** is that list cut into short windows, each turned into a frequency snapshot. Once you have a 2-D time–frequency picture, every vision trick from Week 4 (patches, a transformer, CLIP-style towers) applies to audio. Lab 6 will cut a sine mixture by hand; this hour is why the picture exists.
+A waveform is a 1-D list of samples. A **spectrogram** is that list cut into short windows, each turned into a frequency snapshot. Once you have a 2-D time–frequency picture, every vision trick from Week 4 (patches, a transformer, CLIP-style towers) applies to audio. Hershey et al. (2017) already fed \(96\times 64\) log-mel patches to image CNNs. The Audio Spectrogram Transformer (AST) is that same picture, now patched for a ViT. Lab 6 will cut a sine mixture by hand; this hour is why the picture exists.
 
 ---
 
@@ -12,9 +12,9 @@ The **short-time Fourier transform (STFT)** windows the signal (Hann, hop \(H\),
 
 ![Waveform next to its spectrogram](files/graphics/6.1-audio-spectrograms/wave-spec.png)
 
-A tall band that stays put is a steady tone. A sweep that climbs is a chirp. Speech looks like stacked formants that move.
+A tall band that stays put is a steady tone. A sweep that climbs is a chirp. Speech looks like stacked **formants** that move: vocal-tract resonances sitting on top of a fundamental. Stanford CS224S 2025 Lecture 2 draws that picture as spectrum plus time. You do not need ARPAbet this week; you do need to see that a vowel is a stack of bands, not one sine.
 
-Log-mel is a compressive front end: fewer bands than a linear STFT, spaced the way hearing is. It is still a spectrogram. Do not skip the plot; if the 440 Hz band is missing, the rest of the pipeline is theater.
+Log-mel is a compressive front end: fewer bands than a linear STFT, spaced the way hearing is. Whisper uses 80 mel bins. AST uses 128. Both are still spectrograms. Do not skip the plot; if the 440 Hz band is missing, the rest of the pipeline is theater.
 
 ---
 
@@ -34,7 +34,7 @@ The boxes connect in that order: waveform, then frames, then STFT magnitudes (op
 
 ![Sliding windows](files/graphics/6.1-audio-spectrograms/stft-frames.png)
 
-Treat \(S\) as a single-channel image. A CNN can ingest it. A ViT can **patch** it: tiles of time \(\times\) frequency, flatten, linear map to width \(d\), add positions. Lab 6 does that cut by hand.
+Treat \(S\) as a single-channel image. A CNN can ingest it: Hershey et al. used 25 ms windows every 10 ms, 64 mel bins, and \(96\times 64\) log-mel patches. A ViT can **patch** it: tiles of time \(\times\) frequency, flatten, linear map to width \(d\), add positions. Lab 6 does that cut by hand.
 
 ![Spectrogram cut into patch tokens](files/graphics/6.1-audio-spectrograms/spec-patches.png)
 
@@ -42,7 +42,9 @@ Time is not quite space. Adjacent frequency bins are related (harmonics); adjace
 
 Non-overlapping \(p\times p\) tiles on an \(F\times T\) grid give \((F/p)\times(T/p)\) tokens if both axes divide. Remainders are padded or cropped; Lab 6 crops.
 
-This front end is not a transcriber. Whisper (note **6.2**) will decode text from this picture. CLAP will embed the picture next to a caption.
+**AST** (Gong, Chung, Glass, 2021) is the assigned spectrogram-transformer paper. It converts a clip to a 128-bin log-mel grid with a 25 ms window and a 10 ms hop, then cuts \(16\times 16\) patches, often with overlap. A ViT pretrained on ImageNet can be reused: the spectrogram is treated as a one-channel image. That reuse is legal. Forgetting which axis is frequency is not. Shifting a photo usually keeps the label; shifting a spectrogram up or down changes the pitch.
+
+This front end is not a transcriber. Whisper (note **6.2**) will decode text from this picture. CLAP will embed the picture next to a caption. AST itself is a classifier on the patches.
 
 ---
 
@@ -85,9 +87,10 @@ Bin \(k\) sits near \(k\cdot f_s/N\) hertz. Non-overlapping \(p\times p\) tiles 
 
 **Positive.**
 
-- A spectrogram shares ViT code: patch, position, attend.
+- A spectrogram shares ViT code: patch, position, attend. AST is that recipe on log-mel.
 - 100 frames per second is a phoneme-scale sequence; 16{,}000 samples per second is not.
 - Lab 6 can plot two sines and check the Hertz bins by hand.
+- ImageNet ViT weights can initialize a spectrogram transformer; you still name the hop and the mel bins.
 
 **Negative.**
 
@@ -110,7 +113,7 @@ Bin \(k\) of an \(N\)-point FFT sits near \(k\cdot f_s/N\) hertz (real FFT: \(k=
 
 ## 8. Teaching this note
 
-About **35 minutes** at the board in the two-hour week: draw one second of a 440 Hz sine, mark a window of length \(N\) and hop \(H\), count frames, then cut a toy mel grid into patches. Play the STFT video (**~10–12 min**; see Video). Lab 6 (sine mixture, STFT, concat vs add) is studio time after notes **6.2–6.3**, not this block.
+About **35 minutes** at the board in the two-hour week: draw one second of a 440 Hz sine, mark a window of length \(N\) and hop \(H\), count frames, then cut a toy mel grid into patches. Play the Kamper STFT lecture in class (see Video). Then one minute on AST: same patches as Lab 6, 128 mel bins, \(16\times 16\) tiles. Lab 6 (sine mixture, STFT, concat vs add) is studio time after notes **6.2–6.3**, not this block.
 
 ---
 
@@ -152,7 +155,7 @@ tokens. That is the number Lab 6 is practicing in miniature, and the number a Wh
 
 ## 11. Video
 
-[Valerio Velardo — Short-Time Fourier Transform Explained Easily](https://www.youtube.com/watch?v=-Yxj3yfvY-4). Play the STFT / spectrogram walkthrough in class (~10–12 min). Pause when the window slides: that hop is \(H\) in the formula above. Search **“Valerio Velardo Short-Time Fourier Transform”** if you need the rest of the Sound of AI series. The board hour is the frame count and the patch count, not the complex-phase algebra.
+In class: [Herman Kamper — Short-time Fourier transform](https://www.youtube.com/watch?v=4wO1SZoJbC4) (~17 min). Pause at **1:14** when the STFT starts, and at **4:58** when the spectrogram appears. Homework: [Kamper — Mel-scale spectrogram](https://www.youtube.com/watch?v=PPmNYwVbcts) (~22 min; filter banks at **6:24**, log-mel at **14:40**), and [Valerio Velardo — Short-Time Fourier Transform Explained Easily](https://www.youtube.com/watch?v=-Yxj3yfvY-4) (~35 min) for Lab 6 hop and frame counts. Also Adam Lucek, [Large Multimodal Models](https://www.youtube.com/watch?v=pOohatefr5o), **32:48–35:06** only (AST patches a spectrogram). Skip the CLIP / BLIP-2 stretch; that was Week 5. The board hour is the frame count and the patch count, not the complex-phase algebra.
 
 ---
 
@@ -167,3 +170,5 @@ tokens. That is the number Lab 6 is practicing in miniature, and the number a Wh
 4. \(f_s=8000\), one second, \(N=256\), hop \(H=128\). How many STFT frames? What Hertz spacing is one FFT bin (\(f_s/N\))?
 
 5. Same clip as (4), but you pad so the last frame is included and \(T=\lceil L/H\rceil\). What is \(T\), and why might a library report that instead of \(1+\lfloor(L-N)/H\rfloor\)?
+
+6. AST treats a spectrogram as an image. Name one image habit that is unsafe on a spectrogram, and one ViT habit that still works.

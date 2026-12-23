@@ -1889,7 +1889,7 @@ DECKS = [
                 "title": "Spectrograms as Tokens",
                 "subtitle": "DATA 443/643  ·  Week 6, note 6.1",
                 "meta": "Week 6  ·  American University  ·  Ahmad Mousavi",
-                "credit": "Ideas from Stanford CS224S 2025 L2 (spectrogram as spectrum + time) and L5 (why not a raw waveform). Original slides; that course is not copied.",
+                "credit": "Ideas from Stanford CS224S 2025 L2, Hershey et al. 2017 (log-mel as a CNN image), and AST (Gong et al., 2021). Original slides; those sources are not copied.",
             },
             {
                 "layout": "agenda",
@@ -1898,7 +1898,7 @@ DECKS = [
                     ("1", "A 1-D wave, then an STFT"),
                     ("2", "Count frames, not samples"),
                     ("3", "Patch the picture as in ViT"),
-                    ("4", "Whisper’s 25 ms / 10 ms numbers"),
+                    ("4", "AST: 128 mel bins, 16x16 tiles"),
                 ],
                 "takeaway": "Key goal: leave able to compute T from L, N, H, and to refuse a 16 kHz transformer.",
             },
@@ -1937,8 +1937,8 @@ DECKS = [
                 "title": "Then patch, as in ViT",
                 "bullets": [
                     r"An \(80\times 400\) mel grid, \(16\times 16\) tiles: 125 tokens.",
+                    "Hershey 2017 fed 96x64 log-mel patches to image CNNs. AST patches the same picture.",
                     "Time is not quite space. Name which axis is frequency.",
-                    "Lab 6 crops remainders. Do not drop a formant band silently.",
                 ],
                 "image": "graphics/6.1-audio-spectrograms/spec-patches.png",
             },
@@ -1947,7 +1947,7 @@ DECKS = [
                 "title": "What to take from this lecture",
                 "cards": [
                     ("Write the front end", "fs, N, hop, mel versus linear."),
-                    ("Bin k", r"Near \(k\cdot f_s/N\) hertz. Check Lab 6’s 440 and 880."),
+                    ("AST", "Spectrogram patches, same ViT move as Lab 6. Hershey already used a CNN."),
                     ("Not a transcript", "Tasks sit on top of the tokens. That is 6.2."),
                 ],
             },
@@ -1962,7 +1962,7 @@ DECKS = [
                 "title": "Audio Encoders and Speech Models",
                 "subtitle": "DATA 443/643  ·  Week 6, note 6.2",
                 "meta": "Week 6  ·  American University  ·  Ahmad Mousavi",
-                "credit": "Ideas from Stanford CS224S 2025 L11 (Whisper: log-mel, two convs, GPT-style decoder, 30 s, no CTC). Original slides; that course is not copied.",
+                "credit": "Ideas from Stanford CS224S 2025 L11 (Whisper) and L13 (wav2vec 2.0 / HuBERT). Original slides; that course is not copied.",
             },
             {
                 "layout": "agenda",
@@ -1971,7 +1971,7 @@ DECKS = [
                     ("1", "Whisper: encoder then a causal decoder"),
                     ("2", "30 seconds is 3000 frames, not 480k samples"),
                     ("3", "Special tokens: language, task, time"),
-                    ("4", "CLAP: CLIP for audio"),
+                    ("4", "CLAP retrieves; wav2vec 2.0 is encoder-only"),
                 ],
                 "takeaway": "Key goal: pick Whisper vs CLAP by the head, not by the spectrogram.",
             },
@@ -2031,7 +2031,7 @@ DECKS = [
                 "cards": [
                     ("Transcript", "Whisper. Subtitles and timestamps."),
                     ("Search", "CLAP. Zero-shot tags. Dual retrieval."),
-                    ("Project", "Do not concat Whisper states into CLIP without naming the rates."),
+                    ("Scarce labels", "wav2vec 2.0 or HuBERT: encoder first, head later."),
                 ],
             },
         ],
@@ -2045,7 +2045,7 @@ DECKS = [
                 "title": "Fusion, Unified Embeddings, and Data Scarcity",
                 "subtitle": "DATA 443/643  ·  Week 6, note 6.3",
                 "meta": "Week 6  ·  American University  ·  Ahmad Mousavi",
-                "credit": "Ideas from CMU 11-777 (early / late / cross-attention fusion) and note 4.1’s coordinated baseline. Original slides; that course is not copied.",
+                "credit": "Ideas from CMU 11-777 and MIT MMAI 2026 fusion lectures, plus ImageBind as a unified embedding. Original slides; those courses are not copied.",
             },
             {
                 "layout": "agenda",
@@ -2053,8 +2053,8 @@ DECKS = [
                 "agenda": [
                     ("1", "Early, late, cross-attention"),
                     ("2", "Concat grows width; add needs a shared axis"),
-                    ("3", "The data pyramid"),
-                    ("4", "What to write in a report"),
+                    ("3", "ImageBind: one space, images as hub"),
+                    ("4", "The data pyramid"),
                 ],
                 "takeaway": "Key goal: name the fusion and the missing-modality plan. Cosine is not cross-attention.",
             },
@@ -2094,7 +2094,7 @@ DECKS = [
                 "bullets": [
                     "Web text, then image–text, then transcribed audio, then labeled tasks.",
                     "Freeze Whisper or CLIP. Train a small head on 400 rows.",
-                    "Do not train a joint stack from scratch on 400 clips.",
+                    "ImageBind binds audio to text through images when audio-text pairs are scarce.",
                 ],
                 "image": "graphics/6.3-fusion-scarcity/scarcity.png",
             },
@@ -2103,7 +2103,7 @@ DECKS = [
                 "title": "What to take from this lecture",
                 "cards": [
                     ("Name it", "Early, late, or cross-attention. Which loss sees both streams?"),
-                    ("Count it", "Unpaired hours, paired hours, labeled rows."),
+                    ("Bind it", "ImageBind: one embedding space, images as the hub."),
                     ("Lab 6", "Concat versus add in 4-D is this slide in miniature."),
                 ],
             },

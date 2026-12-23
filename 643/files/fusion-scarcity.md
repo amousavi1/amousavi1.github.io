@@ -1,6 +1,6 @@
 These notes match the lecture slides. Use **(slides)** on the course hub for the deck.
 
-**Fusion** is when you combine streams. **Scarcity** is why you often cannot train the fused model the way you trained CLIP: paired audio–video–text is rarer than text alone. Note **4.1** introduced joint versus coordinated. This note is **fusion**: early, late, and cross-attention, then the data pyramid. Lab 6 will concat versus add two vectors so you feel the shape change.
+**Fusion** is when you combine streams. **Scarcity** is why you often cannot train the fused model the way you trained CLIP: paired audio–video–text is rarer than text alone. Note **4.1** introduced joint versus coordinated. This note is **fusion**: early, late, and cross-attention, then **unified embeddings**, then the data pyramid. Lab 6 will concat versus add two vectors so you feel the shape change.
 
 ---
 
@@ -18,7 +18,11 @@ These notes match the lecture slides. Use **(slides)** on the course hub for the
 
 CLIP-style **two towers** are a late/coordinated baseline: you never concatenate pixels with token ids; you compare two vectors. Naming “multimodal” does not name the fusion. Write early, late, or cross-attention, and which loss sees both streams.
 
-Plenty of **unpaired** text, plenty of unlabeled audio, fewer **paired** spectrogram–transcript rows, still fewer labeled tasks (emotion, medical, courtroom diarization). That mismatch is the scarcity half of the note.
+**MulT** (Tsai et al., 2019) is the assigned cross-attention paper for unaligned streams. Audio, vision, and language arrive at different rates. Directional cross-modal attention lets one stream query another without first forcing every beep onto a word boundary. Cosine still does not do that.
+
+**ImageBind** (Girdhar et al., 2023) is the unified-embedding paper. Six modalities share one space. Training uses image-paired data only: image–text, image–audio, image–depth, and so on. Alignment between audio and text can **emerge** even without audio–text pairs, because both were bound to images. That is a scarcity trick, not a new fusion operator. You still have coordinated towers; the image is the hub.
+
+Plenty of **unpaired** text, plenty of unlabeled audio, fewer **paired** spectrogram–transcript rows, still fewer labeled tasks (emotion, medical, courtroom diarization). That mismatch is the scarcity half of the note. ImageBind and wav2vec 2.0 are two answers: bind through a thick modality, or pretrain the thin encoder on unlabeled hours.
 
 ---
 
@@ -47,7 +51,8 @@ Lab 6 will concat versus add two vectors so you feel the shape change. Concat gr
 - **Concat** \([u;v]\) is legal for any pair of widths. The next linear layer sees \(d_u+d_v\).
 - **Add** \(u+v\) needs \(d_u=d_v\). If vision is 256-D and audio is 64-D, map vision first.
 - **Late (CLIP-style)** keeps both vectors and compares each to a query. No concatenated blob.
-- **Cross-attention** is a map over tokens, not one number. Cosine is not cross-attention.
+- **Cross-attention** is a map over tokens, not one number. Cosine is not cross-attention. MulT is this picture when the streams are not already aligned.
+- **Unified embedding (ImageBind)** keeps one vector per modality in a shared space, with images as the hub. Emergent audio–text retrieval is still a cosine, not a captioner.
 
 The data pyramid sits under the picture: lots of unpaired text, less paired audio/video, least labeled task rows. Architecture choices that ignore the pyramid overfit the thin layer.
 
@@ -117,7 +122,7 @@ Loss check: InfoNCE on tower outputs sees both streams **as vectors**. A caption
 
 ## 8. Teaching this note
 
-About **30 minutes** at the board: three fusion sketches, concat vs add with dimensions, then the pyramid with made-up counts. Play the CLIP two-tower segment as the **late fusion / coordinated** baseline (~10 min). Lab 6 section 3 is the tiny concat/add; do not turn this lecture into the lab.
+About **30 minutes** at the board: three fusion sketches, concat vs add with dimensions, ImageBind as a hub space, then the pyramid with made-up counts. Play the CMU 11-777 fusion lecture stretch in class (see Video). CLIP stays a named late baseline from Week 4–5; do not replay that video. Lab 6 section 3 is the tiny concat/add; do not turn this lecture into the lab.
 
 Write \(128+128=256\) vs \(128+128\) illegal add. If the room cannot say which linear map you need to add a 256-D vision vector into 64-D audio, redo that minute.
 
@@ -133,7 +138,7 @@ Audio encoder emits \(a\in\mathbb{R}^{128}\), image encoder emits \(v\in\mathbb{
 
 Pyramid: 10{,}000 h unlabeled audio, 600 h paired transcripts (Whisper-scale is much larger; this is a seminar toy), 400 labeled emotion clips. Pretrain or freeze the audio tower on the 600 h; train the emotion head on 400. Do not train a from-scratch joint net on 400 rows.
 
-CLIP video as baseline: two towers, InfoNCE, no early concat. That is coordinated fusion with a **late** comparison. Cross-attention would be a decoder querying the other stream’s tokens. Three different pictures; one hour.
+CLIP as baseline: two towers, InfoNCE, no early concat. That is coordinated fusion with a **late** comparison. Cross-attention would be a decoder querying the other stream’s tokens. ImageBind would put audio, image, and text in one space with images as the hub. Three different pictures; one hour.
 
 Parameter check, ignore bias. Audio \(d_a=64\), vision \(d_v=256\):
 
@@ -152,7 +157,7 @@ Parameter check, ignore bias. Audio \(d_a=64\), vision \(d_v=256\):
 
 ## 11. Video
 
-[Yannic Kilcher — OpenAI CLIP, Connecting Text and Images](https://www.youtube.com/watch?v=T9XSU0pKX2E). Play the **two-tower** setup (roughly the first 10–15 min). Pause on the image tower and text tower: that is **late / coordinated fusion**, the baseline for this note. Early concat and cross-attention stay on the board.
+In class: [CMU 11-777 Fall 2023 Lecture 3.1: Multimodal Representation Fusion](https://www.youtube.com/watch?v=WL2AlMIupC4) (~71 min), about **3:25–20:00**. Pause on early versus late fusion, then on additive fusion. Week 4 already used Lecture 3.2 for coordination. Homework: [MIT Multimodal AI Spring 2026 Lecture 4](https://www.youtube.com/watch?v=0SOieOIe4HI) **1:57–10:21** (early and late fusion at **6:54**), and [ImageBind paper explained](https://www.youtube.com/watch?v=cfU_QPNcl2U) (~12 min); pause at **3:52** when six modalities share one space, and at **6:48** on InfoNCE. CLIP remains the named late baseline from earlier weeks. Early concat and cross-attention stay on the board.
 
 ---
 
@@ -167,3 +172,5 @@ Parameter check, ignore bias. Audio \(d_a=64\), vision \(d_v=256\):
 4. Audio \(d_a=64\), vision \(d_v=256\). How many parameters is a linear map that **adds** them in 64-D (ignore bias)? How many is a concat then a map to 64-D?
 
 5. You average CLIP-style cosines from audio and from video against one caption. Is that early, late, or cross-attention? What alignment did you **not** learn?
+
+6. ImageBind never saw an audio–text pair. Why can audio still retrieve a caption, and why is that still not cross-attention?

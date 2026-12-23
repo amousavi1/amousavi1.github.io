@@ -113,13 +113,13 @@
                     </header>
                     <section class="page__content" itemprop="text">
                         <p class="lecture-meta">
-                            <a href="data-643.html">DATA 443/643</a> &middot; <a href="data-643-week-6.html">Week 6</a> &middot; <a href="files/audio-encoders.pdf" target="_blank" rel="noopener">PDF</a> &middot; <a href="files/slides/6.2-audio-encoders.pdf" target="_blank" rel="noopener">Slides</a>
+                            <a href="data-643.html">DATA 443/643</a> &middot; Week 6 &middot; <a href="files/audio-encoders.pdf" target="_blank" rel="noopener">PDF</a> &middot; <a href="files/slides/6.2-audio-encoders.pdf" target="_blank" rel="noopener">Slides</a>
                         </p>
                         <p>
-                            Whisper transcribes (GPT-style decoder, no CTC). CLAP retrieves. Same spectrogram, different head.
+                            Whisper transcribes (GPT-style decoder, no CTC). CLAP retrieves. wav2vec 2.0 is encoder-only.
                         </p>
 <p>These notes match the lecture slides. Use <strong>(slides)</strong> on the course hub for the deck.</p>
-<p>Two audio systems you will cite: <strong>Whisper</strong> transcribes (encoder–decoder), <strong>CLAP</strong> retrieves (two towers, like CLIP). Same spectrogram tokens, different heads. Whisper takes log-mel in, two convs, a transformer encoder, a GPT-style decoder, 30-second chunks, and no CTC. If someone says “both take spectrograms so they are the same,” point at the head.</p>
+<p>Two audio systems you will cite: <strong>Whisper</strong> transcribes (encoder–decoder), <strong>CLAP</strong> retrieves (two towers, like CLIP). Same spectrogram tokens, different heads. Whisper takes log-mel in, two convs, a transformer encoder, a GPT-style decoder, 30-second chunks, and no CTC. A third family sits beside them: <strong>wav2vec 2.0</strong> and <strong>HuBERT</strong> are self-supervised speech encoders. They learn from unlabeled audio, then a small head is trained where transcripts are scarce. If someone says “both take spectrograms so they are the same,” point at the head.</p>
 <hr />
 <h2>1. What Whisper and CLAP are</h2>
 <p><strong>Whisper</strong> transcribes speech. <strong>CLAP</strong> retrieves audio against text. Same spectrogram, different head.</p>
@@ -129,11 +129,13 @@
 <p><strong>CLAP</strong> (Contrastive Language–Audio Pretraining) is coordinated, not joint. An audio encoder (CNN or transformer on the spectrogram) and a text encoder emit vectors in one space. InfoNCE on audio–caption pairs. After training you keep both towers. It is CLIP with sound instead of pixels.</p>
 <p><img alt="CLAP audio and text towers" src="files/graphics/6.2-audio-encoders/clap.png" /></p>
 <p>Zero-shot tagging: encode <code>"a dog barking"</code>, rank clips by cosine. Retrieval both ways. It is not a transcriber. If you need words, use Whisper (or a CTC ASR). If you need “find the clip that matches this sentence,” use CLAP.</p>
+<p><strong>wav2vec 2.0</strong> (Baevski et al., 2020) and <strong>HuBERT</strong> (Hsu et al., 2021) are encoder-only. wav2vec 2.0 masks latent speech frames and solves a contrastive task over quantized units. HuBERT predicts masked hidden units from an offline clustering step, BERT-style. Neither writes a transcript until you add a head. Stanford CS224S 2025 Lecture 13 is the speech-foundation-model lecture for this stretch: unlabeled hours are thick; paired transcripts are thinner. Whisper’s bet was the opposite: keep weak transcripts and scale them.</p>
 <hr />
 <h2>2. Why we use it</h2>
 <p>ASR needs a decoder. Retrieval needs a score. Do not use Whisper as a search index or CLAP as a transcriber.</p>
 <p>Whisper’s pretraining is weakly supervised: a huge pile of audio paired with transcripts from the web, filtered rather than hand-labeled (on the order of 680{,}000 hours). Multilingual is the point. You do not train this from scratch in the lab; you would load a checkpoint. The architecture is what you need to draw.</p>
 <p>CLAP exists because a transcript is the wrong object for search. A gallery of podcast clips plus a typed query wants a cosine, not a decoder. The text tower can be bidirectional (BERT-style) because you encode a <strong>whole</strong> caption as one vector. Whisper’s decoder is causal because it <strong>emits</strong> tokens left to right.</p>
+<p>wav2vec 2.0 exists because labeled speech is scarce. You can pretrain on tens of thousands of unlabeled hours, then fine-tune on one hour or even ten minutes. That is the scarcity half of note <strong>6.3</strong>, sitting on an audio encoder. Do not call wav2vec 2.0 a Whisper replacement: the encoder is not a decoder.</p>
 <p>Fusing audio with vision or text is next (note <strong>6.3</strong>). Do not concatenate a Whisper hidden state into CLIP and call it a paper; say how you aligned the rates and the losses.</p>
 <hr />
 <h2>3. Architecture</h2>
@@ -200,6 +202,14 @@
 <td>CLAP</td>
 </tr>
 <tr>
+<td>Encoder features when transcripts are scarce</td>
+<td>wav2vec 2.0 or HuBERT, then a small head</td>
+</tr>
+<tr>
+<td>Classify a spectrogram (event, command)</td>
+<td>AST (note <strong>6.1</strong>)</td>
+</tr>
+<tr>
 <td>Generate a caption in free text</td>
 <td>a decoder with an audio encoder (Whisper-like, or a BLIP-style audio LM)</td>
 </tr>
@@ -208,8 +218,8 @@
 <p>You should leave the hour able to pick Whisper vs CLAP without hedging. If someone says “both take spectrograms so they are the same,” stop and point at the head: causal decoder vs a cosine.</p>
 <hr />
 <h2>8. Teaching this note</h2>
-<p>About <strong>30–35 minutes</strong> at the board: draw the Whisper encoder–decoder (cross-attention arrows, 30 s chunk, special tokens), then the CLAP two-tower picture, then fill the table with a project prompt from the room. Play the Whisper video <strong>in full</strong> (~5–12 min). This is not Lab 6; the lab stays on a sine STFT and toy fusion.</p>
-<p>Board order: (1) 30 s <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02192;</mo></mrow></math> 3000 frames, (2) decoder special tokens and “no CTC,” (3) CLAP cosine rank, (4) “which model for this app?”</p>
+<p>About <strong>30–35 minutes</strong> at the board: draw the Whisper encoder–decoder (cross-attention arrows, 30 s chunk, special tokens), then the CLAP two-tower picture, then one box for wav2vec 2.0 / HuBERT as encoder-only, then fill the table with a project prompt from the room. Play the Whisper spectrogram-to-decoder stretch in class (see Video). This is not Lab 6; the lab stays on a sine STFT and toy fusion.</p>
+<p>Board order: (1) 30 s <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02192;</mo></mrow></math> 3000 frames, (2) decoder special tokens and “no CTC,” (3) CLAP cosine rank, (4) wav2vec 2.0 as unlabeled pretraining, (5) “which model for this app?”</p>
 <hr />
 <h2>9. Worked example</h2>
 <p>Whisper chunk: 30 s, hop 10 ms <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x021D2;</mo></mrow></math> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>30</mn><mo>&#x0002F;</mo><mn>0.010</mn><mo>&#x0003D;</mo><mn>3000</mn></mrow></math> mel frames, 80 bands. After a stride-2 conv (as in the paper’s stem, two convs), you are on the order of 1500 encoder time-steps, not 30 s <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x000D7;</mo></mrow></math> 16 kHz <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x0003D;</mo><mn>480</mn><mrow><mo>&#x0002C;</mo></mrow><mn>000</mn></mrow></math> waveform samples. That is why the spectrogram exists.</p>
@@ -223,10 +233,11 @@
 <li>Forgetting Whisper’s decoder is <strong>causal</strong> and CLAP’s text tower need not be.</li>
 <li>Stuffing Whisper encoder states into a CLIP image slot without resampling time. Rates (10 ms frames vs patch tokens) have to be named.</li>
 <li>Assuming Whisper still uses CTC. Whisper’s decoder is GPT-2 style; there is no CTC.</li>
+<li>Calling wav2vec 2.0 a transcriber. It is an encoder until a head is trained.</li>
 </ul>
 <hr />
 <h2>11. Video</h2>
-<p><a href="https://www.youtube.com/watch?v=uFOkMme19Zs">What's AI — OpenAI's Whisper Model Explained</a>. Play <strong>0:00–end</strong>. Pause on the encoder–decoder sketch and on the 30-second chunk. CLAP is the board comparison; this clip is Whisper only.</p>
+<p>In class: <a href="https://www.youtube.com/watch?v=AwJf8aQfChE">Aleksa Gordić — Whisper paper and code</a> (~63 min), <strong>30:25–37:50</strong>. Pause at <strong>30:25</strong> on the architecture, and at <strong>34:10</strong> when the clip becomes a mel spectrogram. Homework: <a href="https://www.youtube.com/watch?v=fZMiD8sDzzg">Jong Wook Kim’s Whisper talk</a> (architecture at <strong>10:51</strong>; stop before VoxPopuli at <strong>58:49</strong>), and <a href="https://www.youtube.com/watch?v=MFRmpCmrBLo">AJ Wallace — CLAP semantic search</a> (~42 min) for the typed-search head. CLAP is the board comparison; the Whisper clips do not retrieve.</p>
 <hr />
 <h2>12. Practice</h2>
 <ol>
@@ -245,6 +256,9 @@
 <li>
 <p>Two captions score <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0.9</mn></mrow></math> and <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0.1</mn></mrow></math> cosine against one clip. You want words that were actually spoken. Which model, and what does the <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0.9</mn></mrow></math> number <strong>not</strong> tell you?</p>
 </li>
+<li>
+<p>You have 20{,}000 hours of unlabeled speech and 1 hour of transcripts. wav2vec 2.0, Whisper from scratch, or CLAP? Why?</p>
+</li>
 </ol>
                     </section>
                 </div>
@@ -254,7 +268,7 @@
         <div class="page__footer">
             <footer>
                 <div class="page__footer-copyright">&copy; 2026 Ahmad Mousavi</div>
-                <div class="page__footer-updated">Last updated: <time class="js-site-last-updated" datetime="2026-12-22T17:51:00-05:00">December 22, 2026, 5:51 PM EST</time></div>
+                <div class="page__footer-updated">Last updated: <time class="js-site-last-updated" datetime="2026-12-23T12:47:35-05:00">December 23, 2026, 12:47 PM EST</time></div>
             </footer>
         </div>
 

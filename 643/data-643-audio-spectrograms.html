@@ -113,20 +113,20 @@
                     </header>
                     <section class="page__content" itemprop="text">
                         <p class="lecture-meta">
-                            <a href="data-643.html">DATA 443/643</a> &middot; <a href="data-643-week-6.html">Week 6</a> &middot; <a href="files/audio-spectrograms.pdf" target="_blank" rel="noopener">PDF</a> &middot; <a href="files/slides/6.1-audio-spectrograms.pdf" target="_blank" rel="noopener">Slides</a>
+                            <a href="data-643.html">DATA 443/643</a> &middot; Week 6 &middot; <a href="files/audio-spectrograms.pdf" target="_blank" rel="noopener">PDF</a> &middot; <a href="files/slides/6.1-audio-spectrograms.pdf" target="_blank" rel="noopener">Slides</a>
                         </p>
                         <p>
-                            STFT frames, not 16 kHz samples. Patch the picture the way ViT patched pixels.
+                            STFT frames, not 16 kHz samples. Patch the picture the way ViT and AST patch a spectrogram.
                         </p>
 <p>These notes match the lecture slides. Use <strong>(slides)</strong> on the course hub for the deck.</p>
-<p>A waveform is a 1-D list of samples. A <strong>spectrogram</strong> is that list cut into short windows, each turned into a frequency snapshot. Once you have a 2-D time–frequency picture, every vision trick from Week 4 (patches, a transformer, CLIP-style towers) applies to audio. Lab 6 will cut a sine mixture by hand; this hour is why the picture exists.</p>
+<p>A waveform is a 1-D list of samples. A <strong>spectrogram</strong> is that list cut into short windows, each turned into a frequency snapshot. Once you have a 2-D time–frequency picture, every vision trick from Week 4 (patches, a transformer, CLIP-style towers) applies to audio. Hershey et al. (2017) already fed <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>96</mn><mo>&#x000D7;</mo><mn>64</mn></mrow></math> log-mel patches to image CNNs. The Audio Spectrogram Transformer (AST) is that same picture, now patched for a ViT. Lab 6 will cut a sine mixture by hand; this hour is why the picture exists.</p>
 <hr />
 <h2>1. What a spectrogram is</h2>
 <p>A <strong>spectrogram</strong> is a picture of sound. Models do not eat 16 kHz samples as a raw list. You record pressure <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi><mo stretchy="false">[</mo><mi>n</mi><mo stretchy="false">]</mo></mrow></math> at a sampling rate <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>f</mi><mi>s</mi></msub></mrow></math> (16 kHz is a common speech default). A sine of <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>f</mi></mrow></math> hertz is <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi><mo stretchy="false">[</mo><mi>n</mi><mo stretchy="false">]</mo><mo>&#x0003D;</mo><mi>sin</mi><mo stretchy="false">&#x00028;</mo><mn>2</mn><mi>&#x003C0;</mi><mi>f</mi><mi>n</mi><mo>&#x0002F;</mo><msub><mi>f</mi><mi>s</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></math>. Mixtures add; that is still one stream.</p>
 <p>The <strong>short-time Fourier transform (STFT)</strong> windows the signal (Hann, hop <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>H</mi></mrow></math>, FFT size <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi></mrow></math>), then takes a DFT of each frame. The <strong>magnitude spectrogram</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>S</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo>&#x0002C;</mo><mi>f</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mo stretchy="false">&#x0007C;</mo><mi>X</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo>&#x0002C;</mo><mi>f</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x0007C;</mo></mrow></math> is what you plot. Phase exists, but most audio encoders drop it and keep magnitudes or a <strong>mel</strong> compression of them (log-mel filterbank). A <strong>mel</strong> spectrogram warps frequency to a perceptual scale.</p>
 <p><img alt="Waveform next to its spectrogram" src="files/graphics/6.1-audio-spectrograms/wave-spec.png" /></p>
-<p>A tall band that stays put is a steady tone. A sweep that climbs is a chirp. Speech looks like stacked formants that move.</p>
-<p>Log-mel is a compressive front end: fewer bands than a linear STFT, spaced the way hearing is. It is still a spectrogram. Do not skip the plot; if the 440 Hz band is missing, the rest of the pipeline is theater.</p>
+<p>A tall band that stays put is a steady tone. A sweep that climbs is a chirp. Speech looks like stacked <strong>formants</strong> that move: vocal-tract resonances sitting on top of a fundamental. Stanford CS224S 2025 Lecture 2 draws that picture as spectrum plus time. You do not need ARPAbet this week; you do need to see that a vowel is a stack of bands, not one sine.</p>
+<p>Log-mel is a compressive front end: fewer bands than a linear STFT, spaced the way hearing is. Whisper uses 80 mel bins. AST uses 128. Both are still spectrograms. Do not skip the plot; if the 440 Hz band is missing, the rest of the pipeline is theater.</p>
 <hr />
 <h2>2. Why we use it</h2>
 <p>Waveforms are long and oscillatory. A transformer on 16 kHz samples would see 16{,}000 tokens per second. An STFT with a 25 ms window and a 10 ms hop sees 100 frames per second. Those frames last long enough to see a phoneme, not a single pressure sample. A 2-D time–frequency map can then be patched like a ViT image.</p>
@@ -136,11 +136,12 @@
 <h2>3. Architecture</h2>
 <p>The boxes connect in that order: waveform, then frames, then STFT magnitudes (optionally mel + log), then patch embed, then transformer.</p>
 <p><img alt="Sliding windows" src="files/graphics/6.1-audio-spectrograms/stft-frames.png" /></p>
-<p>Treat <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>S</mi></mrow></math> as a single-channel image. A CNN can ingest it. A ViT can <strong>patch</strong> it: tiles of time <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x000D7;</mo></mrow></math> frequency, flatten, linear map to width <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>d</mi></mrow></math>, add positions. Lab 6 does that cut by hand.</p>
+<p>Treat <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>S</mi></mrow></math> as a single-channel image. A CNN can ingest it: Hershey et al. used 25 ms windows every 10 ms, 64 mel bins, and <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>96</mn><mo>&#x000D7;</mo><mn>64</mn></mrow></math> log-mel patches. A ViT can <strong>patch</strong> it: tiles of time <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x000D7;</mo></mrow></math> frequency, flatten, linear map to width <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>d</mi></mrow></math>, add positions. Lab 6 does that cut by hand.</p>
 <p><img alt="Spectrogram cut into patch tokens" src="files/graphics/6.1-audio-spectrograms/spec-patches.png" /></p>
 <p>Time is not quite space. Adjacent frequency bins are related (harmonics); adjacent frames are related (smooth speech). Positions should know which axis is which. Still, “patch then attend” is the default modern front end.</p>
 <p>Non-overlapping <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi><mo>&#x000D7;</mo><mi>p</mi></mrow></math> tiles on an <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>F</mi><mo>&#x000D7;</mo><mi>T</mi></mrow></math> grid give <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mi>F</mi><mo>&#x0002F;</mo><mi>p</mi><mo stretchy="false">&#x00029;</mo><mo>&#x000D7;</mo><mo stretchy="false">&#x00028;</mo><mi>T</mi><mo>&#x0002F;</mo><mi>p</mi><mo stretchy="false">&#x00029;</mo></mrow></math> tokens if both axes divide. Remainders are padded or cropped; Lab 6 crops.</p>
-<p>This front end is not a transcriber. Whisper (note <strong>6.2</strong>) will decode text from this picture. CLAP will embed the picture next to a caption.</p>
+<p><strong>AST</strong> (Gong, Chung, Glass, 2021) is the assigned spectrogram-transformer paper. It converts a clip to a 128-bin log-mel grid with a 25 ms window and a 10 ms hop, then cuts <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>16</mn><mo>&#x000D7;</mo><mn>16</mn></mrow></math> patches, often with overlap. A ViT pretrained on ImageNet can be reused: the spectrogram is treated as a one-channel image. That reuse is legal. Forgetting which axis is frequency is not. Shifting a photo usually keeps the label; shifting a spectrogram up or down changes the pitch.</p>
+<p>This front end is not a transcriber. Whisper (note <strong>6.2</strong>) will decode text from this picture. CLAP will embed the picture next to a caption. AST itself is a classifier on the patches.</p>
 <hr />
 <h2>4. How it works, step by step</h2>
 <p>Lab 6: sine mixture, STFT, patch. Hop length and window are method knobs.</p>
@@ -165,9 +166,10 @@
 <h2>6. Positive points and negative points</h2>
 <p><strong>Positive.</strong></p>
 <ul>
-<li>A spectrogram shares ViT code: patch, position, attend.</li>
+<li>A spectrogram shares ViT code: patch, position, attend. AST is that recipe on log-mel.</li>
 <li>100 frames per second is a phoneme-scale sequence; 16{,}000 samples per second is not.</li>
 <li>Lab 6 can plot two sines and check the Hertz bins by hand.</li>
+<li>ImageNet ViT weights can initialize a spectrogram transformer; you still name the hop and the mel bins.</li>
 </ul>
 <p><strong>Negative.</strong></p>
 <ul>
@@ -183,7 +185,7 @@
 <p>Bin <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi></mrow></math> of an <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi></mrow></math>-point FFT sits near <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi><mo>&#x000B7;</mo><msub><mi>f</mi><mi>s</mi></msub><mo>&#x0002F;</mo><mi>N</mi></mrow></math> hertz (real FFT: <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi><mo>&#x0003D;</mo><mn>0</mn><mo>&#x0002C;</mo><mi>&#x02026;</mi><mo>&#x0002C;</mo><mi>N</mi><mo>&#x0002F;</mo><mn>2</mn></mrow></math>). That conversion is how you check Lab 6’s two sines.</p>
 <hr />
 <h2>8. Teaching this note</h2>
-<p>About <strong>35 minutes</strong> at the board in the two-hour week: draw one second of a 440 Hz sine, mark a window of length <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi></mrow></math> and hop <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>H</mi></mrow></math>, count frames, then cut a toy mel grid into patches. Play the STFT video (<strong>~10–12 min</strong>; see Video). Lab 6 (sine mixture, STFT, concat vs add) is studio time after notes <strong>6.2–6.3</strong>, not this block.</p>
+<p>About <strong>35 minutes</strong> at the board in the two-hour week: draw one second of a 440 Hz sine, mark a window of length <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi></mrow></math> and hop <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>H</mi></mrow></math>, count frames, then cut a toy mel grid into patches. Play the Kamper STFT lecture in class (see Video). Then one minute on AST: same patches as Lab 6, 128 mel bins, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>16</mn><mo>&#x000D7;</mo><mn>16</mn></mrow></math> tiles. Lab 6 (sine mixture, STFT, concat vs add) is studio time after notes <strong>6.2–6.3</strong>, not this block.</p>
 <hr />
 <h2>9. Worked example</h2>
 <p>One second of speech at <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>f</mi><mi>s</mi></msub><mo>&#x0003D;</mo><mn>16</mn><mspace width="0.167em" /><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">H</mi><mi mathvariant="normal">z</mi></mrow></mrow></math>: <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>L</mi><mo>&#x0003D;</mo><mn>16000</mn></mrow></math> samples. Take <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi><mo>&#x0003D;</mo><mn>400</mn></mrow></math>, hop <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>H</mi><mo>&#x0003D;</mo><mn>160</mn></mrow></math>. Window <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>400</mn><mo>&#x0002F;</mo><mn>16000</mn><mo>&#x0003D;</mo><mn>25</mn><mspace width="0.167em" /><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">s</mi></mrow></mrow></math>, hop <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>10</mn><mspace width="0.167em" /><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">s</mi></mrow></mrow></math>. Those are <strong>Whisper’s default</strong> front-end numbers (note <strong>6.2</strong>).</p>
@@ -204,7 +206,7 @@
 </ul>
 <hr />
 <h2>11. Video</h2>
-<p><a href="https://www.youtube.com/watch?v=-Yxj3yfvY-4">Valerio Velardo — Short-Time Fourier Transform Explained Easily</a>. Play the STFT / spectrogram walkthrough in class (~10–12 min). Pause when the window slides: that hop is <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>H</mi></mrow></math> in the formula above. Search <strong>“Valerio Velardo Short-Time Fourier Transform”</strong> if you need the rest of the Sound of AI series. The board hour is the frame count and the patch count, not the complex-phase algebra.</p>
+<p>In class: <a href="https://www.youtube.com/watch?v=4wO1SZoJbC4">Herman Kamper — Short-time Fourier transform</a> (~17 min). Pause at <strong>1:14</strong> when the STFT starts, and at <strong>4:58</strong> when the spectrogram appears. Homework: <a href="https://www.youtube.com/watch?v=PPmNYwVbcts">Kamper — Mel-scale spectrogram</a> (~22 min; filter banks at <strong>6:24</strong>, log-mel at <strong>14:40</strong>), and <a href="https://www.youtube.com/watch?v=-Yxj3yfvY-4">Valerio Velardo — Short-Time Fourier Transform Explained Easily</a> (~35 min) for Lab 6 hop and frame counts. Also Adam Lucek, <a href="https://www.youtube.com/watch?v=pOohatefr5o">Large Multimodal Models</a>, <strong>32:48–35:06</strong> only (AST patches a spectrogram). Skip the CLIP / BLIP-2 stretch; that was Week 5. The board hour is the frame count and the patch count, not the complex-phase algebra.</p>
 <hr />
 <h2>12. Practice</h2>
 <ol>
@@ -223,6 +225,9 @@
 <li>
 <p>Same clip as (4), but you pad so the last frame is included and <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>T</mi><mo>&#x0003D;</mo><mi>&#x02308;</mi><mi>L</mi><mo>&#x0002F;</mo><mi>H</mi><mi>&#x02309;</mi></mrow></math>. What is <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>T</mi></mrow></math>, and why might a library report that instead of <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x0002B;</mo><mi>&#x0230A;</mi><mo stretchy="false">&#x00028;</mo><mi>L</mi><mo>&#x02212;</mo><mi>N</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002F;</mo><mi>H</mi><mi>&#x0230B;</mi></mrow></math>?</p>
 </li>
+<li>
+<p>AST treats a spectrogram as an image. Name one image habit that is unsafe on a spectrogram, and one ViT habit that still works.</p>
+</li>
 </ol>
                     </section>
                 </div>
@@ -232,7 +237,7 @@
         <div class="page__footer">
             <footer>
                 <div class="page__footer-copyright">&copy; 2026 Ahmad Mousavi</div>
-                <div class="page__footer-updated">Last updated: <time class="js-site-last-updated" datetime="2026-12-22T17:51:00-05:00">December 22, 2026, 5:51 PM EST</time></div>
+                <div class="page__footer-updated">Last updated: <time class="js-site-last-updated" datetime="2026-12-23T12:47:35-05:00">December 23, 2026, 12:47 PM EST</time></div>
             </footer>
         </div>
 

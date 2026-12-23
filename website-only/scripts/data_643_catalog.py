@@ -174,21 +174,21 @@ NOTES = [
         "slug": "audio-spectrograms",
         "week": 6,
         "title": "6.1 Waveforms, Spectrograms, and Time–Frequency Tokens",
-        "lead": "STFT frames, not 16 kHz samples. Patch the picture the way ViT patched pixels.",
+        "lead": "STFT frames, not 16 kHz samples. Patch the picture the way ViT and AST patch a spectrogram.",
         "slide": "6.1-audio-spectrograms",
     },
     {
         "slug": "audio-encoders",
         "week": 6,
         "title": "6.2 Audio Encoders and Speech Models",
-        "lead": "Whisper transcribes (GPT-style decoder, no CTC). CLAP retrieves. Same spectrogram, different head.",
+        "lead": "Whisper transcribes (GPT-style decoder, no CTC). CLAP retrieves. wav2vec 2.0 is encoder-only.",
         "slide": "6.2-audio-encoders",
     },
     {
         "slug": "fusion-scarcity",
         "week": 6,
         "title": "6.3 Fusion, Unified Embeddings, and Data Scarcity",
-        "lead": "Early, late, or cross-attention. Concat grows width. Paired audio is scarce.",
+        "lead": "Early, late, or cross-attention. ImageBind binds modalities through images. Paired audio is scarce.",
         "slide": "6.3-fusion-scarcity",
     },
     {
@@ -503,16 +503,16 @@ VIDEOS = {
         "https://www.youtube.com/watch?v=T9XSU0pKX2E",
     ),
     "audio-spectrograms": (
-        "Valerio Velardo: Short-Time Fourier Transform explained (Sound of AI)",
-        "https://www.youtube.com/watch?v=-Yxj3yfvY-4",
+        "Herman Kamper: Short-time Fourier transform (~17 min, in class; spectrogram at 4:58)",
+        "https://www.youtube.com/watch?v=4wO1SZoJbC4",
     ),
     "audio-encoders": (
-        "What's AI: OpenAI's Whisper Model Explained (~5 min)",
-        "https://www.youtube.com/watch?v=uFOkMme19Zs",
+        "Aleksa Gordić: Whisper paper and code (~63 min, in class 30:25-37:50)",
+        "https://www.youtube.com/watch?v=AwJf8aQfChE",
     ),
     "fusion-scarcity": (
-        "Yannic Kilcher: OpenAI CLIP (coordinated towers as a fusion baseline)",
-        "https://www.youtube.com/watch?v=T9XSU0pKX2E",
+        "CMU 11-777 Fall 2023 Lecture 3.1: Multimodal Representation Fusion (~71 min, in class ~3:25-20:00)",
+        "https://www.youtube.com/watch?v=WL2AlMIupC4",
     ),
     "scaling-laws": (
         "Karpathy: Intro to Large Language Models (scaling and pretraining after 20:00)",
@@ -760,11 +760,10 @@ WEEKS = {
         "lectures": ["audio-spectrograms", "audio-encoders", "fusion-scarcity"],
         "labs": [("lab-6-spectrograms", False)],
         "readings": [
-            ("Stanford CS224S 2025 L2: spectrogram as spectrum plus time", "https://web.stanford.edu/class/cs224s/semesters/2025-spring/lecture-slides/224s.25.lec2.pdf"),
-            ("Stanford CS224S 2025 L11: Whisper architecture, 30 s chunks, no CTC", "https://web.stanford.edu/class/cs224s/semesters/2025-spring/lecture-slides/224s.25.lec11.pdf"),
-            ("Radford et al., Whisper (weak supervision, encoder–decoder)", "https://arxiv.org/abs/2212.04356"),
-            ("Elizalde et al., CLAP (CLIP for audio)", "https://arxiv.org/abs/2206.04769"),
-            ("CMU 11-777: multimodal fusion (early / late / cross-attention)", "https://cmu-multicomp-lab.github.io/mmml-course/fall2023/schedule/"),
+            ("Girdhar et al. 2023: ImageBind (optional; images as the hub for audio and text)", "https://arxiv.org/abs/2305.05665"),
+            ("Nagrani et al. 2021: Attention bottlenecks for multimodal fusion (cite-only; early/mid/late fusion)", "https://arxiv.org/abs/2107.00135"),
+            ("Baevski et al. 2020: wav2vec 2.0 (optional; self-supervised speech encoder when transcripts are scarce)", "https://arxiv.org/abs/2006.11477"),
+            ("Hsu et al. 2021: HuBERT (optional; masked prediction of hidden units)", "https://arxiv.org/abs/2106.07447"),
         ],
         "discussion": [
             "Why is a spectrogram a more natural transformer input than the raw waveform at 16 kHz?",
