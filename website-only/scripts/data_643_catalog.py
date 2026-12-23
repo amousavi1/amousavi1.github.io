@@ -801,6 +801,8 @@ WEEKS = {
             ("Zhou et al., LIMA: Less Is More for Alignment", "https://arxiv.org/abs/2305.11206"),
             ("Dettmers et al., QLoRA", "https://arxiv.org/abs/2305.14314"),
             ("Kirkpatrick et al., Overcoming catastrophic forgetting (EWC)", "https://arxiv.org/abs/1612.00796"),
+            ("Biderman et al., LoRA Learns Less and Forgets Less", "https://arxiv.org/abs/2405.09673"),
+            ("Zhang et al., Federated Instruction Tuning (FedIT)", "https://arxiv.org/abs/2305.05644"),
         ],
         "discussion": [
             "Why can a model that next-token-predicts Wikipedia still fail a polite instruction?",

@@ -179,15 +179,16 @@
 <li>Merge throws away easy unmerge unless you kept <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>A</mi><mo>&#x0002C;</mo><mi>B</mi></mrow></math>.</li>
 <li>Not a new architecture. A project that “used LoRA” still has to name <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>r</mi></mrow></math>, modules, and <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B1;</mi></mrow></math>.</li>
 </ul>
-<p><strong>When not to.</strong> If you must change every feature and you can afford a full copy, full fine-tune is simpler. If the model already fits and you only needed fewer bits, that is quantization (note <strong>7.3</strong>), not an adapter.</p>
+<p><strong>When not to.</strong> If you must change every feature and you can afford a full copy, full fine-tune is simpler. Biderman et al. (2024) is the LLM version of that warning: on programming and math, LoRA learned less than full fine-tuning, but it forgot less of the base. If the model already fits and you only needed fewer bits, that is quantization (note <strong>7.3</strong>), not an adapter.</p>
 <hr />
 <h2>7. Federated adapters</h2>
 <p>Sites that cannot ship raw text can still train a LoRA locally and send <strong><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>A</mi><mo>&#x0002C;</mo><mi>B</mi></mrow></math></strong> to a server. The server averages adapters (or stacks them) without seeing documents. That is <strong>federated</strong> fine-tuning in the sense this course needs: communication is the adapter, not the corpus.</p>
 <p><img alt="Local adapters, shared base" src="files/graphics/8.3-lora-adapters/federated.png" /></p>
 <p>Privacy is not automatic. Adapters can leak. A hospital that trains a LoRA and sends it to you did <strong>not</strong> send the notes, but the adapter can still carry traces of them. Shipping a hospital adapter and calling it private is the usual overclaim. The footprint is the right size; the privacy theorem is not included.</p>
+<p>FedIT (Zhang et al., 2023) is the instruction-tuning version of that sketch: each client freezes the LLM, trains LoRA on local instructions, and sends <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>A</mi><mo>&#x0002C;</mo><mi>B</mi></mrow></math>. The server averages adapters. The raw instructions stay on the client; the privacy claim still needs a separate argument.</p>
 <hr />
 <h2>8. Teaching this note</h2>
-<p>About <strong>35–40 minutes</strong> at the board: write <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>r</mi><mo stretchy="false">&#x00028;</mo><mi>d</mi><mo>&#x0002B;</mo><mi>k</mi><mo stretchy="false">&#x00029;</mo></mrow></math> vs <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>d</mi><mi>k</mi></mrow></math>, init <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>B</mi><mo>&#x0003D;</mo><mn>0</mn></mrow></math>, merge vs swap, then one sentence on Houlsby adapters versus LoRA (extra layers versus a mergeable residual). Play Umar LoRA <strong>03:50–14:05</strong>, then CME 295 Autumn 2026 L3 <strong>40:15–46:37</strong>. Stop before preference tuning. Lab 8 section 1 is the <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>4</mn><mo>&#x000D7;</mo><mn>4</mn></mrow></math> printout.</p>
+<p>About <strong>35–40 minutes</strong> at the board: write <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>r</mi><mo stretchy="false">&#x00028;</mo><mi>d</mi><mo>&#x0002B;</mo><mi>k</mi><mo stretchy="false">&#x00029;</mo></mrow></math> vs <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>d</mi><mi>k</mi></mrow></math>, init <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>B</mi><mo>&#x0003D;</mo><mn>0</mn></mrow></math>, merge vs swap, then one sentence on Houlsby adapters versus LoRA (extra layers versus a mergeable residual). Play Umar LoRA <strong>03:50–14:05</strong>, then Edward Hu’s 7-minute inventor talk, then CME 295 Autumn 2026 L3 <strong>40:15–46:37</strong>. Stop before preference tuning. Lab 8 section 1 is the <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>4</mn><mo>&#x000D7;</mo><mn>4</mn></mrow></math> printout.</p>
 <hr />
 <h2>9. Worked example</h2>
 <p>One map, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>d</mi><mo>&#x0003D;</mo><mi>k</mi><mo>&#x0003D;</mo><mn>4096</mn></mrow></math>, rank <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>r</mi><mo>&#x0003D;</mo><mn>8</mn></mrow></math>:</p>
@@ -205,7 +206,7 @@
 </ul>
 <hr />
 <h2>11. Video</h2>
-<p>In class: <a href="https://www.youtube.com/watch?v=PXWYUTMt-AU">Umar Jamil — LoRA, explained visually + PyTorch from scratch</a> (~27 min). Play <strong>03:50–14:05</strong> (LoRA idea, then the math). Pause when <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>B</mi></mrow></math> is zeros: that is Lab 8’s first print. The PyTorch walkthrough from <strong>14:05</strong> is optional after class. Then <a href="https://www.youtube.com/watch?v=S3bCDcJhz4s">Stanford CME 295 Autumn 2026 Lecture 3</a>, <strong>40:15–46:37</strong> (LoRA). Stop before preference tuning.</p>
+<p>In class: <a href="https://www.youtube.com/watch?v=PXWYUTMt-AU">Umar Jamil — LoRA, explained visually + PyTorch from scratch</a> (~27 min). Play <strong>03:50–14:05</strong> (LoRA idea, then the math). Pause when <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>B</mi></mrow></math> is zeros: that is Lab 8’s first print. The PyTorch walkthrough from <strong>14:05</strong> is optional after class. Then <a href="https://www.youtube.com/watch?v=DhRoTONcyZE">Edward Hu — What is LoRA</a> (~7 min): rank as the knob, merge, and when full fine-tuning is the fallback. Then <a href="https://www.youtube.com/watch?v=S3bCDcJhz4s">Stanford CME 295 Autumn 2026 Lecture 3</a>, <strong>40:15–46:37</strong> (LoRA). Stop before preference tuning.</p>
 <p>Homework: <a href="https://www.youtube.com/watch?v=VlA_jt_3Qc4">Stanford CME 295 Autumn 2025 Lecture 4</a>, <strong>1:37:53–end</strong> (LoRA, then QLoRA at <strong>1:45:16</strong>). SFT at <strong>1:02:31</strong> is note <strong>8.1</strong>. CS224N 2026 L9 opens with DPO; skip that opening and use the LoRA / adapters stretch.</p>
 <hr />
 <h2>12. Practice</h2>
@@ -234,7 +235,7 @@
         <div class="page__footer">
             <footer>
                 <div class="page__footer-copyright">&copy; 2026 Ahmad Mousavi</div>
-                <div class="page__footer-updated">Last updated: <time class="js-site-last-updated" datetime="2026-12-23T13:54:27-05:00">December 23, 2026, 1:54 PM EST</time></div>
+                <div class="page__footer-updated">Last updated: <time class="js-site-last-updated" datetime="2026-12-23T14:01:13-05:00">December 23, 2026, 2:01 PM EST</time></div>
             </footer>
         </div>
 

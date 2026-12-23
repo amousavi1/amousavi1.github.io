@@ -107,7 +107,7 @@ which is \(d\times k\) again. Inference cost matches the base.
 - Merge throws away easy unmerge unless you kept \(A,B\).
 - Not a new architecture. A project that “used LoRA” still has to name \(r\), modules, and \(\alpha\).
 
-**When not to.** If you must change every feature and you can afford a full copy, full fine-tune is simpler. If the model already fits and you only needed fewer bits, that is quantization (note **7.3**), not an adapter.
+**When not to.** If you must change every feature and you can afford a full copy, full fine-tune is simpler. Biderman et al. (2024) is the LLM version of that warning: on programming and math, LoRA learned less than full fine-tuning, but it forgot less of the base. If the model already fits and you only needed fewer bits, that is quantization (note **7.3**), not an adapter.
 
 ---
 
@@ -119,11 +119,13 @@ Sites that cannot ship raw text can still train a LoRA locally and send **\(A,B\
 
 Privacy is not automatic. Adapters can leak. A hospital that trains a LoRA and sends it to you did **not** send the notes, but the adapter can still carry traces of them. Shipping a hospital adapter and calling it private is the usual overclaim. The footprint is the right size; the privacy theorem is not included.
 
+FedIT (Zhang et al., 2023) is the instruction-tuning version of that sketch: each client freezes the LLM, trains LoRA on local instructions, and sends \(A,B\). The server averages adapters. The raw instructions stay on the client; the privacy claim still needs a separate argument.
+
 ---
 
 ## 8. Teaching this note
 
-About **35–40 minutes** at the board: write \(r(d+k)\) vs \(dk\), init \(B=0\), merge vs swap, then one sentence on Houlsby adapters versus LoRA (extra layers versus a mergeable residual). Play Umar LoRA **03:50–14:05**, then CME 295 Autumn 2026 L3 **40:15–46:37**. Stop before preference tuning. Lab 8 section 1 is the \(4\times 4\) printout.
+About **35–40 minutes** at the board: write \(r(d+k)\) vs \(dk\), init \(B=0\), merge vs swap, then one sentence on Houlsby adapters versus LoRA (extra layers versus a mergeable residual). Play Umar LoRA **03:50–14:05**, then Edward Hu’s 7-minute inventor talk, then CME 295 Autumn 2026 L3 **40:15–46:37**. Stop before preference tuning. Lab 8 section 1 is the \(4\times 4\) printout.
 
 ---
 
@@ -155,7 +157,7 @@ Merge: \(\boldsymbol{W}'=\boldsymbol{W}+(\alpha/r)BA\) is \(d\times k\) again. I
 
 ## 11. Video
 
-In class: [Umar Jamil — LoRA, explained visually + PyTorch from scratch](https://www.youtube.com/watch?v=PXWYUTMt-AU) (~27 min). Play **03:50–14:05** (LoRA idea, then the math). Pause when \(B\) is zeros: that is Lab 8’s first print. The PyTorch walkthrough from **14:05** is optional after class. Then [Stanford CME 295 Autumn 2026 Lecture 3](https://www.youtube.com/watch?v=S3bCDcJhz4s), **40:15–46:37** (LoRA). Stop before preference tuning.
+In class: [Umar Jamil — LoRA, explained visually + PyTorch from scratch](https://www.youtube.com/watch?v=PXWYUTMt-AU) (~27 min). Play **03:50–14:05** (LoRA idea, then the math). Pause when \(B\) is zeros: that is Lab 8’s first print. The PyTorch walkthrough from **14:05** is optional after class. Then [Edward Hu — What is LoRA](https://www.youtube.com/watch?v=DhRoTONcyZE) (~7 min): rank as the knob, merge, and when full fine-tuning is the fallback. Then [Stanford CME 295 Autumn 2026 Lecture 3](https://www.youtube.com/watch?v=S3bCDcJhz4s), **40:15–46:37** (LoRA). Stop before preference tuning.
 
 Homework: [Stanford CME 295 Autumn 2025 Lecture 4](https://www.youtube.com/watch?v=VlA_jt_3Qc4), **1:37:53–end** (LoRA, then QLoRA at **1:45:16**). SFT at **1:02:31** is note **8.1**. CS224N 2026 L9 opens with DPO; skip that opening and use the LoRA / adapters stretch.
 

@@ -136,7 +136,7 @@ Numbers: XOR chance is \(2/4=0.5\). If XOR goes \(4/4\to 2/4\) while AND goes \(
 
 In class: [Umar Jamil — LoRA explained](https://www.youtube.com/watch?v=PXWYUTMt-AU). Play the opening until \(W\) is frozen and only \(A,B\) train (first ~10–15 min). Pause on **adapter vs overwrite**: that is this note’s fix. Full LoRA algebra is the next note.
 
-Homework: [ContinualAI — Lecture 2: Understanding Catastrophic Forgetting](https://www.youtube.com/watch?v=UnCAdBtvZhc) (~100 min, Vincenzo Lomonaco). Watch the opening: what forgetting is, one neuron, then Permuted and Split MNIST. The later brainstorm is optional. CS336 2026 L15’s midtraining stretch is the LLM version of the same problem: scale instruction data without wiping the base.
+Homework: [ContinualAI — Lecture 2: Understanding Catastrophic Forgetting](https://www.youtube.com/watch?v=UnCAdBtvZhc) (~100 min, Vincenzo Lomonaco). Watch the opening: what forgetting is, one neuron, then Permuted and Split MNIST. The later brainstorm is optional. Then [Hung-yi Lee — Life-long Learning (1/2)](https://www.youtube.com/watch?v=yAX8Ydfek_I) (~32 min) for the sequential-drop demos, and [(2/2)](https://www.youtube.com/watch?v=-2r4cqDP4BY) (~35 min) for EWC-style guards, GEM, and memory replay. CS336 2026 L15’s midtraining stretch is the LLM version of the same problem: scale instruction data without wiping the base.
 
 ---
 

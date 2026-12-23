@@ -2477,7 +2477,7 @@ DECKS = [
                 "title": "LoRA and Adapters",
                 "subtitle": "DATA 443/643  ·  Week 8, note 8.3",
                 "meta": "Week 8  ·  American University  ·  Ahmad Mousavi",
-                "credit": "Ideas from Stanford CS224N 2026 L9 (LoRA and adapters; skip the DPO opening), Hu et al. LoRA, and Houlsby adapters. Original slides; those sources are not copied.",
+                "credit": "Ideas from Stanford CS224N 2026 L9 (LoRA and adapters; skip the DPO opening), Hu et al. LoRA, Houlsby adapters, Biderman et al. 2024, and FedIT. Original slides; those sources are not copied.",
             },
             {
                 "layout": "agenda",
@@ -2526,7 +2526,7 @@ DECKS = [
                 "bullets": [
                     r"Merge \(W\leftarrow W+(\alpha/r)BA\): no extra decode latency.",
                     "Houlsby adapters add bottleneck layers; unmerged, they cost decode.",
-                    "Federated sketch: sites send A,B. Not a privacy proof.",
+                    "Federated sketch: sites send A,B. FedIT averages LoRA. Not a privacy proof.",
                 ],
                 "image": "graphics/8.3-lora-adapters/federated.png",
             },

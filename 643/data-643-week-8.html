@@ -153,6 +153,10 @@
                                         >
                                     </li>
                                     <li>
+                                        <a class="course-material__title" href="https://www.youtube.com/watch?v=DhRoTONcyZE" target="_blank" rel="noopener">Edward Hu: What is LoRA, explained by the inventor (~7 min, in class; rank as the knob, merge with no extra decode latency, when full FT is the fallback)</a
+                                        >
+                                    </li>
+                                    <li>
                                         <a class="course-material__title" href="https://www.youtube.com/watch?v=VlA_jt_3Qc4" target="_blank" rel="noopener">Stanford CME 295 Autumn 2025 Lecture 4: LLM Training (~107 min, homework 1:02:31–end; SFT, instruction tuning, then LoRA at 1:37:53 and QLoRA at 1:45:16)</a
                                         >
                                     </li>
@@ -162,6 +166,18 @@
                                     </li>
                                     <li>
                                         <a class="course-material__title" href="https://www.youtube.com/watch?v=UnCAdBtvZhc" target="_blank" rel="noopener">ContinualAI Lecture 2: Understanding Catastrophic Forgetting (~100 min, homework; what forgetting is, one neuron, Permuted MNIST)</a
+                                        >
+                                    </li>
+                                    <li>
+                                        <a class="course-material__title" href="https://www.youtube.com/watch?v=yAX8Ydfek_I" target="_blank" rel="noopener">Hung-yi Lee: Life-long Learning (1/2) (~32 min, homework; sequential training drops old-task accuracy even when joint training still works)</a
+                                        >
+                                    </li>
+                                    <li>
+                                        <a class="course-material__title" href="https://www.youtube.com/watch?v=-2r4cqDP4BY" target="_blank" rel="noopener">Hung-yi Lee: Life-long Learning (2/2) (~35 min, homework; EWC-style guards, GEM, and memory replay)</a
+                                        >
+                                    </li>
+                                    <li>
+                                        <a class="course-material__title" href="https://www.youtube.com/watch?v=35X6zlhoCy4" target="_blank" rel="noopener">Stanford CS224N Spring 2024 Lecture 10: Post-training (~80 min, homework; watch the instruction-finetuning stretch. Stop before RLHF/DPO)</a
                                         >
                                     </li>
                                     <li>
@@ -199,6 +215,10 @@
                                         >
                                     </li>
                                     <li>
+                                        <a class="course-material__title" href="https://cme295.stanford.edu/slides/fall26-cme295-lecture3.pdf" target="_blank" rel="noopener">Stanford CME 295 Autumn 2026, Lecture 3: LLM training (use the SFT and LoRA stretches. Stop before preference tuning)</a
+                                        >
+                                    </li>
+                                    <li>
                                         <a class="course-material__title" href="https://web.stanford.edu/class/cs224n/slides_w26/cs224n-2026-lecture09-peft.pdf" target="_blank" rel="noopener">Stanford CS224N Winter 2026, Lecture 9: Efficient adaptation (skip the DPO opening; use LoRA, QLoRA, and Houlsby adapters)</a
                                         >
                                     </li>
@@ -208,6 +228,22 @@
                                     </li>
                                     <li>
                                         <a class="course-material__title" href="https://cmu-l3.github.io/anlp-spring2026/static_files/anlp-s2026-08-finetuning.pdf" target="_blank" rel="noopener">CMU 11-711 Spring 2026: Fine-tuning (SFT, LoRA, instruction tuning. Skip the later distillation stretch, that was Week 7)</a
+                                        >
+                                    </li>
+                                    <li>
+                                        <a class="course-material__title" href="https://www.cs.cmu.edu/~mgormley/courses/10423/slides/lecture10-peft.pdf" target="_blank" rel="noopener">CMU 10-423/10-623 Spring 2026, Lecture 10: Parameter-efficient fine-tuning (adapters, prefix, LoRA merge and swap)</a
+                                        >
+                                    </li>
+                                    <li>
+                                        <a class="course-material__title" href="https://princeton-cos597r.github.io/lectures/lec07.pdf" target="_blank" rel="noopener">Princeton COS 597R Fall 2024, Lecture 7: Instruction tuning (SFT on prompt–completion pairs; FLAN, then LIMA’s 1,000 examples)</a
+                                        >
+                                    </li>
+                                    <li>
+                                        <a class="course-material__title" href="https://harvard-iacs.github.io/2024-AC215/assets/lectures/lecture9/L09-FineTuning.pdf" target="_blank" rel="noopener">Harvard AC215 Fall 2024, Lecture 9: Fine-tuning (instruction data, catastrophic forgetting, then LoRA and QLoRA)</a
+                                        >
+                                    </li>
+                                    <li>
+                                        <a class="course-material__title" href="https://courses.cs.washington.edu/courses/cse493g1/26wi/schedule/recitations/rec6.pdf" target="_blank" rel="noopener">UW CSE 493G1 Winter 2026, Recitation 6: Parameter-efficient fine-tuning (LoRA forgets less of the source domain; some OCR jobs still needed full FT. QLoRA memory stretch only)</a
                                         >
                                     </li>
                                     <li>
@@ -237,6 +273,14 @@
                                 </ul>
                                 <p class="course-group-title">Additional readings</p>
                                 <ul class="course-materials">
+                                    <li>
+                                        <a class="course-material__title" href="https://arxiv.org/abs/2405.09673" target="_blank" rel="noopener">Biderman et al. 2024: LoRA Learns Less and Forgets Less (recommended; LoRA underperforms full FT on code/math, but keeps more of the base)</a
+                                        >
+                                    </li>
+                                    <li>
+                                        <a class="course-material__title" href="https://arxiv.org/abs/2305.05644" target="_blank" rel="noopener">Zhang et al. 2023: Federated Instruction Tuning, FedIT (recommended; clients train LoRA locally and the server aggregates adapters)</a
+                                        >
+                                    </li>
                                     <li>
                                         <a class="course-material__title" href="https://arxiv.org/abs/1902.00751" target="_blank" rel="noopener">Houlsby et al. 2019: Parameter-efficient transfer learning for NLP (recommended; bottleneck adapters, freeze the original net)</a
                                         >
@@ -270,7 +314,7 @@
         <div class="page__footer">
             <footer>
                 <div class="page__footer-copyright">&copy; 2026 Ahmad Mousavi</div>
-                <div class="page__footer-updated">Last updated: <time class="js-site-last-updated" datetime="2026-12-23T13:54:27-05:00">December 23, 2026, 1:54 PM EST</time></div>
+                <div class="page__footer-updated">Last updated: <time class="js-site-last-updated" datetime="2026-12-23T14:01:13-05:00">December 23, 2026, 2:01 PM EST</time></div>
             </footer>
         </div>
 
