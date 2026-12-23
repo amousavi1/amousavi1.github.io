@@ -141,34 +141,116 @@
                                 <p class="course-group-title">Videos</p>
                                 <ul class="course-materials">
                                     <li>
-                                        <a class="course-material__title" href="https://www.youtube.com/watch?v=zjkBMFhNj_g" target="_blank" rel="noopener">Karpathy: Intro to Large Language Models (scaling and pretraining after 20:00)</a
+                                        <a class="course-material__title" href="https://www.youtube.com/watch?v=zjkBMFhNj_g" target="_blank" rel="noopener">Karpathy: Intro to Large Language Models (~60 min, in class after 20:00; scaling laws at 25:43–27:43. Week 8 uses 14:14–21:05 for SFT)</a
                                         >
                                     </li>
                                     <li>
-                                        <a class="course-material__title" href="https://www.youtube.com/watch?v=7xTGNNLPyMI" target="_blank" rel="noopener">Karpathy: Deep Dive into LLMs like ChatGPT (internals 20:11–26:01; routing on the board)</a
+                                        <a class="course-material__title" href="https://www.youtube.com/watch?v=LPv1KfUXLCo" target="_blank" rel="noopener">Stanford CS336 Spring 2025 Lecture 4: Mixture of experts (~82 min, in class opening through the router picture; MoE replaces the MLP)</a
                                         >
                                     </li>
                                     <li>
-                                        <a class="course-material__title" href="https://www.youtube.com/watch?v=PXWYUTMt-AU" target="_blank" rel="noopener">Umar Jamil: LoRA explained (small deltas at deploy time; pair with the quantization section)</a
+                                        <a class="course-material__title" href="https://www.youtube.com/watch?v=EfM546A79aM" target="_blank" rel="noopener">Stanford CS336 Spring 2026 Lecture 10: Inference (~86 min, in class from the quantization stretch, then pruning and speculative decoding)</a
+                                        >
+                                    </li>
+                                    <li>
+                                        <a class="course-material__title" href="https://www.youtube.com/watch?v=Q15rhEWZPQ4" target="_blank" rel="noopener">Stanford CS336 Spring 2026 Lecture 9: Scaling Laws (~78 min, homework; Kaplan, then Chinchilla’s 20 tokens per parameter)</a
+                                        >
+                                    </li>
+                                    <li>
+                                        <a class="course-material__title" href="https://www.youtube.com/watch?v=7xTGNNLPyMI" target="_blank" rel="noopener">Karpathy: Deep Dive into LLMs like ChatGPT (~3.5 hr, homework 20:11–26:01; dense MLP internals. Routing stays on the board)</a
+                                        >
+                                    </li>
+                                    <li>
+                                        <a class="course-material__title" href="https://www.youtube.com/watch?v=cKSwj_qZ8Jg" target="_blank" rel="noopener">Stanford CS336 Spring 2026 Lecture 4: Attention Alternatives (~86 min, homework from the MoE half; skip linear attention and Mamba)</a
+                                        >
+                                    </li>
+                                    <li>
+                                        <a class="course-material__title" href="https://www.youtube.com/watch?v=fcgPYo3OtV0" target="_blank" rel="noopener">Stanford CS336 Spring 2025 Lecture 10: Inference (~83 min, homework; LLM.int8(), then speculative decoding)</a
+                                        >
+                                    </li>
+                                </ul>
+                                <p class="course-group-title">Most relevant papers</p>
+                                <ul class="course-materials">
+                                    <li>
+                                        <a class="course-material__title" href="https://arxiv.org/abs/2001.08361" target="_blank" rel="noopener">Kaplan et al. 2020: Scaling laws for neural language models (assigned; power-law loss versus compute, parameters, and data)</a
+                                        >
+                                    </li>
+                                    <li>
+                                        <a class="course-material__title" href="https://arxiv.org/abs/2203.15556" target="_blank" rel="noopener">Hoffmann et al. 2022: Training compute-optimal large language models, Chinchilla (assigned; scale tokens with parameters, about 20 tokens per parameter)</a
+                                        >
+                                    </li>
+                                    <li>
+                                        <a class="course-material__title" href="https://arxiv.org/abs/2401.04088" target="_blank" rel="noopener">Jiang et al. 2024: Mixtral of Experts (assigned excerpt: 8 experts, top-2 active, 47B stored / 13B active)</a
+                                        >
+                                    </li>
+                                    <li>
+                                        <a class="course-material__title" href="https://arxiv.org/abs/2101.03961" target="_blank" rel="noopener">Fedus, Zoph, Shazeer 2021: Switch Transformers (recommended; k=1 routing and load balance)</a
+                                        >
+                                    </li>
+                                    <li>
+                                        <a class="course-material__title" href="https://arxiv.org/abs/2210.17323" target="_blank" rel="noopener">Frantar et al. 2022: GPTQ, accurate post-training quantization (assigned excerpt: 3- or 4-bit weights after training)</a
+                                        >
+                                    </li>
+                                </ul>
+                                <p class="course-group-title">Related university courses</p>
+                                <ul class="course-materials">
+                                    <li>
+                                        <a class="course-material__title" href="https://web.stanford.edu/class/cs224n/slides_w26/cs224n-2026-lecture07-pretraining.pdf" target="_blank" rel="noopener">Stanford CS224N Winter 2026, Lecture 7: Pretraining (scaling laws, GPT-3 tokens versus Chinchilla)</a
+                                        >
+                                    </li>
+                                    <li>
+                                        <a class="course-material__title" href="https://raw.githubusercontent.com/stanford-cs336/lectures/main/lecture_09.pdf" target="_blank" rel="noopener">Stanford CS336 Spring 2026, Lecture 9: Scaling laws (Kaplan versus Chinchilla; official lecture_09.pdf)</a
+                                        >
+                                    </li>
+                                    <li>
+                                        <a class="course-material__title" href="https://github.com/stanford-cs336/spring2025-lectures/raw/98455ec198c9a88ec1ab2b1c4058662431b54ce3/nonexecutable/2025%20Lecture%204%20-%20MoEs.pdf" target="_blank" rel="noopener">Stanford CS336 Spring 2025, Lecture 4: Mixture of experts (official MoE slides; Mixtral-style routing)</a
+                                        >
+                                    </li>
+                                    <li>
+                                        <a class="course-material__title" href="https://raw.githubusercontent.com/stanford-cs336/lectures/main/lecture_04.pdf" target="_blank" rel="noopener">Stanford CS336 Spring 2026, Lecture 4: Attention alternatives and mixture of experts (use the MoE half; skip linear attention and Mamba)</a
+                                        >
+                                    </li>
+                                    <li>
+                                        <a class="course-material__title" href="https://raw.githubusercontent.com/stanford-cs336/lectures/main/lecture_10.py" target="_blank" rel="noopener">Stanford CS336 Spring 2026, Lecture 10: Inference (quantization, pruning, distillation, speculative decoding)</a
+                                        >
+                                    </li>
+                                    <li>
+                                        <a class="course-material__title" href="https://deeplearning.cs.cmu.edu/S26/documents/slides/lec20.llm.pdf" target="_blank" rel="noopener">CMU 11-785 Spring 2026, Lecture 20: Large Language Models (Kaplan power laws, then Chinchilla compute-optimal N and D)</a
+                                        >
+                                    </li>
+                                    <li>
+                                        <a class="course-material__title" href="https://cmu-l3.github.io/anlp-fall2025/static_files/anlp-f2025-19-quantization.pdf" target="_blank" rel="noopener">CMU 11-711 Fall 2025: Quantization (absmax, zero-point, outliers, LLM.int8(); skip the later QLoRA stretch, that is Week 8)</a
+                                        >
+                                    </li>
+                                    <li>
+                                        <a class="course-material__title" href="https://princeton-nlp.github.io/cos484/lectures/L16_sp26.pdf" target="_blank" rel="noopener">Princeton COS 484 Spring 2026, Lecture 16: Systems for LLM inference (weight quantization, then speculative decoding)</a
+                                        >
+                                    </li>
+                                    <li>
+                                        <a class="course-material__title" href="https://scalable-ai.eecs.berkeley.edu/S2026/assets/lecture_slides/lecture_11a.pdf" target="_blank" rel="noopener">Berkeley EE 290 / 194-11 Spring 2026, Lecture 11: Scaling laws and dense versus MoE (D ≈ 20N; MoE decouples stored from active)</a
+                                        >
+                                    </li>
+                                    <li>
+                                        <a class="course-material__title" href="https://hanlab.mit.edu/courses/2026-fall-65940" target="_blank" rel="noopener">MIT 6.5940 Fall 2026: TinyML and Efficient AI Computing (pruning, quantization, distillation, then LLM quantization and deployment)</a
                                         >
                                     </li>
                                 </ul>
                                 <p class="course-group-title">Additional readings</p>
                                 <ul class="course-materials">
                                     <li>
-                                        <a class="course-material__title" href="https://arxiv.org/abs/2001.08361" target="_blank" rel="noopener">Kaplan et al., Scaling laws for neural language models</a
+                                        <a class="course-material__title" href="https://arxiv.org/abs/2211.17192" target="_blank" rel="noopener">Leviathan, Kalman, Matias 2022: Fast inference from transformers via speculative decoding (assigned excerpt: draft, verify, keep the target distribution)</a
                                         >
                                     </li>
                                     <li>
-                                        <a class="course-material__title" href="https://web.stanford.edu/class/cs224n/slides_w25/cs224n-2025-lecture09-pretraining.pdf" target="_blank" rel="noopener">Stanford CS224N 2025 L9: GPT-3 tokens versus Chinchilla</a
+                                        <a class="course-material__title" href="https://arxiv.org/abs/2208.07339" target="_blank" rel="noopener">Dettmers et al. 2022: LLM.int8() (recommended; activation outliers stay in 16-bit)</a
                                         >
                                     </li>
                                     <li>
-                                        <a class="course-material__title" href="https://arxiv.org/abs/2203.15556" target="_blank" rel="noopener">Hoffmann et al., Chinchilla / training compute-optimal LLMs</a
+                                        <a class="course-material__title" href="https://arxiv.org/abs/1910.01108" target="_blank" rel="noopener">Sanh et al. 2019: DistilBERT (optional; a smaller student that matches a teacher)</a
                                         >
                                     </li>
                                     <li>
-                                        <a class="course-material__title" href="https://qihongruan.github.io/cs336/lec04.html" target="_blank" rel="noopener">Stanford CS336 2025 L4: Mixtral 8 experts, top-2 active</a
+                                        <a class="course-material__title" href="https://web.stanford.edu/class/cs224n/slides_w25/cs224n-2025-lecture09-pretraining.pdf" target="_blank" rel="noopener">Stanford CS224N 2025 L9: GPT-3 tokens versus Chinchilla (previous year’s companion to the 2026 L7 slides)</a
                                         >
                                     </li>
                                 </ul>
@@ -176,7 +258,7 @@
                                 <ul class="course-discussion">
                                     <li>GPT-3 was 175B on 300B tokens. Who does Chinchilla pick at the same FLOPs, and why?</li>
                                     <li>If you can 10× parameters or 10× tokens but not both, which does Chinchilla push you toward?</li>
-                                    <li>Mixtral stores 8 MLPs and runs 2. What did you just train if the router always picks expert 2?</li>
+                                    <li>Mixtral stores 8 MLPs and runs 2. The paper says 47B stored and 13B active. Which number belongs in the FLOP count?</li>
                                     <li>Quantization is not a free lunch. What would you measure besides perplexity?</li>
                                 </ul>
                             
@@ -192,7 +274,7 @@
         <div class="page__footer">
             <footer>
                 <div class="page__footer-copyright">&copy; 2026 Ahmad Mousavi</div>
-                <div class="page__footer-updated">Last updated: <time class="js-site-last-updated" datetime="2026-12-23T12:47:35-05:00">December 23, 2026, 12:47 PM EST</time></div>
+                <div class="page__footer-updated">Last updated: <time class="js-site-last-updated" datetime="2026-12-23T13:25:36-05:00">December 23, 2026, 1:25 PM EST</time></div>
             </footer>
         </div>
 

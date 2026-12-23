@@ -113,10 +113,10 @@
                     </header>
                     <section class="page__content" itemprop="text">
                         <p class="lecture-meta">
-                            <a href="data-643.html">DATA 443/643</a> &middot; <a href="data-643-week-7.html">Week 7</a> &middot; <a href="files/efficiency-deploy.pdf" target="_blank" rel="noopener">PDF</a> &middot; <a href="files/slides/7.3-efficiency-deploy.pdf" target="_blank" rel="noopener">Slides</a>
+                            <a href="data-643.html">DATA 443/643</a> &middot; Week 7 &middot; <a href="files/efficiency-deploy.pdf" target="_blank" rel="noopener">PDF</a> &middot; <a href="files/slides/7.3-efficiency-deploy.pdf" target="_blank" rel="noopener">Slides</a>
                         </p>
                         <p>
-                            Prune, quantize, distill, or speculate: what each is, why, the formulas, and the costs.
+                            Prune, quantize, distill, or speculate: what each is, why, the formulas, and the costs. LoRA waits for Week 8.
                         </p>
 <p>These notes match the lecture slides. Use <strong>(slides)</strong> on the course hub for the deck.</p>
 <p>Scaling (note <strong>7.1</strong>) made the net. This note is how you <strong>ship</strong> a model that is too big for the box you have: prune, quantize, distill, or speculate. They are not LoRA (note <strong>8.3</strong>).</p>
@@ -125,7 +125,7 @@
 <p>Four different jobs, one hour.</p>
 <ul>
 <li><strong>Pruning:</strong> set some weights to zero (unstructured) or drop heads, neurons, or layers (structured). The graph gets smaller or sparser.</li>
-<li><strong>Quantization:</strong> store the <strong>same</strong> architecture in fewer bits (INT8, 4-bit). The count of weights does not change; the bytes do.</li>
+<li><strong>Quantization:</strong> store the <strong>same</strong> architecture in fewer bits (INT8, 4-bit). The count of weights does not change; the bytes do. Lab 7 is affine INT8. GPTQ is a post-training 3- or 4-bit weight method. LLM.int8() keeps rare activation outliers in 16-bit and quantizes the rest.</li>
 <li><strong>Distillation:</strong> a frozen <strong>teacher</strong> produces logits (or hidden states); a smaller <strong>student</strong> matches them, plus labels. You buy a cheaper net, not a new capability.</li>
 <li><strong>Speculative decoding:</strong> a cheap <strong>draft</strong> model proposes several tokens; the large <strong>target</strong> checks them in one parallel pass. The <strong>distribution</strong> stays the target’s.</li>
 </ul>
@@ -141,7 +141,7 @@
 <hr />
 <h2>4. How each one works</h2>
 <p><strong>Prune.</strong> Score weights (magnitude, or a more careful criterion). Zero the small ones, or drop a structure. Then a short recovery train, or quality falls off a cliff.</p>
-<p><strong>Quantize.</strong> Map a real tensor to integers with a <strong>scale</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>s</mi></mrow></math> and <strong>zero-point</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>z</mi></mrow></math>. Lab 7 does this on a toy tensor and reports MSE. Outliers in activations break naive INT8.</p>
+<p><strong>Quantize.</strong> Map a real tensor to integers with a <strong>scale</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>s</mi></mrow></math> and <strong>zero-point</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>z</mi></mrow></math>. Lab 7 does this on a toy tensor and reports MSE. Outliers in activations break naive INT8. LLM.int8() is the paper that isolates those outlier channels; GPTQ spends a Hessian correction so 4-bit weights stay close to the fp16 net.</p>
 <p><strong>Distill.</strong> Run the teacher on your batches. Train the student so its logits match (KL or MSE) and so labels are still right. If the teacher is already wrong on your domain, the student copies that.</p>
 <p><strong>Speculate.</strong> Draft emits <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><msub><mi>t</mi><mn>1</mn></msub><mo>&#x0002C;</mo><mi>&#x02026;</mi><mo>&#x0002C;</mo><msub><mi>t</mi><mi>n</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></math>. Target, in one forward, scores them. Accept the prefix the target agrees with; at the first mismatch, sample from the <strong>target</strong> and drop the rest of the draft.</p>
 <hr />
@@ -167,7 +167,7 @@
 <li><strong>10–25 min.</strong> Affine INT8. Zero-point. Lab 7 tensor.</li>
 <li><strong>25–38 min.</strong> Speculative accept/reject. Then one sentence each on prune and distill.</li>
 <li><strong>38–45 min.</strong> Pros / cons. LoRA is next week.</li>
-<li>Play LoRA video <strong>0:00–~15:00</strong> as “deploy a small delta,” then return to this board.</li>
+<li>Play Stanford CS336 2026 Lecture 10 from the quantization stretch, then speculative decoding. Prune and distill stay on the board. LoRA waits for note <strong>8.3</strong>.</li>
 </ul>
 <hr />
 <h2>9. Worked example</h2>
@@ -186,7 +186,7 @@
 </ul>
 <hr />
 <h2>11. Video</h2>
-<p><a href="https://www.youtube.com/watch?v=PXWYUTMt-AU">Umar Jamil — LoRA explained</a>. Play about <strong>0:00–15:00</strong>. <strong>Prune, quantize, and speculative decoding stay on the board.</strong> Full LoRA is note <strong>8.3</strong>.</p>
+<p>In class: <a href="https://www.youtube.com/watch?v=EfM546A79aM">Stanford CS336 Spring 2026 Lecture 10: Inference</a> (~86 min). Jump to the quantization stretch (scale and zero-point, then GPTQ), then pruning, then speculative decoding. Skip the opening KV-cache systems math if you are short on time. Homework: <a href="https://www.youtube.com/watch?v=fcgPYo3OtV0">Stanford CS336 Spring 2025 Lecture 10: Inference</a> (~83 min) for the same deploy jobs with LLM.int8() and speculative decoding. LoRA is note <strong>8.3</strong>, not this video.</p>
 <hr />
 <h2>12. Practice</h2>
 <ol>
@@ -214,7 +214,7 @@
         <div class="page__footer">
             <footer>
                 <div class="page__footer-copyright">&copy; 2026 Ahmad Mousavi</div>
-                <div class="page__footer-updated">Last updated: <time class="js-site-last-updated" datetime="2026-12-23T12:47:35-05:00">December 23, 2026, 12:47 PM EST</time></div>
+                <div class="page__footer-updated">Last updated: <time class="js-site-last-updated" datetime="2026-12-23T13:25:36-05:00">December 23, 2026, 1:25 PM EST</time></div>
             </footer>
         </div>
 

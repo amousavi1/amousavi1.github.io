@@ -18,7 +18,7 @@ The irreducible term \(L_{\infty}\) is entropy of the data plus whatever the arc
 
 Hoffmann et al. (2022), **Chinchilla**, asked a different question with the same ingredients. At a **fixed FLOP budget**, how should you split compute between a larger net and a longer token stream? Their fit said you should scale **tokens and parameters together**, not dump the budget into a huge model that sees the data once. The rule of thumb from that paper is about **20 tokens per parameter** for the models they trained. Put it on the board as a rule of thumb from one paper, not a law of nature.
 
-A scaling law is therefore two claims at once. Kaplan: loss versus scale looks like a power law plus a floor. Chinchilla: at fixed FLOPs, grow \(N\) and \(D\) together. Neither claim is “we trained a 7B.”
+A scaling law is therefore two claims at once. Kaplan: loss versus scale looks like a power law plus a floor. Chinchilla: at fixed FLOPs, grow \(N\) and \(D\) together. Neither claim is “we trained a 7B.” The two papers also disagreed on the compute-optimal split: Kaplan-style fits pushed extra FLOPs into larger \(N\); Chinchilla’s later fits said \(N\) and \(D\) should grow together. Treat that disagreement as a warning that the recipe, the parameter count, and whether small runs actually converged all sit inside the fit.
 
 ---
 
@@ -111,7 +111,7 @@ A 7B model then wants \(7\times 10^9 \times 20 = 1.4\times 10^{11}\) tokens. GPT
 
 ## 7. Teaching this note
 
-About **35 minutes** at the board: write \(L(C)\), mark \(L_{\infty}\), then a Chinchilla arithmetic example (tokens vs parameters at fixed FLOPs). Play Karpathy **after 20:00**, especially **25:43–27:43** (scaling laws, ~2 min, plus a little context). The fit in Lab 7 is later in the week.
+About **35 minutes** at the board: write \(L(C)\), mark \(L_{\infty}\), then a Chinchilla arithmetic example (tokens vs parameters at fixed FLOPs). Play Karpathy **after 20:00**, especially **25:43–27:43** (scaling laws, ~2 min, plus a little context). Homework is Stanford CS336 2026 Lecture 9, which walks Kaplan, then Chinchilla’s 20 tokens per parameter, then why the two papers disagreed. The fit in Lab 7 is later in the week.
 
 Put 20 tokens/parameter on the board as a **rule of thumb from one paper**, not a law of nature. Then do the 7B \(\times\) 20 arithmetic so “we trained a 7B” is never a complete sentence.
 
@@ -141,7 +141,9 @@ Chinchilla, same FLOPs. Training FLOPs scale roughly as \(6ND\) (forward+backwar
 
 ## 10. Video
 
-[Karpathy — Intro to Large Language Models](https://www.youtube.com/watch?v=zjkBMFhNj_g). Play from **20:00**, and pause on **25:43–27:43** (scaling laws). The first 20 min were Week 1; this hour is the compute curve and why tokens matter as much as parameters.
+In class: [Karpathy — Intro to Large Language Models](https://www.youtube.com/watch?v=zjkBMFhNj_g). Play from **20:00**, and pause on **25:43–27:43** (scaling laws). The first 20 min were Week 1; Week 8 uses **14:14–21:05** for SFT. This hour is the compute curve and why tokens matter as much as parameters.
+
+Homework: [Stanford CS336 Spring 2026 Lecture 9: Scaling Laws](https://www.youtube.com/watch?v=Q15rhEWZPQ4) (~78 min). Watch the Kaplan stretch, then the Chinchilla walkthrough where the lecture says 20 tokens per parameter. Pause when the lecture asks why Kaplan and Chinchilla disagreed. Skip the later optimizer and muP stretch if you are short on time.
 
 ---
 

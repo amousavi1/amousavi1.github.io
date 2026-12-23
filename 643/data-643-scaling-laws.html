@@ -113,10 +113,10 @@
                     </header>
                     <section class="page__content" itemprop="text">
                         <p class="lecture-meta">
-                            <a href="data-643.html">DATA 443/643</a> &middot; <a href="data-643-week-7.html">Week 7</a> &middot; <a href="files/scaling-laws.pdf" target="_blank" rel="noopener">PDF</a> &middot; <a href="files/slides/7.1-scaling-laws.pdf" target="_blank" rel="noopener">Slides</a>
+                            <a href="data-643.html">DATA 443/643</a> &middot; Week 7 &middot; <a href="files/scaling-laws.pdf" target="_blank" rel="noopener">PDF</a> &middot; <a href="files/slides/7.1-scaling-laws.pdf" target="_blank" rel="noopener">Slides</a>
                         </p>
                         <p>
-                            Kaplan power laws, then Chinchilla: GPT-3 was 1.7 tokens/parameter, not 20.
+                            Kaplan power laws, then Chinchilla: GPT-3 was 1.7 tokens/parameter, not 20. Write N and D.
                         </p>
 <p>These notes match the lecture slides. Use <strong>(slides)</strong> on the course hub for the deck.</p>
 <p>Bigger models, trained on more data with more compute, tend to get better at next-token prediction. <strong>Scaling laws</strong> make that trend a curve you can fit, not a slogan. They do not promise a better chatbot; they promise a lower <strong>pretraining loss</strong> if the recipe stays the same.</p>
@@ -127,7 +127,7 @@
 <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>L</mi><mo stretchy="false">&#x00028;</mo><mi>C</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02248;</mo><mi>a</mi><mspace width="0.167em" /><msup><mi>C</mi><mrow><mo>&#x02212;</mo><mi>b</mi></mrow></msup><mo>&#x0002B;</mo><msub><mi>L</mi><mrow><mo>&#x0221E;</mo></mrow></msub><mo>&#x0002E;</mo></mrow></math>
 <p>The irreducible term <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>L</mi><mrow><mo>&#x0221E;</mo></mrow></msub></mrow></math> is entropy of the data plus whatever the architecture cannot represent. The interesting bit is the slope <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02212;</mo><mi>b</mi></mrow></math>: extra FLOPs still buy loss, with diminishing returns. Once measured loss sits on <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>L</mi><mrow><mo>&#x0221E;</mo></mrow></msub></mrow></math>, the curve has already told you that more compute will not move the number.</p>
 <p>Hoffmann et al. (2022), <strong>Chinchilla</strong>, asked a different question with the same ingredients. At a <strong>fixed FLOP budget</strong>, how should you split compute between a larger net and a longer token stream? Their fit said you should scale <strong>tokens and parameters together</strong>, not dump the budget into a huge model that sees the data once. The rule of thumb from that paper is about <strong>20 tokens per parameter</strong> for the models they trained. Put it on the board as a rule of thumb from one paper, not a law of nature.</p>
-<p>A scaling law is therefore two claims at once. Kaplan: loss versus scale looks like a power law plus a floor. Chinchilla: at fixed FLOPs, grow <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi></mrow></math> and <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>D</mi></mrow></math> together. Neither claim is “we trained a 7B.”</p>
+<p>A scaling law is therefore two claims at once. Kaplan: loss versus scale looks like a power law plus a floor. Chinchilla: at fixed FLOPs, grow <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi></mrow></math> and <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>D</mi></mrow></math> together. Neither claim is “we trained a 7B.” The two papers also disagreed on the compute-optimal split: Kaplan-style fits pushed extra FLOPs into larger <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi></mrow></math>; Chinchilla’s later fits said <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi></mrow></math> and <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>D</mi></mrow></math> should grow together. Treat that disagreement as a warning that the recipe, the parameter count, and whether small runs actually converged all sit inside the fit.</p>
 <hr />
 <h2>2. Why we use it</h2>
 <p>“We trained a 7B” is not a complete sentence. You need the token budget and whether you were compute-optimal. A smaller model trained longer can beat a larger undertrained one. That is why later LLaMA-style recipes look “small” next to GPT-3 and still read well: they were fed more tokens.</p>
@@ -182,7 +182,7 @@
 <p><strong>When not to.</strong> Do not claim “we scaled” because you trained two extra epochs on a toy set. If your measured loss already sits on <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>L</mi><mrow><mo>&#x0221E;</mo></mrow></msub></mrow></math>, extra FLOPs buy almost nothing; change data or architecture instead of buying more compute.</p>
 <hr />
 <h2>7. Teaching this note</h2>
-<p>About <strong>35 minutes</strong> at the board: write <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>L</mi><mo stretchy="false">&#x00028;</mo><mi>C</mi><mo stretchy="false">&#x00029;</mo></mrow></math>, mark <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>L</mi><mrow><mo>&#x0221E;</mo></mrow></msub></mrow></math>, then a Chinchilla arithmetic example (tokens vs parameters at fixed FLOPs). Play Karpathy <strong>after 20:00</strong>, especially <strong>25:43–27:43</strong> (scaling laws, ~2 min, plus a little context). The fit in Lab 7 is later in the week.</p>
+<p>About <strong>35 minutes</strong> at the board: write <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>L</mi><mo stretchy="false">&#x00028;</mo><mi>C</mi><mo stretchy="false">&#x00029;</mo></mrow></math>, mark <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>L</mi><mrow><mo>&#x0221E;</mo></mrow></msub></mrow></math>, then a Chinchilla arithmetic example (tokens vs parameters at fixed FLOPs). Play Karpathy <strong>after 20:00</strong>, especially <strong>25:43–27:43</strong> (scaling laws, ~2 min, plus a little context). Homework is Stanford CS336 2026 Lecture 9, which walks Kaplan, then Chinchilla’s 20 tokens per parameter, then why the two papers disagreed. The fit in Lab 7 is later in the week.</p>
 <p>Put 20 tokens/parameter on the board as a <strong>rule of thumb from one paper</strong>, not a law of nature. Then do the 7B <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x000D7;</mo></mrow></math> 20 arithmetic so “we trained a 7B” is never a complete sentence.</p>
 <hr />
 <h2>8. Worked example</h2>
@@ -199,7 +199,8 @@
 </ul>
 <hr />
 <h2>10. Video</h2>
-<p><a href="https://www.youtube.com/watch?v=zjkBMFhNj_g">Karpathy — Intro to Large Language Models</a>. Play from <strong>20:00</strong>, and pause on <strong>25:43–27:43</strong> (scaling laws). The first 20 min were Week 1; this hour is the compute curve and why tokens matter as much as parameters.</p>
+<p>In class: <a href="https://www.youtube.com/watch?v=zjkBMFhNj_g">Karpathy — Intro to Large Language Models</a>. Play from <strong>20:00</strong>, and pause on <strong>25:43–27:43</strong> (scaling laws). The first 20 min were Week 1; Week 8 uses <strong>14:14–21:05</strong> for SFT. This hour is the compute curve and why tokens matter as much as parameters.</p>
+<p>Homework: <a href="https://www.youtube.com/watch?v=Q15rhEWZPQ4">Stanford CS336 Spring 2026 Lecture 9: Scaling Laws</a> (~78 min). Watch the Kaplan stretch, then the Chinchilla walkthrough where the lecture says 20 tokens per parameter. Pause when the lecture asks why Kaplan and Chinchilla disagreed. Skip the later optimizer and muP stretch if you are short on time.</p>
 <hr />
 <h2>11. Practice</h2>
 <ol>
@@ -227,7 +228,7 @@
         <div class="page__footer">
             <footer>
                 <div class="page__footer-copyright">&copy; 2026 Ahmad Mousavi</div>
-                <div class="page__footer-updated">Last updated: <time class="js-site-last-updated" datetime="2026-12-23T12:47:35-05:00">December 23, 2026, 12:47 PM EST</time></div>
+                <div class="page__footer-updated">Last updated: <time class="js-site-last-updated" datetime="2026-12-23T13:25:36-05:00">December 23, 2026, 1:25 PM EST</time></div>
             </footer>
         </div>
 

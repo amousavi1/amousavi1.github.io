@@ -8,7 +8,7 @@ A dense transformer uses **every** MLP on every token. A **mixture of experts (M
 
 A dense transformer pays every feedforward block on every token. A **mixture of experts (MoE)** stores many copies of that MLP—the **experts**—and, for each token, runs only a few of them. A **router** (a linear map plus a softmax or a noisy top-\(k\)) picks which experts fire. Capacity, meaning stored parameters, grows with the expert count \(E\). Compute per token stays closer to \(k\) dense MLPs, not \(E\).
 
-The name is literal. You still have attention. You still have a residual stream. You have replaced “one MLP” with “\(E\) MLPs and a gate.” Mixtral’s row to memorize: **8 routed experts, top-2 active, no shared expert.** Switch Transformer used \(k=1\). DeepSeek-style 256-expert nets wait; this hour is stored versus active.
+The name is literal. You still have attention. You still have a residual stream. You have replaced “one MLP” with “\(E\) MLPs and a gate.” Mixtral’s row to memorize: **8 routed experts, top-2 active, no shared expert.** The Mixtral paper’s serving numbers: each token has access to **47B** stored parameters and uses **13B** active parameters. Switch Transformer used \(k=1\). DeepSeek-style 256-expert nets wait; this hour is stored versus active.
 
 **Sparse** means most experts are idle for a given token. That is the point: you can store 8\(\times\) the MLP weights and still pay about 2 experts of compute. If the router always picks the same two, you stored six idle copies and trained a dense net in disguise. Collapse is a failure of the method, not a different architecture.
 
@@ -102,7 +102,7 @@ For a typical block, each expert has \(12d^2\) weights and attention has \(4d^2\
 
 ## 7. Teaching this note
 
-About **35 minutes** at the board: draw one token, eight experts, top-2, then a collapse example (all mass on expert 2). Play the Deep Dive **internals** excerpt so the dense MLP is on screen, then say Mixtral routing is the board picture. Lab 7 is scaling-fit and quantization, not an MoE train.
+About **35 minutes** at the board: draw one token, eight experts, top-2, then a collapse example (all mass on expert 2). Play Stanford CS336 2025 Lecture 4 from the opening MoE picture: replace the dense FFN with a router and copies. The Deep Dive **internals** excerpt is the dense MLP on screen; Mixtral routing is the board hour and the CS336 clip. Lab 7 is scaling-fit and quantization, not an MoE train.
 
 End with stored vs active: 8 MLPs on disk, 2 MLPs in the FLOP count. If that sentence is not said out loud, Mixtral-style marketing will win.
 
@@ -130,7 +130,7 @@ Gate scores: after top-2, renormalize the two \(g_i\) to sum to 1 so \(y\) is a 
 
 ## 10. Video
 
-[Karpathy — Deep Dive into LLMs like ChatGPT](https://www.youtube.com/watch?v=7xTGNNLPyMI). Assigned excerpt: **20:11–26:01** (neural-net internals: the dense MLP). The Deep Dive does not isolate Mixtral; **routing is the board hour**. Pause on the feedforward block and replace it, in chalk, with a router and \(E\) copies.
+In class: [Stanford CS336 Spring 2025 Lecture 4: Mixture of experts](https://www.youtube.com/watch?v=LPv1KfUXLCo) (~82 min). Play the opening through the router picture: MoE replaces the MLP, not attention. Pause when the lecture says Mixtral-style models pick two experts. Homework: the same lecture’s later routing and load-balance stretch, plus [Karpathy — Deep Dive into LLMs like ChatGPT](https://www.youtube.com/watch?v=7xTGNNLPyMI) **20:11–26:01** (dense MLP internals). The Deep Dive does not isolate Mixtral. Stanford CS336 2026 Lecture 4 starts with attention alternatives; if you watch it, jump to the MoE half and skip linear attention / Mamba.
 
 ---
 

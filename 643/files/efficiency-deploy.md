@@ -9,7 +9,7 @@ Scaling (note **7.1**) made the net. This note is how you **ship** a model that 
 Four different jobs, one hour.
 
 - **Pruning:** set some weights to zero (unstructured) or drop heads, neurons, or layers (structured). The graph gets smaller or sparser.
-- **Quantization:** store the **same** architecture in fewer bits (INT8, 4-bit). The count of weights does not change; the bytes do.
+- **Quantization:** store the **same** architecture in fewer bits (INT8, 4-bit). The count of weights does not change; the bytes do. Lab 7 is affine INT8. GPTQ is a post-training 3- or 4-bit weight method. LLM.int8() keeps rare activation outliers in 16-bit and quantizes the rest.
 - **Distillation:** a frozen **teacher** produces logits (or hidden states); a smaller **student** matches them, plus labels. You buy a cheaper net, not a new capability.
 - **Speculative decoding:** a cheap **draft** model proposes several tokens; the large **target** checks them in one parallel pass. The **distribution** stays the target’s.
 
@@ -37,7 +37,7 @@ Pruning is fewer weights; LoRA (note **8.3**) is a small \(\Delta\). Distill and
 
 **Prune.** Score weights (magnitude, or a more careful criterion). Zero the small ones, or drop a structure. Then a short recovery train, or quality falls off a cliff.
 
-**Quantize.** Map a real tensor to integers with a **scale** \(s\) and **zero-point** \(z\). Lab 7 does this on a toy tensor and reports MSE. Outliers in activations break naive INT8.
+**Quantize.** Map a real tensor to integers with a **scale** \(s\) and **zero-point** \(z\). Lab 7 does this on a toy tensor and reports MSE. Outliers in activations break naive INT8. LLM.int8() is the paper that isolates those outlier channels; GPTQ spends a Hessian correction so 4-bit weights stay close to the fp16 net.
 
 **Distill.** Run the teacher on your batches. Train the student so its logits match (KL or MSE) and so labels are still right. If the teacher is already wrong on your domain, the student copies that.
 
@@ -85,7 +85,7 @@ About **45 minutes**. Name all four methods before INT8 arithmetic.
 - **10–25 min.** Affine INT8. Zero-point. Lab 7 tensor.
 - **25–38 min.** Speculative accept/reject. Then one sentence each on prune and distill.
 - **38–45 min.** Pros / cons. LoRA is next week.
-- Play LoRA video **0:00–~15:00** as “deploy a small delta,” then return to this board.
+- Play Stanford CS336 2026 Lecture 10 from the quantization stretch, then speculative decoding. Prune and distill stay on the board. LoRA waits for note **8.3**.
 
 ---
 
@@ -116,7 +116,7 @@ Memory: 7B fp16 \(\approx 14\) GB. INT4 weights \(\approx 3.5\) GB plus overhead
 
 ## 11. Video
 
-[Umar Jamil — LoRA explained](https://www.youtube.com/watch?v=PXWYUTMt-AU). Play about **0:00–15:00**. **Prune, quantize, and speculative decoding stay on the board.** Full LoRA is note **8.3**.
+In class: [Stanford CS336 Spring 2026 Lecture 10: Inference](https://www.youtube.com/watch?v=EfM546A79aM) (~86 min). Jump to the quantization stretch (scale and zero-point, then GPTQ), then pruning, then speculative decoding. Skip the opening KV-cache systems math if you are short on time. Homework: [Stanford CS336 Spring 2025 Lecture 10: Inference](https://www.youtube.com/watch?v=fcgPYo3OtV0) (~83 min) for the same deploy jobs with LLM.int8() and speculative decoding. LoRA is note **8.3**, not this video.
 
 ---
 

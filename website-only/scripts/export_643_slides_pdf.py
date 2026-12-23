@@ -2118,7 +2118,7 @@ DECKS = [
                 "title": "Scaling Laws",
                 "subtitle": "DATA 443/643  ·  Week 7, note 7.1",
                 "meta": "Week 7  ·  American University  ·  Ahmad Mousavi",
-                "credit": "Ideas from Stanford CS224N 2025 L9 (Kaplan curves; GPT-3 tokens vs Chinchilla). Original slides; that course is not copied.",
+                "credit": "Ideas from Stanford CS224N 2026 L7 and CS336 2026 L9 (Kaplan curves; GPT-3 tokens vs Chinchilla). Original slides; those courses are not copied.",
             },
             {
                 "layout": "agenda",
@@ -2191,7 +2191,7 @@ DECKS = [
                 "title": "Mixture of Experts",
                 "subtitle": "DATA 443/643  ·  Week 7, note 7.2",
                 "meta": "Week 7  ·  American University  ·  Ahmad Mousavi",
-                "credit": "Ideas from Stanford CS336 2025 L4 (Mixtral: 8 routed, top-2 active). Original slides; that course is not copied.",
+                "credit": "Ideas from Stanford CS336 2025 L4 (Mixtral: 8 routed, top-2 active, 47B stored / 13B active). Original slides; that course is not copied.",
             },
             {
                 "layout": "agenda",
@@ -2210,7 +2210,7 @@ DECKS = [
                 "bullets": [
                     "Attention can stay dense. The MLP is the MoE.",
                     "Mixtral is 8 experts, k=2. Switch used k=1.",
-                    "DeepSeek’s 256-expert nets wait. This hour is the picture.",
+                    "Mixtral: 47B stored parameters, 13B active. DeepSeek’s 256-expert nets wait.",
                 ],
                 "image": "graphics/7.2-mixture-of-experts/moe.png",
             },
@@ -2262,7 +2262,7 @@ DECKS = [
                 "title": "Compression and Deployment",
                 "subtitle": "DATA 443/643  ·  Week 7, note 7.3",
                 "meta": "Week 7  ·  American University  ·  Ahmad Mousavi",
-                "credit": "Ideas from Stanford CS224N 2025 L11 (prune / PEFT as deploy moves). Original slides; that course is not copied.",
+                "credit": "Ideas from Stanford CS336 2026 L10 (quantize, prune, speculate). Original slides; that course is not copied. LoRA waits for Week 8.",
             },
             {
                 "layout": "agenda",
@@ -2290,7 +2290,7 @@ DECKS = [
                 "title": "A pipeline, not a slogan",
                 "bullets": [
                     "Prune: zeros or dropped heads. Needs recovery training.",
-                    "Quantize: fewer bits. Distill: a smaller student.",
+                    "Quantize: fewer bits. GPTQ is 4-bit weights. Distill: a smaller student.",
                     "LoRA is a small Δ, not pruning. Algebra is note 8.3.",
                 ],
                 "image": "graphics/7.3-efficiency-deploy/compress.png",
