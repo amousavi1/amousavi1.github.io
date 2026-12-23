@@ -85,7 +85,7 @@ About **45 minutes**. Name all four methods before INT8 arithmetic.
 - **10–25 min.** Affine INT8. Zero-point. Lab 7 tensor.
 - **25–38 min.** Speculative accept/reject. Then one sentence each on prune and distill.
 - **38–45 min.** Pros / cons. LoRA is next week.
-- Play Stanford CS336 2026 Lecture 10 from the quantization stretch, then speculative decoding. Prune and distill stay on the board. LoRA waits for note **8.3**.
+- Play Umar Jamil quantization **9:16–20:57**, then the short speculative-decoding lecture. Prune and distill stay on the board. LoRA waits for note **8.3**.
 
 ---
 
@@ -116,7 +116,9 @@ Memory: 7B fp16 \(\approx 14\) GB. INT4 weights \(\approx 3.5\) GB plus overhead
 
 ## 11. Video
 
-In class: [Stanford CS336 Spring 2026 Lecture 10: Inference](https://www.youtube.com/watch?v=EfM546A79aM) (~86 min). Jump to the quantization stretch (scale and zero-point, then GPTQ), then pruning, then speculative decoding. Skip the opening KV-cache systems math if you are short on time. Homework: [Stanford CS336 Spring 2025 Lecture 10: Inference](https://www.youtube.com/watch?v=fcgPYo3OtV0) (~83 min) for the same deploy jobs with LLM.int8() and speculative decoding. LoRA is note **8.3**, not this video.
+In class: [Umar Jamil — Quantization explained with PyTorch](https://www.youtube.com/watch?v=0VdNflU08yA) (~51 min), **9:16–20:57** (scale, asymmetric versus symmetric, zero-point). Then [Jordan Boyd-Graber — Speculative decoding](https://www.youtube.com/watch?v=VnvhD8_E7AQ) (~8 min): draft from the small model, accept or reject, keep the target distribution.
+
+Homework: [Stanford CS336 Spring 2026 Lecture 10: Inference](https://www.youtube.com/watch?v=EfM546A79aM) (~86 min) from the quantization stretch, then speculative decoding. [CMU 11-711 Fall 2024 Lecture 11](https://www.youtube.com/watch?v=DvVGkj4zhVU) (~64 min) names distillation, quantization, and pruning together; skip the QLoRA mention. Optional: [MIT 6.5940 Fall 2024 Lecture 13](https://www.youtube.com/watch?v=sTz2tXG1T0c) (~76 min). LoRA is note **8.3**, not this video.
 
 ---
 

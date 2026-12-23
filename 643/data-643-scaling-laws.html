@@ -182,7 +182,7 @@
 <p><strong>When not to.</strong> Do not claim “we scaled” because you trained two extra epochs on a toy set. If your measured loss already sits on <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>L</mi><mrow><mo>&#x0221E;</mo></mrow></msub></mrow></math>, extra FLOPs buy almost nothing; change data or architecture instead of buying more compute.</p>
 <hr />
 <h2>7. Teaching this note</h2>
-<p>About <strong>35 minutes</strong> at the board: write <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>L</mi><mo stretchy="false">&#x00028;</mo><mi>C</mi><mo stretchy="false">&#x00029;</mo></mrow></math>, mark <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>L</mi><mrow><mo>&#x0221E;</mo></mrow></msub></mrow></math>, then a Chinchilla arithmetic example (tokens vs parameters at fixed FLOPs). Play Karpathy <strong>after 20:00</strong>, especially <strong>25:43–27:43</strong> (scaling laws, ~2 min, plus a little context). Homework is Stanford CS336 2026 Lecture 9, which walks Kaplan, then Chinchilla’s 20 tokens per parameter, then why the two papers disagreed. The fit in Lab 7 is later in the week.</p>
+<p>About <strong>35 minutes</strong> at the board: write <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>L</mi><mo stretchy="false">&#x00028;</mo><mi>C</mi><mo stretchy="false">&#x00029;</mo></mrow></math>, mark <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>L</mi><mrow><mo>&#x0221E;</mo></mrow></msub></mrow></math>, then a Chinchilla arithmetic example (tokens vs parameters at fixed FLOPs). Play Karpathy <strong>25:43–27:43</strong> (scaling laws). Then Stanford CME 295 <strong>16:34–24:49</strong> for GPT-3 tokens and the Chinchilla thumb. Homework is Stanford CS336 2026 Lecture 9, which walks Kaplan, then Chinchilla’s 20 tokens per parameter, then why the two papers disagreed. The fit in Lab 7 is later in the week.</p>
 <p>Put 20 tokens/parameter on the board as a <strong>rule of thumb from one paper</strong>, not a law of nature. Then do the 7B <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x000D7;</mo></mrow></math> 20 arithmetic so “we trained a 7B” is never a complete sentence.</p>
 <hr />
 <h2>8. Worked example</h2>
@@ -199,7 +199,7 @@
 </ul>
 <hr />
 <h2>10. Video</h2>
-<p>In class: <a href="https://www.youtube.com/watch?v=zjkBMFhNj_g">Karpathy — Intro to Large Language Models</a>. Play from <strong>20:00</strong>, and pause on <strong>25:43–27:43</strong> (scaling laws). The first 20 min were Week 1; Week 8 uses <strong>14:14–21:05</strong> for SFT. This hour is the compute curve and why tokens matter as much as parameters.</p>
+<p>In class: <a href="https://www.youtube.com/watch?v=zjkBMFhNj_g">Karpathy — Intro to Large Language Models</a>, <strong>25:43–27:43</strong> only. Week 8 uses <strong>14:14–21:05</strong> for SFT; Week 9 uses the later RLHF stretch. Then <a href="https://www.youtube.com/watch?v=VlA_jt_3Qc4">Stanford CME 295 Autumn 2025 Lecture 4</a>, <strong>16:34–24:49</strong> (scaling laws, Chinchilla). Stop before <strong>1:02:31</strong> SFT and <strong>1:37:53</strong> LoRA.</p>
 <p>Homework: <a href="https://www.youtube.com/watch?v=Q15rhEWZPQ4">Stanford CS336 Spring 2026 Lecture 9: Scaling Laws</a> (~78 min). Watch the Kaplan stretch, then the Chinchilla walkthrough where the lecture says 20 tokens per parameter. Pause when the lecture asks why Kaplan and Chinchilla disagreed. Skip the later optimizer and muP stretch if you are short on time.</p>
 <hr />
 <h2>11. Practice</h2>
@@ -228,7 +228,7 @@
         <div class="page__footer">
             <footer>
                 <div class="page__footer-copyright">&copy; 2026 Ahmad Mousavi</div>
-                <div class="page__footer-updated">Last updated: <time class="js-site-last-updated" datetime="2026-12-23T13:25:36-05:00">December 23, 2026, 1:25 PM EST</time></div>
+                <div class="page__footer-updated">Last updated: <time class="js-site-last-updated" datetime="2026-12-23T13:31:51-05:00">December 23, 2026, 1:31 PM EST</time></div>
             </footer>
         </div>
 

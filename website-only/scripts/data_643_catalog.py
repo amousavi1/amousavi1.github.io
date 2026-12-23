@@ -515,16 +515,16 @@ VIDEOS = {
         "https://www.youtube.com/watch?v=WL2AlMIupC4",
     ),
     "scaling-laws": (
-        "Karpathy: Intro to Large Language Models (scaling and pretraining after 20:00; Week 8 uses 14:14-21:05 for SFT)",
+        "Karpathy: Intro to Large Language Models (in class 25:43-27:43; Week 8 uses 14:14-21:05 for SFT)",
         "https://www.youtube.com/watch?v=zjkBMFhNj_g",
     ),
     "mixture-of-experts": (
-        "Stanford CS336 Spring 2025 Lecture 4: Mixture of experts (~82 min, in class opening through the router picture)",
-        "https://www.youtube.com/watch?v=LPv1KfUXLCo",
+        "Stanford CS25: Demystifying Mixtral of Experts (~65 min, in class; 8 experts, top-2, 47B stored / 13B active)",
+        "https://www.youtube.com/watch?v=RcJ1YXHLv5o",
     ),
     "efficiency-deploy": (
-        "Stanford CS336 Spring 2026 Lecture 10: Inference (~86 min, in class quantization then speculative decoding)",
-        "https://www.youtube.com/watch?v=EfM546A79aM",
+        "Umar Jamil: Quantization explained with PyTorch (~51 min, in class 9:16-20:57; scale and zero-point)",
+        "https://www.youtube.com/watch?v=0VdNflU08yA",
     ),
     "sft-instructions": (
         "Karpathy: Intro to Large Language Models (assistant / SFT, watch 14:14–21:05)",
@@ -778,8 +778,8 @@ WEEKS = {
         "labs": [("lab-7-scale-quantize", False)],
         "readings": [
             ("Stanford CS224N 2026 L7: GPT-3 tokens versus Chinchilla", "https://web.stanford.edu/class/cs224n/slides_w26/cs224n-2026-lecture07-pretraining.pdf"),
-            ("Stanford CS336 2026 L9: scaling laws", "https://raw.githubusercontent.com/stanford-cs336/lectures/main/lecture_09.pdf"),
-            ("Stanford CS336 2025 L4: Mixtral-style MoE (official slides)", "https://github.com/stanford-cs336/spring2025-lectures/raw/98455ec198c9a88ec1ab2b1c4058662431b54ce3/nonexecutable/2025%20Lecture%204%20-%20MoEs.pdf"),
+            ("Stanford CS336 2026 L9: scaling laws", "https://cs336.stanford.edu/lectures/lecture_09.pdf"),
+            ("Stanford CS336 2025 L4: Mixtral-style MoE (official slides)", "https://cs336.stanford.edu/spring2025-lectures/nonexecutable/2025%20Lecture%204%20-%20MoEs.pdf"),
             ("Stanford CS336 2026 L10: inference, quantization, speculative decoding", "https://raw.githubusercontent.com/stanford-cs336/lectures/main/lecture_10.py"),
         ],
         "discussion": [

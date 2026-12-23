@@ -178,7 +178,7 @@
 <p><strong>When not to.</strong> Use a dense 7B if you need simple deployment. Do not pick MoE only because the marketing number sounds like a 56B dense model; Mixtral-style 8<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x000D7;</mo></mrow></math>7B is not 56B dense at decode.</p>
 <hr />
 <h2>7. Teaching this note</h2>
-<p>About <strong>35 minutes</strong> at the board: draw one token, eight experts, top-2, then a collapse example (all mass on expert 2). Play Stanford CS336 2025 Lecture 4 from the opening MoE picture: replace the dense FFN with a router and copies. The Deep Dive <strong>internals</strong> excerpt is the dense MLP on screen; Mixtral routing is the board hour and the CS336 clip. Lab 7 is scaling-fit and quantization, not an MoE train.</p>
+<p>About <strong>35 minutes</strong> at the board: draw one token, eight experts, top-2, then a collapse example (all mass on expert 2). Play the Stanford CS25 Mixtral talk: 8 experts, top-2, 47B stored / 13B active. Homework is Stanford CS336 2025 Lecture 4. Lab 7 is scaling-fit and quantization, not an MoE train.</p>
 <p>End with stored vs active: 8 MLPs on disk, 2 MLPs in the FLOP count. If that sentence is not said out loud, Mixtral-style marketing will win.</p>
 <hr />
 <h2>8. Worked example</h2>
@@ -195,7 +195,7 @@
 </ul>
 <hr />
 <h2>10. Video</h2>
-<p>In class: <a href="https://www.youtube.com/watch?v=LPv1KfUXLCo">Stanford CS336 Spring 2025 Lecture 4: Mixture of experts</a> (~82 min). Play the opening through the router picture: MoE replaces the MLP, not attention. Pause when the lecture says Mixtral-style models pick two experts. Homework: the same lecture’s later routing and load-balance stretch, plus <a href="https://www.youtube.com/watch?v=7xTGNNLPyMI">Karpathy — Deep Dive into LLMs like ChatGPT</a> <strong>20:11–26:01</strong> (dense MLP internals). The Deep Dive does not isolate Mixtral. Stanford CS336 2026 Lecture 4 starts with attention alternatives; if you watch it, jump to the MoE half and skip linear attention / Mamba.</p>
+<p>In class: <a href="https://www.youtube.com/watch?v=RcJ1YXHLv5o">Stanford CS25: Demystifying Mixtral of Experts</a> (~65 min, Albert Jiang). Pause when the router picks two of eight experts, and when the talk says 47B stored / 13B active. Homework: <a href="https://www.youtube.com/watch?v=LPv1KfUXLCo">Stanford CS336 Spring 2025 Lecture 4: Mixture of experts</a> (~82 min) for the router, Mixtral, and load balance. Optional: <a href="https://www.youtube.com/watch?v=7xTGNNLPyMI">Karpathy — Deep Dive into LLMs like ChatGPT</a> <strong>20:11–26:01</strong> (dense MLP internals). Stanford CS336 2026 Lecture 4 starts with attention alternatives; if you watch it, jump to the MoE half and skip linear attention / Mamba.</p>
 <hr />
 <h2>11. Practice</h2>
 <ol>
@@ -223,7 +223,7 @@
         <div class="page__footer">
             <footer>
                 <div class="page__footer-copyright">&copy; 2026 Ahmad Mousavi</div>
-                <div class="page__footer-updated">Last updated: <time class="js-site-last-updated" datetime="2026-12-23T13:25:36-05:00">December 23, 2026, 1:25 PM EST</time></div>
+                <div class="page__footer-updated">Last updated: <time class="js-site-last-updated" datetime="2026-12-23T13:31:51-05:00">December 23, 2026, 1:31 PM EST</time></div>
             </footer>
         </div>
 

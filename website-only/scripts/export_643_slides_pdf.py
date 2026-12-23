@@ -2118,7 +2118,7 @@ DECKS = [
                 "title": "Scaling Laws",
                 "subtitle": "DATA 443/643  ·  Week 7, note 7.1",
                 "meta": "Week 7  ·  American University  ·  Ahmad Mousavi",
-                "credit": "Ideas from Stanford CS224N 2026 L7 and CS336 2026 L9 (Kaplan curves; GPT-3 tokens vs Chinchilla). Original slides; those courses are not copied.",
+                "credit": "Ideas from Stanford CS224N 2026 L7, CS336 2026 L9, and CME 295 2025 L4 (Kaplan curves; GPT-3 tokens vs Chinchilla). Original slides; those courses are not copied.",
             },
             {
                 "layout": "agenda",
@@ -2191,7 +2191,7 @@ DECKS = [
                 "title": "Mixture of Experts",
                 "subtitle": "DATA 443/643  ·  Week 7, note 7.2",
                 "meta": "Week 7  ·  American University  ·  Ahmad Mousavi",
-                "credit": "Ideas from Stanford CS336 2025 L4 (Mixtral: 8 routed, top-2 active, 47B stored / 13B active). Original slides; that course is not copied.",
+                "credit": "Ideas from Stanford CS25 Mixtral talk and CS336 2025 L4 (Mixtral: 8 routed, top-2 active, 47B stored / 13B active). Original slides; those courses are not copied.",
             },
             {
                 "layout": "agenda",
@@ -2262,7 +2262,7 @@ DECKS = [
                 "title": "Compression and Deployment",
                 "subtitle": "DATA 443/643  ·  Week 7, note 7.3",
                 "meta": "Week 7  ·  American University  ·  Ahmad Mousavi",
-                "credit": "Ideas from Stanford CS336 2026 L10 (quantize, prune, speculate). Original slides; that course is not copied. LoRA waits for Week 8.",
+                "credit": "Ideas from Umar Jamil quantization, Boyd-Graber speculative decoding, and Stanford CS336 2026 L10 (quantize, prune, speculate). Original slides; those sources are not copied. LoRA waits for Week 8.",
             },
             {
                 "layout": "agenda",
