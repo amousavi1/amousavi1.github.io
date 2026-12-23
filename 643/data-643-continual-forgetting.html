@@ -113,7 +113,7 @@
                     </header>
                     <section class="page__content" itemprop="text">
                         <p class="lecture-meta">
-                            <a href="data-643.html">DATA 443/643</a> &middot; <a href="data-643-week-8.html">Week 8</a> &middot; <a href="files/continual-forgetting.pdf" target="_blank" rel="noopener">PDF</a> &middot; <a href="files/slides/8.2-continual-forgetting.pdf" target="_blank" rel="noopener">Slides</a>
+                            <a href="data-643.html">DATA 443/643</a> &middot; Week 8 &middot; <a href="files/continual-forgetting.pdf" target="_blank" rel="noopener">PDF</a> &middot; <a href="files/slides/8.2-continual-forgetting.pdf" target="_blank" rel="noopener">Slides</a>
                         </p>
                         <p>
                             Train on task B and task A slips. Replay, freeze, or isolate the change.
@@ -129,6 +129,7 @@
 <hr />
 <h2>2. Why we use it</h2>
 <p>You will fine-tune. Production data arrives in waves: a new policy PDF every month, a new hospital corpus, a new tool schema. If you only plot B, you hid the bug. Measuring A <strong>after</strong> B is part of the method.</p>
+<p>CS336 2026 L15 names a production cousin of replay: <strong>midtraining</strong>. Mix a little instruction data into a continued pretrain, then run a short SFT, so the last stage does not have to overwrite the base in one jump. That is still a mixture of losses. It is not LoRA.</p>
 <p>XOR-then-AND in Lab 8 is the cartoon you can plot on a four-point set. The course needs the same habit on instruction collections: keep a <strong>held-out A set</strong> and plot it every <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi></mrow></math> steps of B. If the line is missing from a report, the method is incomplete.</p>
 <p>The reason to name forgetting <em>before</em> LoRA (note <strong>8.3</strong>) is so the adapter is not a slogan. Replay, freeze, LoRA, and an EWC-style penalty are different claims about whether <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi mathvariant="bold-italic">W</mi></mrow></mrow></math> moves and whether you still need A’s data.</p>
 <hr />
@@ -149,7 +150,7 @@
 <p><strong>Measure first.</strong> Keep a held-out A set. Plot A every <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi></mrow></math> steps of B. If you only report B, you did not look.</p>
 <p><strong>Replay.</strong> Mix a buffer of A examples into the B batches. The buffer can be real stored rows or <strong>pseudo-replay</strong> (sample the old model and treat those strings as A labels—they are imperfect). A 50/50 mix of A and B in each batch is the simplest version. If batches of 8 mix 2 A examples with 6 B, only a quarter of the data is still A, and a tiny shared hidden layer can still lose XOR.</p>
 <p><strong>Freeze or adapt.</strong> Smaller learning rates and frozen early layers slow the walk. Attaching a <strong>task adapter</strong> and leaving <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi mathvariant="bold-italic">W</mi></mrow></mrow></math> frozen (note <strong>8.3</strong>) is the isolator: XOR accuracy on the frozen net <strong>cannot</strong> move. That is the thing replay cannot promise.</p>
-<p><strong>Regularize.</strong> Cartoon EWC adds a quadratic penalty toward <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>&#x003B8;</mi><mi>A</mi></msup></mrow></math> on coordinates that mattered for A. You do not compute a full Fisher in this class; you need the idea that some weights are more expensive to move.</p>
+<p><strong>Regularize.</strong> Cartoon EWC (Kirkpatrick et al., 2017) adds a quadratic penalty toward <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>&#x003B8;</mi><mi>A</mi></msup></mrow></math> on coordinates that mattered for A. The paper’s claim is selective slowing: weights that A needed stay closer to the old solution. You do not compute a full Fisher in this class; you need the idea that some weights are more expensive to move.</p>
 <p><strong>Continual setups you will actually run.</strong> Instruction collections arrive in waves (new tool, new hospital, new semester). A legal design is: freeze the base, train LoRA on B, keep the A LoRA. Merging adapters is a separate, lossy step. If you must update one set of weights, replay A on purpose.</p>
 <hr />
 <h2>5. Mathematical formulas</h2>
@@ -179,7 +180,7 @@
 <p><strong>When not to.</strong> Do not report only task-B accuracy after a sequential train. Do not call any accuracy drop “overfitting.” If the tasks must coexist and you can freeze the base, prefer an adapter over hoping replay is enough.</p>
 <hr />
 <h2>7. Teaching this note</h2>
-<p>About <strong>30 minutes</strong> at the board: XOR-then-AND on a shared hidden layer, a sketch of accuracy-A vs steps-of-B, then “freeze <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>W</mi></mrow></math>, train an adapter.” Play LoRA with the pause on <strong>adapter vs overwrite</strong> (frozen <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>W</mi></mrow></math>). Lab 8 section 2 is the tiny forget curve.</p>
+<p>About <strong>30 minutes</strong> at the board: XOR-then-AND on a shared hidden layer, a sketch of accuracy-A vs steps-of-B, then “freeze <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>W</mi></mrow></math>, train an adapter.” If time, play the first 15 minutes of ContinualAI Lecture 2 (what forgetting is, one neuron, Permuted MNIST). Otherwise play LoRA with the pause on <strong>adapter vs overwrite</strong> (frozen <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>W</mi></mrow></math>). Lab 8 section 2 is the tiny forget curve.</p>
 <p>Leave a table on the board: method | does <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>W</mi></mrow></math> move? | need A data? Replay: yes, yes. Frozen LoRA: no, no (for A). EWC: yes, no (needs a Fisher sketch). Students should be able to fill that without notes.</p>
 <hr />
 <h2>8. Worked example</h2>
@@ -197,7 +198,8 @@
 </ul>
 <hr />
 <h2>10. Video</h2>
-<p><a href="https://www.youtube.com/watch?v=PXWYUTMt-AU">Umar Jamil — LoRA explained</a>. Play the opening until <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>W</mi></mrow></math> is frozen and only <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>A</mi><mo>&#x0002C;</mo><mi>B</mi></mrow></math> train (first ~10–15 min). Pause on <strong>adapter vs overwrite</strong>: that is this note’s fix. Full LoRA algebra is the next note.</p>
+<p>In class: <a href="https://www.youtube.com/watch?v=PXWYUTMt-AU">Umar Jamil — LoRA explained</a>. Play the opening until <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>W</mi></mrow></math> is frozen and only <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>A</mi><mo>&#x0002C;</mo><mi>B</mi></mrow></math> train (first ~10–15 min). Pause on <strong>adapter vs overwrite</strong>: that is this note’s fix. Full LoRA algebra is the next note.</p>
+<p>Homework: <a href="https://www.youtube.com/watch?v=UnCAdBtvZhc">ContinualAI — Lecture 2: Understanding Catastrophic Forgetting</a> (~100 min, Vincenzo Lomonaco). Watch the opening: what forgetting is, one neuron, then Permuted and Split MNIST. The later brainstorm is optional. CS336 2026 L15’s midtraining stretch is the LLM version of the same problem: scale instruction data without wiping the base.</p>
 <hr />
 <h2>11. Practice</h2>
 <ol>
@@ -225,7 +227,7 @@
         <div class="page__footer">
             <footer>
                 <div class="page__footer-copyright">&copy; 2026 Ahmad Mousavi</div>
-                <div class="page__footer-updated">Last updated: <time class="js-site-last-updated" datetime="2026-12-23T13:31:51-05:00">December 23, 2026, 1:31 PM EST</time></div>
+                <div class="page__footer-updated">Last updated: <time class="js-site-last-updated" datetime="2026-12-23T13:54:27-05:00">December 23, 2026, 1:54 PM EST</time></div>
             </footer>
         </div>
 

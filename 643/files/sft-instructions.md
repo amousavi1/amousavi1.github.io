@@ -27,6 +27,8 @@ Preferences (Week 9) come after this. SFT can overfit to a style; it cannot inve
 
 Quality beats volume once you have a few thousand clean pairs. Noisy scraped “instructions” teach the noise. If you mix many tasks, you still risk **forgetting** the pretrain distribution (note **8.2**). Token accounting belongs in the same paragraph as “why”: if you report “2,000 SFT rows” without \(T_r\), you have not said how much supervision you ran. Ten-token answers and 400-token answers are different datasets.
 
+**FLAN** (Wei et al., 2021) is the multi-task version: take many NLP datasets, rewrite each row as a natural-language instruction, fine-tune, then test on **unseen** task types. The lecture claim is generalization across instructions, not a new architecture. **LIMA** (Zhou et al., 2023) is the other extreme: 1,000 carefully curated prompt–response pairs, SFT only, no preference stage. The paper’s superficial-alignment claim is that pretraining already stored the knowledge; SFT mostly teaches the format. **Self-Instruct** (Wang et al., 2022) is the public recipe that writes new pairs with a model, then fine-tunes on them. CS336 2026 L15 walks the open-data progression: FLAN, Self-Instruct, Alpaca, ShareGPT, then later tool-use rows. A production **midtraining** mix folds a little instruction data into a continued pretrain so a later short SFT does not have to overwrite the base in one jump (note **8.2**).
+
 ---
 
 ## 3. Architecture
@@ -94,7 +96,7 @@ The pretrained objective was the same product of conditionals without the mask. 
 
 ## 7. Teaching this note
 
-About **30–35 minutes** at the board: pretrain vs SFT on one toy string, mask the prompt, then a good pair vs a noisy scrape. Play Karpathy **14:14–21:05** (finetuning into an assistant, ~7 min). Lab 8 is LoRA/forgetting, not an instruction dump.
+About **30–35 minutes** at the board: pretrain vs SFT on one toy string, mask the prompt, then a good pair vs a noisy scrape. Play Karpathy **14:14–21:05** (finetuning into an assistant, ~7 min), then CME 295 Autumn 2026 L3 **31:47–40:15** for the SFT stretch. Stop before preference tuning at **46:37**. Lab 8 is LoRA/forgetting, not an instruction dump.
 
 Chalk the mask as a 0/1 vector under the tokens. If nobody can say why the zeros sit on the user side, replay that minute before the video.
 
@@ -122,7 +124,9 @@ If you include chain-of-thought in SFT, the demonstration **is** the trace plus 
 
 ## 10. Video
 
-[Karpathy — Intro to Large Language Models](https://www.youtube.com/watch?v=zjkBMFhNj_g). Play the **post-training / assistant** section **14:14–21:05**. Pause when he contrasts the base model with the assistant: that is SFT. RLHF in the appendix (**21:05+**) waits for Week 9.
+In class: [Karpathy — Intro to Large Language Models](https://www.youtube.com/watch?v=zjkBMFhNj_g), **14:14–21:05**. Pause when he contrasts the base model with the assistant: that is SFT. RLHF in the appendix (**21:05+**) waits for Week 9. Then [Stanford CME 295 Autumn 2026 Lecture 3](https://www.youtube.com/watch?v=S3bCDcJhz4s), **31:47–40:15** (SFT). Stop before preference tuning at **46:37**.
+
+Homework: [Stanford CS336 Spring 2026 Lecture 15](https://www.youtube.com/watch?v=2oH6PWPrYFo) (~80 min). Watch the SFT half: instruction-data progression, quality versus volume, and midtraining without catastrophic forgetting. Stop when the lecture switches to RLHF/PPO/DPO. Optional: [Karpathy — Deep Dive into LLMs like ChatGPT](https://www.youtube.com/watch?v=7xTGNNLPyMI) **1:01:06–1:20:32** (post-training conversations / SFT). RLHF at **2:48:26** is Week 9. [Stanford CME 295 Autumn 2025 Lecture 4](https://www.youtube.com/watch?v=VlA_jt_3Qc4) **1:02:31–1:37:53** is the previous year’s SFT and instruction-tuning stretch; LoRA starts at **1:37:53** (note **8.3**).
 
 ---
 

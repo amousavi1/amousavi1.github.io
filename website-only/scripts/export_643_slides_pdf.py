@@ -2345,7 +2345,7 @@ DECKS = [
                 "title": "Supervised Fine-Tuning",
                 "subtitle": "DATA 443/643  ·  Week 8, note 8.1",
                 "meta": "Week 8  ·  American University  ·  Ahmad Mousavi",
-                "credit": "Ideas from Stanford CS224N 2025 L10 (instruction finetuning as InstructGPT stage 1). Original slides; that course is not copied.",
+                "credit": "Ideas from Stanford CS224N 2026 L8 (instruction finetuning stretch), FLAN, and LIMA. Original slides; those sources are not copied. Preferences are Week 9.",
             },
             {
                 "layout": "agenda",
@@ -2354,7 +2354,7 @@ DECKS = [
                     ("1", "Pretrain next-token, then follow a request"),
                     ("2", "Mask the prompt"),
                     ("3", "Quality beats noisy volume"),
-                    ("4", "The template is part of the method"),
+                    ("4", "FLAN templates, then LIMA’s 1,000 pairs"),
                 ],
                 "takeaway": "Key goal: SFT copies answers. Preferences are Week 9.",
             },
@@ -2391,8 +2391,8 @@ DECKS = [
             {
                 "layout": "compare",
                 "title": "What should dominate the first run",
-                "left_title": "80 clean medical pairs",
-                "left": "Lead. Every response token is a label you want.",
+                "left_title": "LIMA: 1,000 curated pairs",
+                "left": "SFT only. Pretraining stored the knowledge; SFT teaches the format.",
                 "right_title": "80,000 noisy threads",
                 "right": "Token average lets the forum win 10:1. Filter or down-weight.",
             },
@@ -2416,7 +2416,7 @@ DECKS = [
                 "title": "Continual Learning and Forgetting",
                 "subtitle": "DATA 443/643  ·  Week 8, note 8.2",
                 "meta": "Week 8  ·  American University  ·  Ahmad Mousavi",
-                "credit": "Ideas from Stanford CS224N 2025 L11 (a full Δ is another copy of W) plus the XOR-then-AND lab. Original slides; that course is not copied.",
+                "credit": "Ideas from Kirkpatrick et al. 2017 EWC (slow the weights task A needed) plus the XOR-then-AND lab. Original slides; that paper is not copied.",
             },
             {
                 "layout": "agenda",
@@ -2477,7 +2477,7 @@ DECKS = [
                 "title": "LoRA and Adapters",
                 "subtitle": "DATA 443/643  ·  Week 8, note 8.3",
                 "meta": "Week 8  ·  American University  ·  Ahmad Mousavi",
-                "credit": "Ideas from Stanford CS224N 2025 L11 (LoRA: BA, merge, swap, no extra decode latency). Original slides; that course is not copied.",
+                "credit": "Ideas from Stanford CS224N 2026 L9 (LoRA and adapters; skip the DPO opening), Hu et al. LoRA, and Houlsby adapters. Original slides; those sources are not copied.",
             },
             {
                 "layout": "agenda",
@@ -2525,7 +2525,7 @@ DECKS = [
                 "title": "Merge or keep a file",
                 "bullets": [
                     r"Merge \(W\leftarrow W+(\alpha/r)BA\): no extra decode latency.",
-                    "Swap: subtract one BA, add another.",
+                    "Houlsby adapters add bottleneck layers; unmerged, they cost decode.",
                     "Federated sketch: sites send A,B. Not a privacy proof.",
                 ],
                 "image": "graphics/8.3-lora-adapters/federated.png",

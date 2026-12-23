@@ -535,7 +535,7 @@ VIDEOS = {
         "https://www.youtube.com/watch?v=PXWYUTMt-AU",
     ),
     "lora-adapters": (
-        "Umar Jamil: LoRA, explained visually + PyTorch from scratch",
+        "Umar Jamil: LoRA, explained visually + PyTorch from scratch (in class 03:50-14:05)",
         "https://www.youtube.com/watch?v=PXWYUTMt-AU",
     ),
     "preference-rewards": (
@@ -794,10 +794,13 @@ WEEKS = {
         "lectures": ["sft-instructions", "continual-forgetting", "lora-adapters"],
         "labs": [("lab-8-lora-forget", False)],
         "readings": [
-            ("Stanford CS224N 2025 L10: instruction finetuning as the first InstructGPT stage", "https://web.stanford.edu/class/archive/cs/cs224n/cs224n.1254/slides_w25/cs224n-2025-lecture10-instruction-tunining-rlhf.pdf"),
+            ("Stanford CS224N 2026 L8: instruction finetuning stretch (stop before RLHF/DPO)", "https://web.stanford.edu/class/cs224n/slides_w26/cs224n-2026-lecture08-posttraining.pdf"),
             ("Wei et al., Finetuned language models are zero-shot learners (FLAN)", "https://arxiv.org/abs/2109.01652"),
-            ("Stanford CS224N 2025 L11: PEFT and LoRA (merge, swap, no extra decode latency)", "https://web.stanford.edu/class/archive/cs/cs224n/cs224n.1254/slides_w25/cs224n-2025-lecture11-adapatation.pdf"),
+            ("Stanford CS224N 2026 L9: LoRA and adapters (skip the DPO opening)", "https://web.stanford.edu/class/cs224n/slides_w26/cs224n-2026-lecture09-peft.pdf"),
             ("Hu et al., LoRA", "https://arxiv.org/abs/2106.09685"),
+            ("Zhou et al., LIMA: Less Is More for Alignment", "https://arxiv.org/abs/2305.11206"),
+            ("Dettmers et al., QLoRA", "https://arxiv.org/abs/2305.14314"),
+            ("Kirkpatrick et al., Overcoming catastrophic forgetting (EWC)", "https://arxiv.org/abs/1612.00796"),
         ],
         "discussion": [
             "Why can a model that next-token-predicts Wikipedia still fail a polite instruction?",

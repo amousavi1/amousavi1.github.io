@@ -14,7 +14,11 @@ Full fine-tuning copies every weight and walks off the old task (note **8.2**). 
 
 with \(\boldsymbol{A}\in\mathbb{R}^{r\times k}\), \(\boldsymbol{B}\in\mathbb{R}^{d\times r}\), and rank \(r\ll \min(d,k)\). Initialize \(\boldsymbol{B}=\boldsymbol{0}\) so the adapter starts as the base model. Train only \(A,B\) (and maybe a bias). The reason for LoRA is that a full \(\Delta\) has the same size as \(\boldsymbol{W}\) (GPT-3: 175B extra weights per task). Encode \(\Delta W = BA\) instead.
 
-You are not inventing a new transformer. You are storing a few megabytes per skill instead of a second 7B. One adapter per skill is how you avoid the XOR-then-AND overwrite: the base stays, the skill is a file. QLoRA is the same algebra with \(\boldsymbol{W}\) stored in 4-bit and the adapters in float.
+You are not inventing a new transformer. You are storing a few megabytes per skill instead of a second 7B. One adapter per skill is how you avoid the XOR-then-AND overwrite: the base stays, the skill is a file.
+
+**Houlsby adapters** (2019) are the earlier PEFT: insert a small bottleneck after attention and/or the feed-forward block, freeze the original net, train only the new layers. On GLUE they sat within 0.4% of full fine-tuning while adding 3.6% parameters per task. The cost LoRA later avoided is **inference latency**: an unmerged adapter is extra layers on every forward pass. LoRA’s residual \(BA\) can be merged into \(\boldsymbol{W}\), so decode matches the base.
+
+**QLoRA** (Dettmers et al., 2023) is the same algebra with \(\boldsymbol{W}\) stored in 4-bit NormalFloat and the adapters in float. Gradients still flow through the frozen quantized base into \(A,B\). The paper’s memory claim is a 65B fine-tune on one 48GB GPU. Week 7 already taught quantization as a shipping trick; here the quantized matrix is the frozen \(\boldsymbol{W}\) under LoRA.
 
 ---
 
@@ -119,7 +123,7 @@ Privacy is not automatic. Adapters can leak. A hospital that trains a LoRA and s
 
 ## 8. Teaching this note
 
-About **35–40 minutes** at the board: write \(r(d+k)\) vs \(dk\), init \(B=0\), merge vs swap. Play the **full** LoRA video as assigned (in class, first 20–25 min if the clip runs long; rest after). Lab 8 section 1 is the \(4\times 4\) printout.
+About **35–40 minutes** at the board: write \(r(d+k)\) vs \(dk\), init \(B=0\), merge vs swap, then one sentence on Houlsby adapters versus LoRA (extra layers versus a mergeable residual). Play Umar LoRA **03:50–14:05**, then CME 295 Autumn 2026 L3 **40:15–46:37**. Stop before preference tuning. Lab 8 section 1 is the \(4\times 4\) printout.
 
 ---
 
@@ -151,7 +155,9 @@ Merge: \(\boldsymbol{W}'=\boldsymbol{W}+(\alpha/r)BA\) is \(d\times k\) again. I
 
 ## 11. Video
 
-[Umar Jamil — LoRA, explained visually + PyTorch from scratch](https://www.youtube.com/watch?v=PXWYUTMt-AU). Play the **full** video as assigned. In a two-hour class, run **0:00–~25:00** (math + the \(BA\) diagram) and leave the PyTorch walkthrough for after, or play through if time. Pause when \(B\) is zeros: that is Lab 8’s first print.
+In class: [Umar Jamil — LoRA, explained visually + PyTorch from scratch](https://www.youtube.com/watch?v=PXWYUTMt-AU) (~27 min). Play **03:50–14:05** (LoRA idea, then the math). Pause when \(B\) is zeros: that is Lab 8’s first print. The PyTorch walkthrough from **14:05** is optional after class. Then [Stanford CME 295 Autumn 2026 Lecture 3](https://www.youtube.com/watch?v=S3bCDcJhz4s), **40:15–46:37** (LoRA). Stop before preference tuning.
+
+Homework: [Stanford CME 295 Autumn 2025 Lecture 4](https://www.youtube.com/watch?v=VlA_jt_3Qc4), **1:37:53–end** (LoRA, then QLoRA at **1:45:16**). SFT at **1:02:31** is note **8.1**. CS224N 2026 L9 opens with DPO; skip that opening and use the LoRA / adapters stretch.
 
 ---
 

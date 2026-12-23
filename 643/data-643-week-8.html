@@ -141,30 +141,112 @@
                                 <p class="course-group-title">Videos</p>
                                 <ul class="course-materials">
                                     <li>
-                                        <a class="course-material__title" href="https://www.youtube.com/watch?v=zjkBMFhNj_g" target="_blank" rel="noopener">Karpathy: Intro to Large Language Models (assistant / SFT, watch 14:14–21:05)</a
+                                        <a class="course-material__title" href="https://www.youtube.com/watch?v=zjkBMFhNj_g" target="_blank" rel="noopener">Karpathy: Intro to Large Language Models (~60 min, in class 14:14–21:05; assistant / SFT. Stop before 21:05 RLHF)</a
                                         >
                                     </li>
                                     <li>
-                                        <a class="course-material__title" href="https://www.youtube.com/watch?v=PXWYUTMt-AU" target="_blank" rel="noopener">Umar Jamil: LoRA explained (why a thin adapter forgets less than full FT)</a
+                                        <a class="course-material__title" href="https://www.youtube.com/watch?v=S3bCDcJhz4s" target="_blank" rel="noopener">Stanford CME 295 Autumn 2026 Lecture 3: Post-training (~105 min, in class 31:47–46:37; SFT then LoRA. Stop before preference tuning)</a
+                                        >
+                                    </li>
+                                    <li>
+                                        <a class="course-material__title" href="https://www.youtube.com/watch?v=PXWYUTMt-AU" target="_blank" rel="noopener">Umar Jamil: LoRA explained (~27 min, in class 03:50–14:05; freeze W, train BA. PyTorch from 14:05 is optional)</a
+                                        >
+                                    </li>
+                                    <li>
+                                        <a class="course-material__title" href="https://www.youtube.com/watch?v=VlA_jt_3Qc4" target="_blank" rel="noopener">Stanford CME 295 Autumn 2025 Lecture 4: LLM Training (~107 min, homework 1:02:31–end; SFT, instruction tuning, then LoRA at 1:37:53 and QLoRA at 1:45:16)</a
+                                        >
+                                    </li>
+                                    <li>
+                                        <a class="course-material__title" href="https://www.youtube.com/watch?v=2oH6PWPrYFo" target="_blank" rel="noopener">Stanford CS336 Spring 2026 Lecture 15: Mid/post-training (~80 min, homework; watch the SFT half. Stop when the lecture switches to RLHF/PPO/DPO)</a
+                                        >
+                                    </li>
+                                    <li>
+                                        <a class="course-material__title" href="https://www.youtube.com/watch?v=UnCAdBtvZhc" target="_blank" rel="noopener">ContinualAI Lecture 2: Understanding Catastrophic Forgetting (~100 min, homework; what forgetting is, one neuron, Permuted MNIST)</a
+                                        >
+                                    </li>
+                                    <li>
+                                        <a class="course-material__title" href="https://www.youtube.com/watch?v=7xTGNNLPyMI" target="_blank" rel="noopener">Karpathy: Deep Dive into LLMs like ChatGPT (~3.5 hr, optional homework 1:01:06–1:20:32; post-training conversations / SFT. RLHF at 2:48:26 is Week 9)</a
+                                        >
+                                    </li>
+                                </ul>
+                                <p class="course-group-title">Most relevant papers</p>
+                                <ul class="course-materials">
+                                    <li>
+                                        <a class="course-material__title" href="https://arxiv.org/abs/2109.01652" target="_blank" rel="noopener">Wei et al. 2021: Finetuned language models are zero-shot learners, FLAN (assigned excerpt: instruction templates and unseen-task generalization)</a
+                                        >
+                                    </li>
+                                    <li>
+                                        <a class="course-material__title" href="https://arxiv.org/abs/2305.11206" target="_blank" rel="noopener">Zhou et al. 2023: LIMA, Less Is More for Alignment (assigned; 1,000 curated pairs, SFT only, no preference stage)</a
+                                        >
+                                    </li>
+                                    <li>
+                                        <a class="course-material__title" href="https://arxiv.org/abs/2106.09685" target="_blank" rel="noopener">Hu et al. 2021: LoRA (assigned; freeze W, train BA, merge with no extra decode latency)</a
+                                        >
+                                    </li>
+                                    <li>
+                                        <a class="course-material__title" href="https://arxiv.org/abs/2305.14314" target="_blank" rel="noopener">Dettmers et al. 2023: QLoRA (assigned excerpt: 4-bit frozen W, float LoRA, 65B on one 48GB GPU)</a
+                                        >
+                                    </li>
+                                    <li>
+                                        <a class="course-material__title" href="https://arxiv.org/abs/1612.00796" target="_blank" rel="noopener">Kirkpatrick et al. 2017: Overcoming catastrophic forgetting, EWC (assigned excerpt: selectively slow the weights task A needed)</a
+                                        >
+                                    </li>
+                                </ul>
+                                <p class="course-group-title">Related university courses</p>
+                                <ul class="course-materials">
+                                    <li>
+                                        <a class="course-material__title" href="https://web.stanford.edu/class/cs224n/slides_w26/cs224n-2026-lecture08-posttraining.pdf" target="_blank" rel="noopener">Stanford CS224N Winter 2026, Lecture 8: Post-training (use the instruction-finetuning stretch: FLAN, LIMA. Stop before RLHF/DPO)</a
+                                        >
+                                    </li>
+                                    <li>
+                                        <a class="course-material__title" href="https://web.stanford.edu/class/cs224n/slides_w26/cs224n-2026-lecture09-peft.pdf" target="_blank" rel="noopener">Stanford CS224N Winter 2026, Lecture 9: Efficient adaptation (skip the DPO opening; use LoRA, QLoRA, and Houlsby adapters)</a
+                                        >
+                                    </li>
+                                    <li>
+                                        <a class="course-material__title" href="https://cs336.stanford.edu/lectures/lecture_15.pdf" target="_blank" rel="noopener">Stanford CS336 Spring 2026, Lecture 15: Mid/post-training (use the SFT half: data progression, quality, midtraining. Stop before RLHF)</a
+                                        >
+                                    </li>
+                                    <li>
+                                        <a class="course-material__title" href="https://cmu-l3.github.io/anlp-spring2026/static_files/anlp-s2026-08-finetuning.pdf" target="_blank" rel="noopener">CMU 11-711 Spring 2026: Fine-tuning (SFT, LoRA, instruction tuning. Skip the later distillation stretch, that was Week 7)</a
+                                        >
+                                    </li>
+                                    <li>
+                                        <a class="course-material__title" href="https://cal-cs288.github.io/sp26/assets/slides/CS288_sp26_10_Posttraining.pdf" target="_blank" rel="noopener">Berkeley CS 288 Spring 2026: Post-training (use the SFT stretch: InstructGPT stage 1, FLAN, Self-Instruct, LIMA. Stop before RLHF/DPO)</a
+                                        >
+                                    </li>
+                                    <li>
+                                        <a class="course-material__title" href="https://princeton-nlp.github.io/cos484/lectures/L13_sp26.pdf" target="_blank" rel="noopener">Princeton COS 484 Spring 2026, Lecture 13: Advanced LLM techniques (use the SFT and LoRA/QLoRA stretches. Stop before DPO/SimPO)</a
+                                        >
+                                    </li>
+                                    <li>
+                                        <a class="course-material__title" href="https://princeton-nlp.github.io/cos484/lectures/L12_sp26.pdf" target="_blank" rel="noopener">Princeton COS 484 Spring 2026, Lecture 12: Pre-training to post-training (use the SFT stretch only. Stop before reward modeling and PPO)</a
+                                        >
+                                    </li>
+                                    <li>
+                                        <a class="course-material__title" href="https://courses.cs.washington.edu/courses/cse493s/25sp/lectures/lecture-17.pdf" target="_blank" rel="noopener">UW CSE 493S Spring 2025, Lecture 17: Parameter-efficient fine-tuning (LoRA, then QLoRA. Previous year’s companion; 2026 PEFT notes were not posted)</a
+                                        >
+                                    </li>
+                                    <li>
+                                        <a class="course-material__title" href="https://web.stanford.edu/class/archive/cs/cs224n/cs224n.1254/slides_w25/cs224n-2025-lecture10-instruction-tunining-rlhf.pdf" target="_blank" rel="noopener">Stanford CS224N 2025 L10: Instruction finetuning as the first InstructGPT stage (previous year’s companion; stop before RLHF)</a
+                                        >
+                                    </li>
+                                    <li>
+                                        <a class="course-material__title" href="https://web.stanford.edu/class/archive/cs/cs224n/cs224n.1254/slides_w25/cs224n-2025-lecture11-adapatation.pdf" target="_blank" rel="noopener">Stanford CS224N 2025 L11: PEFT and LoRA (previous year’s companion; merge, swap, no extra decode latency)</a
                                         >
                                     </li>
                                 </ul>
                                 <p class="course-group-title">Additional readings</p>
                                 <ul class="course-materials">
                                     <li>
-                                        <a class="course-material__title" href="https://web.stanford.edu/class/archive/cs/cs224n/cs224n.1254/slides_w25/cs224n-2025-lecture10-instruction-tunining-rlhf.pdf" target="_blank" rel="noopener">Stanford CS224N 2025 L10: instruction finetuning as the first InstructGPT stage</a
+                                        <a class="course-material__title" href="https://arxiv.org/abs/1902.00751" target="_blank" rel="noopener">Houlsby et al. 2019: Parameter-efficient transfer learning for NLP (recommended; bottleneck adapters, freeze the original net)</a
                                         >
                                     </li>
                                     <li>
-                                        <a class="course-material__title" href="https://arxiv.org/abs/2109.01652" target="_blank" rel="noopener">Wei et al., Finetuned language models are zero-shot learners (FLAN)</a
+                                        <a class="course-material__title" href="https://arxiv.org/abs/2212.10560" target="_blank" rel="noopener">Wang et al. 2022: Self-Instruct (recommended; a model writes new instruction pairs, then SFT on them)</a
                                         >
                                     </li>
                                     <li>
-                                        <a class="course-material__title" href="https://web.stanford.edu/class/archive/cs/cs224n/cs224n.1254/slides_w25/cs224n-2025-lecture11-adapatation.pdf" target="_blank" rel="noopener">Stanford CS224N 2025 L11: PEFT and LoRA (merge, swap, no extra decode latency)</a
-                                        >
-                                    </li>
-                                    <li>
-                                        <a class="course-material__title" href="https://arxiv.org/abs/2106.09685" target="_blank" rel="noopener">Hu et al., LoRA</a
+                                        <a class="course-material__title" href="https://arxiv.org/abs/2203.02155" target="_blank" rel="noopener">Ouyang et al. 2022: InstructGPT (optional excerpt: the SFT stage only. The three-stage stack is Week 9)</a
                                         >
                                     </li>
                                 </ul>
@@ -188,7 +270,7 @@
         <div class="page__footer">
             <footer>
                 <div class="page__footer-copyright">&copy; 2026 Ahmad Mousavi</div>
-                <div class="page__footer-updated">Last updated: <time class="js-site-last-updated" datetime="2026-12-23T13:31:51-05:00">December 23, 2026, 1:31 PM EST</time></div>
+                <div class="page__footer-updated">Last updated: <time class="js-site-last-updated" datetime="2026-12-23T13:54:27-05:00">December 23, 2026, 1:54 PM EST</time></div>
             </footer>
         </div>
 

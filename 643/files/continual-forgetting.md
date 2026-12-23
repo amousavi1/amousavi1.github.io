@@ -20,6 +20,8 @@ This is not “overfitting.” Overfitting is train vs test on **one** task. For
 
 You will fine-tune. Production data arrives in waves: a new policy PDF every month, a new hospital corpus, a new tool schema. If you only plot B, you hid the bug. Measuring A **after** B is part of the method.
 
+CS336 2026 L15 names a production cousin of replay: **midtraining**. Mix a little instruction data into a continued pretrain, then run a short SFT, so the last stage does not have to overwrite the base in one jump. That is still a mixture of losses. It is not LoRA.
+
 XOR-then-AND in Lab 8 is the cartoon you can plot on a four-point set. The course needs the same habit on instruction collections: keep a **held-out A set** and plot it every \(k\) steps of B. If the line is missing from a report, the method is incomplete.
 
 The reason to name forgetting *before* LoRA (note **8.3**) is so the adapter is not a slogan. Replay, freeze, LoRA, and an EWC-style penalty are different claims about whether \(\boldsymbol{W}\) moves and whether you still need A’s data.
@@ -53,7 +55,7 @@ A table worth leaving on the board: method | does \(W\) move? | need A data? Rep
 
 **Freeze or adapt.** Smaller learning rates and frozen early layers slow the walk. Attaching a **task adapter** and leaving \(\boldsymbol{W}\) frozen (note **8.3**) is the isolator: XOR accuracy on the frozen net **cannot** move. That is the thing replay cannot promise.
 
-**Regularize.** Cartoon EWC adds a quadratic penalty toward \(\theta^A\) on coordinates that mattered for A. You do not compute a full Fisher in this class; you need the idea that some weights are more expensive to move.
+**Regularize.** Cartoon EWC (Kirkpatrick et al., 2017) adds a quadratic penalty toward \(\theta^A\) on coordinates that mattered for A. The paper’s claim is selective slowing: weights that A needed stay closer to the old solution. You do not compute a full Fisher in this class; you need the idea that some weights are more expensive to move.
 
 **Continual setups you will actually run.** Instruction collections arrive in waves (new tool, new hospital, new semester). A legal design is: freeze the base, train LoRA on B, keep the A LoRA. Merging adapters is a separate, lossy step. If you must update one set of weights, replay A on purpose.
 
@@ -102,7 +104,7 @@ The forgetting gap is a pair of rates, not a slogan. If A had 200 held-out items
 
 ## 7. Teaching this note
 
-About **30 minutes** at the board: XOR-then-AND on a shared hidden layer, a sketch of accuracy-A vs steps-of-B, then “freeze \(W\), train an adapter.” Play LoRA with the pause on **adapter vs overwrite** (frozen \(W\)). Lab 8 section 2 is the tiny forget curve.
+About **30 minutes** at the board: XOR-then-AND on a shared hidden layer, a sketch of accuracy-A vs steps-of-B, then “freeze \(W\), train an adapter.” If time, play the first 15 minutes of ContinualAI Lecture 2 (what forgetting is, one neuron, Permuted MNIST). Otherwise play LoRA with the pause on **adapter vs overwrite** (frozen \(W\)). Lab 8 section 2 is the tiny forget curve.
 
 Leave a table on the board: method | does \(W\) move? | need A data? Replay: yes, yes. Frozen LoRA: no, no (for A). EWC: yes, no (needs a Fisher sketch). Students should be able to fill that without notes.
 
@@ -132,7 +134,9 @@ Numbers: XOR chance is \(2/4=0.5\). If XOR goes \(4/4\to 2/4\) while AND goes \(
 
 ## 10. Video
 
-[Umar Jamil — LoRA explained](https://www.youtube.com/watch?v=PXWYUTMt-AU). Play the opening until \(W\) is frozen and only \(A,B\) train (first ~10–15 min). Pause on **adapter vs overwrite**: that is this note’s fix. Full LoRA algebra is the next note.
+In class: [Umar Jamil — LoRA explained](https://www.youtube.com/watch?v=PXWYUTMt-AU). Play the opening until \(W\) is frozen and only \(A,B\) train (first ~10–15 min). Pause on **adapter vs overwrite**: that is this note’s fix. Full LoRA algebra is the next note.
+
+Homework: [ContinualAI — Lecture 2: Understanding Catastrophic Forgetting](https://www.youtube.com/watch?v=UnCAdBtvZhc) (~100 min, Vincenzo Lomonaco). Watch the opening: what forgetting is, one neuron, then Permuted and Split MNIST. The later brainstorm is optional. CS336 2026 L15’s midtraining stretch is the LLM version of the same problem: scale instruction data without wiping the base.
 
 ---
 

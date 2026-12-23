@@ -113,7 +113,7 @@
                     </header>
                     <section class="page__content" itemprop="text">
                         <p class="lecture-meta">
-                            <a href="data-643.html">DATA 443/643</a> &middot; <a href="data-643-week-8.html">Week 8</a> &middot; <a href="files/sft-instructions.pdf" target="_blank" rel="noopener">PDF</a> &middot; <a href="files/slides/8.1-sft-instructions.pdf" target="_blank" rel="noopener">Slides</a>
+                            <a href="data-643.html">DATA 443/643</a> &middot; Week 8 &middot; <a href="files/sft-instructions.pdf" target="_blank" rel="noopener">PDF</a> &middot; <a href="files/slides/8.1-sft-instructions.pdf" target="_blank" rel="noopener">Slides</a>
                         </p>
                         <p>
                             Mask the prompt. SFT copies answers; Week 9 is preferences.
@@ -135,6 +135,7 @@
 <p>A base LM completes text; it does not reliably follow “Write a bullet list.” You need a behavior change—assistant turns, schemas, a house style—without inventing a new architecture. SFT is the cheap way to copy demonstrations you trust.</p>
 <p>Preferences (Week 9) come after this. SFT can overfit to a style; it cannot invent a reward for “humans prefer B over A.” That is why the stack is pretrain <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02192;</mo></mrow></math> SFT <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02192;</mo></mrow></math> preferences, not “skip SFT and run RLHF on a base model.”</p>
 <p>Quality beats volume once you have a few thousand clean pairs. Noisy scraped “instructions” teach the noise. If you mix many tasks, you still risk <strong>forgetting</strong> the pretrain distribution (note <strong>8.2</strong>). Token accounting belongs in the same paragraph as “why”: if you report “2,000 SFT rows” without <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>T</mi><mi>r</mi></msub></mrow></math>, you have not said how much supervision you ran. Ten-token answers and 400-token answers are different datasets.</p>
+<p><strong>FLAN</strong> (Wei et al., 2021) is the multi-task version: take many NLP datasets, rewrite each row as a natural-language instruction, fine-tune, then test on <strong>unseen</strong> task types. The lecture claim is generalization across instructions, not a new architecture. <strong>LIMA</strong> (Zhou et al., 2023) is the other extreme: 1,000 carefully curated prompt–response pairs, SFT only, no preference stage. The paper’s superficial-alignment claim is that pretraining already stored the knowledge; SFT mostly teaches the format. <strong>Self-Instruct</strong> (Wang et al., 2022) is the public recipe that writes new pairs with a model, then fine-tunes on them. CS336 2026 L15 walks the open-data progression: FLAN, Self-Instruct, Alpaca, ShareGPT, then later tool-use rows. A production <strong>midtraining</strong> mix folds a little instruction data into a continued pretrain so a later short SFT does not have to overwrite the base in one jump (note <strong>8.2</strong>).</p>
 <hr />
 <h2>3. Architecture</h2>
 <p>Same transformer. The causal mask is unchanged. What changes is the <strong>dataset</strong> and the <strong>label mask</strong>.</p>
@@ -179,7 +180,7 @@
 <p><strong>When not to.</strong> Do not use SFT as a substitute for a reward or a preference loop. Do not dump the whole web forum into the first run when you already have 80 trusted pairs.</p>
 <hr />
 <h2>7. Teaching this note</h2>
-<p>About <strong>30–35 minutes</strong> at the board: pretrain vs SFT on one toy string, mask the prompt, then a good pair vs a noisy scrape. Play Karpathy <strong>14:14–21:05</strong> (finetuning into an assistant, ~7 min). Lab 8 is LoRA/forgetting, not an instruction dump.</p>
+<p>About <strong>30–35 minutes</strong> at the board: pretrain vs SFT on one toy string, mask the prompt, then a good pair vs a noisy scrape. Play Karpathy <strong>14:14–21:05</strong> (finetuning into an assistant, ~7 min), then CME 295 Autumn 2026 L3 <strong>31:47–40:15</strong> for the SFT stretch. Stop before preference tuning at <strong>46:37</strong>. Lab 8 is LoRA/forgetting, not an instruction dump.</p>
 <p>Chalk the mask as a 0/1 vector under the tokens. If nobody can say why the zeros sit on the user side, replay that minute before the video.</p>
 <hr />
 <h2>8. Worked example</h2>
@@ -196,7 +197,8 @@
 </ul>
 <hr />
 <h2>10. Video</h2>
-<p><a href="https://www.youtube.com/watch?v=zjkBMFhNj_g">Karpathy — Intro to Large Language Models</a>. Play the <strong>post-training / assistant</strong> section <strong>14:14–21:05</strong>. Pause when he contrasts the base model with the assistant: that is SFT. RLHF in the appendix (<strong>21:05+</strong>) waits for Week 9.</p>
+<p>In class: <a href="https://www.youtube.com/watch?v=zjkBMFhNj_g">Karpathy — Intro to Large Language Models</a>, <strong>14:14–21:05</strong>. Pause when he contrasts the base model with the assistant: that is SFT. RLHF in the appendix (<strong>21:05+</strong>) waits for Week 9. Then <a href="https://www.youtube.com/watch?v=S3bCDcJhz4s">Stanford CME 295 Autumn 2026 Lecture 3</a>, <strong>31:47–40:15</strong> (SFT). Stop before preference tuning at <strong>46:37</strong>.</p>
+<p>Homework: <a href="https://www.youtube.com/watch?v=2oH6PWPrYFo">Stanford CS336 Spring 2026 Lecture 15</a> (~80 min). Watch the SFT half: instruction-data progression, quality versus volume, and midtraining without catastrophic forgetting. Stop when the lecture switches to RLHF/PPO/DPO. Optional: <a href="https://www.youtube.com/watch?v=7xTGNNLPyMI">Karpathy — Deep Dive into LLMs like ChatGPT</a> <strong>1:01:06–1:20:32</strong> (post-training conversations / SFT). RLHF at <strong>2:48:26</strong> is Week 9. <a href="https://www.youtube.com/watch?v=VlA_jt_3Qc4">Stanford CME 295 Autumn 2025 Lecture 4</a> <strong>1:02:31–1:37:53</strong> is the previous year’s SFT and instruction-tuning stretch; LoRA starts at <strong>1:37:53</strong> (note <strong>8.3</strong>).</p>
 <hr />
 <h2>11. Practice</h2>
 <ol>
@@ -224,7 +226,7 @@
         <div class="page__footer">
             <footer>
                 <div class="page__footer-copyright">&copy; 2026 Ahmad Mousavi</div>
-                <div class="page__footer-updated">Last updated: <time class="js-site-last-updated" datetime="2026-12-23T13:31:51-05:00">December 23, 2026, 1:31 PM EST</time></div>
+                <div class="page__footer-updated">Last updated: <time class="js-site-last-updated" datetime="2026-12-23T13:54:27-05:00">December 23, 2026, 1:54 PM EST</time></div>
             </footer>
         </div>
 
