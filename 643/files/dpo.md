@@ -24,6 +24,8 @@ RLHF’s PPO stage is heavy: sampling, a critic, a moving policy, stale rollouts
 
 That is also the limit. If the SFT model never proposed good \(y_w\), DPO cannot invent them from nothing. PPO can **sample new** \(y\) that were not in the pair file; offline DPO cannot. Implicit reward can still overfit the pair set. Report \(\beta\), the reference checkpoint, and a held-out preference accuracy (how often \(\pi_\theta\) assigns higher log-prob to \(y_w\) than to \(y_l\)). That number is not “the model is aligned”; it is “the model copied this rater.”
 
+Open post-training often stops here. Llama 3 used iterative SFT, an RM, and DPO rather than a PPO loop. SimPO drops \(\pi_{\mathrm{ref}}\) and length-normalizes; that is a variant, not this hour’s derivation. Constitutional AI (Bai et al., 2022) keeps the same preference stack but lets a model write the pair labels (RLAIF). Week 10 owns the harmlessness evals.
+
 ---
 
 ## 3. Architecture
@@ -62,7 +64,7 @@ r(x,y)=\beta\log\frac{\pi(y\mid x)}{\pi_{\text{ref}}(y\mid x)}+\text{const}(x),
 
 If \(\pi_\theta=\pi_{\text{ref}}\), both log-ratios vanish and \(\mathcal{L}_{\text{DPO}}=\log 2\). After a few steps, toy log-probs (sums over tokens): \(\log\pi_\theta(y_w)=-2.0\), \(\log\pi_{\mathrm{ref}}(y_w)=-2.5\), \(\log\pi_\theta(y_l)=-3.0\), \(\log\pi_{\mathrm{ref}}(y_l)=-2.0\). Log-ratio winner: \(-2.0-(-2.5)=0.5\). Log-ratio loser: \(-3.0-(-2.0)=-1.0\). Difference \(0.5-(-1.0)=1.5\). \(\sigma(1.5)\approx 0.818\), loss \(-\log 0.818\approx 0.201\).
 
-![Init loss \(\log 2\), then a 1.5 logit gap](files/graphics/9.3-dpo/dpo-init.png)
+![Init loss log 2, then a 1.5 logit gap](files/graphics/9.3-dpo/dpo-init.png)
 
 ---
 
@@ -89,7 +91,7 @@ If \(\pi_\theta=\pi_{\text{ref}}\), both log-ratios vanish and \(\mathcal{L}_{\t
 
 ## 7. Teaching this note
 
-About **35–40 minutes** at the board: write implicit \(r\), plug into \(\sigma\), compute \(\sigma(0)=1/2\). Play the Deep Dive **preference / RLHF** segment **2:48:26–3:09:39**. Lab 9 section 2 is the toy DPO scalar.
+About **35–40 minutes** at the board: write implicit \(r\), plug into \(\sigma\), compute \(\sigma(0)=1/2\). Play CME 295 Autumn 2026 L3 **1:05:38–1:12:08** (DPO). Stop before reasoning. Lab 9 section 2 is the toy DPO scalar.
 
 ---
 
@@ -119,7 +121,9 @@ The frozen reference is still there: without it, \(\pi_\theta\) can raise both l
 
 ## 10. Video
 
-[Karpathy — Deep Dive into LLMs like ChatGPT](https://www.youtube.com/watch?v=7xTGNNLPyMI). Play the **preference** segment **2:48:26–3:09:39** (RLHF). Pause on comparison data: DPO uses those same pairs, without the PPO loop. The closed-form loss is the board.
+In class: [Stanford CME 295 Autumn 2026 Lecture 3](https://www.youtube.com/watch?v=S3bCDcJhz4s), **1:05:38–1:12:08** (DPO). Stop before reasoning at **1:12:08**. Pause on the closed-form reward: the RM head disappears, the frozen reference stays.
+
+Homework: [Karpathy — Deep Dive into LLMs like ChatGPT](https://www.youtube.com/watch?v=7xTGNNLPyMI). Play the **preference** segment **2:48:26–3:09:39** (RLHF). Pause on comparison data: DPO uses those same pairs, without the PPO loop. The closed-form loss is the board. CS336 2026 L15’s DPO derivation is the longer homework version of the same algebra.
 
 ---
 

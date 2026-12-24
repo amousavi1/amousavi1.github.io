@@ -2550,7 +2550,7 @@ DECKS = [
                 "title": "Preferences and Reward Models",
                 "subtitle": "DATA 443/643  ·  Week 9, note 9.1",
                 "meta": "Week 9  ·  American University  ·  Ahmad Mousavi",
-                "credit": "Ideas from Stanford CS224N 2025 L10 (Bradley–Terry RM; best-of-n is a baseline). Original slides; that course is not copied.",
+                "credit": "Ideas from Stanford CS224N 2026 L8 (Bradley–Terry RM), Christiano et al. 2017, Stiennon et al. 2020, and AlpacaFarm best-of-n. Original slides; those sources are not copied.",
             },
             {
                 "layout": "agenda",
@@ -2621,7 +2621,7 @@ DECKS = [
                 "title": "RLHF",
                 "subtitle": "DATA 443/643  ·  Week 9, note 9.2",
                 "meta": "Week 9  ·  American University  ·  Ahmad Mousavi",
-                "credit": "Ideas from Stanford CS224N 2025 L10 (InstructGPT: SFT, RM, then KL-leashed RL). Original slides; that course is not copied.",
+                "credit": "Ideas from Stanford CS224N 2026 L8 and InstructGPT (SFT, RM, then KL-leashed RL). Original slides; those sources are not copied.",
             },
             {
                 "layout": "agenda",
@@ -2692,7 +2692,7 @@ DECKS = [
                 "title": "Direct Preference Optimization",
                 "subtitle": "DATA 443/643  ·  Week 9, note 9.3",
                 "meta": "Week 9  ·  American University  ·  Ahmad Mousavi",
-                "credit": "Ideas from Stanford CS224N 2025 L10 (DPO: write r from π; Z(x) cancels). Original slides; that course is not copied.",
+                "credit": "Ideas from Stanford CS224N 2026 L8/L9 (DPO: write r from π; Z(x) cancels) and Rafailov et al. 2023. Original slides; those sources are not copied.",
             },
             {
                 "layout": "agenda",

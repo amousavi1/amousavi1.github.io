@@ -141,30 +141,104 @@
                                 <p class="course-group-title">Videos</p>
                                 <ul class="course-materials">
                                     <li>
-                                        <a class="course-material__title" href="https://www.youtube.com/watch?v=zjkBMFhNj_g" target="_blank" rel="noopener">Karpathy: Intro to Large Language Models (RLHF / preferences, 21:05–25:43)</a
+                                        <a class="course-material__title" href="https://www.youtube.com/watch?v=zjkBMFhNj_g" target="_blank" rel="noopener">Karpathy: Intro to Large Language Models (~60 min, in class 21:05–25:43; comparisons, then RLHF. SFT was Week 8; limitations at 45:43 are Week 10)</a
                                         >
                                     </li>
                                     <li>
-                                        <a class="course-material__title" href="https://www.youtube.com/watch?v=7xTGNNLPyMI" target="_blank" rel="noopener">Karpathy: Deep Dive into LLMs like ChatGPT (preference / RLHF, 2:48:26–3:09:39)</a
+                                        <a class="course-material__title" href="https://www.youtube.com/watch?v=S3bCDcJhz4s" target="_blank" rel="noopener">Stanford CME 295 Autumn 2026 Lecture 3: Post-training (~105 min, in class 46:37–1:12:08; preference pairs, Bradley–Terry, RLHF, then DPO. Stop before reasoning)</a
+                                        >
+                                    </li>
+                                    <li>
+                                        <a class="course-material__title" href="https://www.youtube.com/watch?v=2oH6PWPrYFo" target="_blank" rel="noopener">Stanford CS336 Spring 2026 Lecture 15: Mid/post-training (~80 min, homework; start when the lecture switches to RLHF. Watch PPO, then DPO)</a
+                                        >
+                                    </li>
+                                    <li>
+                                        <a class="course-material__title" href="https://www.youtube.com/watch?v=35X6zlhoCy4" target="_blank" rel="noopener">Stanford CS224N Spring 2024 Lecture 10: Post-training (~80 min, homework; start after instruction fine-tuning. Watch the reward-model, RLHF, and DPO stretch)</a
+                                        >
+                                    </li>
+                                    <li>
+                                        <a class="course-material__title" href="https://www.youtube.com/watch?v=7xTGNNLPyMI" target="_blank" rel="noopener">Karpathy: Deep Dive into LLMs like ChatGPT (~3.5 hr, homework 2:48:26–3:09:39; preference data and RLHF. SFT at 1:01:06 was Week 8)</a
+                                        >
+                                    </li>
+                                </ul>
+                                <p class="course-group-title">Most relevant papers</p>
+                                <ul class="course-materials">
+                                    <li>
+                                        <a class="course-material__title" href="https://arxiv.org/abs/1706.03741" target="_blank" rel="noopener">Christiano et al. 2017: Deep reinforcement learning from human preferences (assigned excerpt: pairwise comparisons train a reward, then RL uses that reward)</a
+                                        >
+                                    </li>
+                                    <li>
+                                        <a class="course-material__title" href="https://arxiv.org/abs/2009.01325" target="_blank" rel="noopener">Stiennon et al. 2020: Learning to summarize from human feedback (assigned; preference RM, then RLHF on summaries)</a
+                                        >
+                                    </li>
+                                    <li>
+                                        <a class="course-material__title" href="https://arxiv.org/abs/2203.02155" target="_blank" rel="noopener">Ouyang et al. 2022: InstructGPT (assigned; SFT, RM, then PPO with a KL leash. SFT-only excerpt was Week 8)</a
+                                        >
+                                    </li>
+                                    <li>
+                                        <a class="course-material__title" href="https://arxiv.org/abs/2305.18290" target="_blank" rel="noopener">Rafailov et al. 2023: Direct Preference Optimization (assigned; closed-form r from π and π_ref, then a classification loss)</a
+                                        >
+                                    </li>
+                                    <li>
+                                        <a class="course-material__title" href="https://arxiv.org/abs/2305.14387" target="_blank" rel="noopener">Dubois et al. 2023: AlpacaFarm (assigned excerpt: best-of-n is a strong baseline against PPO)</a
+                                        >
+                                    </li>
+                                </ul>
+                                <p class="course-group-title">Related university courses</p>
+                                <ul class="course-materials">
+                                    <li>
+                                        <a class="course-material__title" href="https://web.stanford.edu/class/cs224n/slides_w26/cs224n-2026-lecture08-posttraining.pdf" target="_blank" rel="noopener">Stanford CS224N Winter 2026, Lecture 8: Post-training (skip the SFT opening; use RLHF, InstructGPT, reward-model limits, and DPO)</a
+                                        >
+                                    </li>
+                                    <li>
+                                        <a class="course-material__title" href="https://web.stanford.edu/class/cs224n/slides_w26/cs224n-2026-lecture09-peft.pdf" target="_blank" rel="noopener">Stanford CS224N Winter 2026, Lecture 9: Efficient adaptation (use the DPO opening only. LoRA was Week 8; skip GRPO)</a
+                                        >
+                                    </li>
+                                    <li>
+                                        <a class="course-material__title" href="https://cs336.stanford.edu/lectures/lecture_15.pdf" target="_blank" rel="noopener">Stanford CS336 Spring 2026, Lecture 15: Mid/post-training (use the RLHF half: pairwise data, PPO, DPO, overoptimization. SFT was Week 8)</a
+                                        >
+                                    </li>
+                                    <li>
+                                        <a class="course-material__title" href="https://cme295.stanford.edu/slides/fall26-cme295-lecture3.pdf" target="_blank" rel="noopener">Stanford CME 295 Autumn 2026, Lecture 3: LLM training (use the preference-tuning stretch: pairs, Bradley–Terry, RLHF, DPO. Stop before reasoning)</a
+                                        >
+                                    </li>
+                                    <li>
+                                        <a class="course-material__title" href="https://cmu-l3.github.io/anlp-spring2026/static_files/anlp-s2026-17-rl-llms.pdf" target="_blank" rel="noopener">CMU 11-711 Spring 2026, Lecture 17: Reinforcement learning for LLMs (SFT, Bradley–Terry RM, PPO with a KL leash, then best-of-n and DPO)</a
+                                        >
+                                    </li>
+                                    <li>
+                                        <a class="course-material__title" href="https://cal-cs288.github.io/sp26/assets/slides/CS288_sp26_10_Posttraining.pdf" target="_blank" rel="noopener">Berkeley CS 288 Spring 2026: Post-training (use the RM, PPO, and DPO stretches. SFT was Week 8; skip the later reasoning teaser)</a
+                                        >
+                                    </li>
+                                    <li>
+                                        <a class="course-material__title" href="https://princeton-nlp.github.io/cos484/lectures/L12_sp26.pdf" target="_blank" rel="noopener">Princeton COS 484 Spring 2026, Lecture 12: Pre-training to post-training (use the reward-modeling and PPO stretch. SFT was Week 8)</a
+                                        >
+                                    </li>
+                                    <li>
+                                        <a class="course-material__title" href="https://princeton-nlp.github.io/cos484/lectures/L13_sp26.pdf" target="_blank" rel="noopener">Princeton COS 484 Spring 2026, Lecture 13: Advanced LLM techniques (use the DPO/SimPO stretch. Stop before RL for reasoning)</a
+                                        >
+                                    </li>
+                                    <li>
+                                        <a class="course-material__title" href="https://courses.cs.washington.edu/courses/csed503/26sp/slides/csed503sp26-PostTraining.pdf" target="_blank" rel="noopener">UW CSE D503 Spring 2026: Language model post-training (use the RL, PPO, and DPO stretch. Skip merging and the later safety/reasoning teasers)</a
+                                        >
+                                    </li>
+                                    <li>
+                                        <a class="course-material__title" href="https://courses.cs.washington.edu/courses/cse493s/25sp/lectures/lecture-18.pdf" target="_blank" rel="noopener">UW CSE 493S Spring 2025, Lecture 18: Alignment (previous year’s companion; pairwise RM, Bradley–Terry, then DPO. 2026 alignment notes were not posted)</a
+                                        >
+                                    </li>
+                                    <li>
+                                        <a class="course-material__title" href="https://web.stanford.edu/class/archive/cs/cs224n/cs224n.1254/slides_w25/cs224n-2025-lecture10-instruction-tunining-rlhf.pdf" target="_blank" rel="noopener">Stanford CS224N 2025 L10: RM, RLHF, DPO (previous year’s companion; SFT was Week 8)</a
                                         >
                                     </li>
                                 </ul>
                                 <p class="course-group-title">Additional readings</p>
                                 <ul class="course-materials">
                                     <li>
-                                        <a class="course-material__title" href="https://web.stanford.edu/class/archive/cs/cs224n/cs224n.1254/slides_w25/cs224n-2025-lecture10-instruction-tunining-rlhf.pdf" target="_blank" rel="noopener">Stanford CS224N 2025 L10: RM, RLHF, DPO (SFT was Week 8)</a
+                                        <a class="course-material__title" href="https://arxiv.org/abs/1909.08593" target="_blank" rel="noopener">Ziegler et al. 2019: Fine-tuning language models from human preferences (recommended; the first LM version of pairwise reward learning)</a
                                         >
                                     </li>
                                     <li>
-                                        <a class="course-material__title" href="https://arxiv.org/abs/2203.02155" target="_blank" rel="noopener">Ouyang et al., InstructGPT (the three-stage stack)</a
-                                        >
-                                    </li>
-                                    <li>
-                                        <a class="course-material__title" href="https://arxiv.org/abs/2305.18290" target="_blank" rel="noopener">Rafailov et al., Direct Preference Optimization</a
-                                        >
-                                    </li>
-                                    <li>
-                                        <a class="course-material__title" href="https://arxiv.org/abs/2305.14387" target="_blank" rel="noopener">Dubois et al., AlpacaFarm (best-of-n is a strong baseline)</a
+                                        <a class="course-material__title" href="https://arxiv.org/abs/2212.08073" target="_blank" rel="noopener">Bai et al. 2022: Constitutional AI (recommended; a model writes preference labels, then RLAIF. Harmlessness evals wait for Week 10)</a
                                         >
                                     </li>
                                 </ul>
@@ -188,7 +262,7 @@
         <div class="page__footer">
             <footer>
                 <div class="page__footer-copyright">&copy; 2026 Ahmad Mousavi</div>
-                <div class="page__footer-updated">Last updated: <time class="js-site-last-updated" datetime="2026-12-23T14:01:13-05:00">December 23, 2026, 2:01 PM EST</time></div>
+                <div class="page__footer-updated">Last updated: <time class="js-site-last-updated" datetime="2026-12-24T05:30:54-05:00">December 24, 2026, 5:30 AM EST</time></div>
             </footer>
         </div>
 

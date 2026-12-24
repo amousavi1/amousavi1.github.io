@@ -18,7 +18,7 @@ If the two rewards are equal, the argument of \(\sigma\) is 0 and \(\sigma(0)=1/
 
 SFT copies a single answer. Preferences say “this is better than that” without writing a scalar label by hand. It is easier to compare than to write, which is why we collect pairs, not essays.
 
-A base LM that already speaks still needs a way to rank two fluent replies. The RM is that ranker. At test time you can rank \(n\) samples from the policy by \(r_\phi\) (**best-of-\(n\)**) without any RL. Best-of-\(n\) already uses this RM and is a competitive baseline (AlpacaFarm). It is not PPO. You sample \(n\) from SFT and return the RM’s favorite. PPO (next note) trains a new \(\pi_\theta\).
+A base LM that already speaks still needs a way to rank two fluent replies. The RM is that ranker. Christiano et al. (2017) is the RL origin: humans compare trajectory pairs, a reward model fits those comparisons, and RL maximizes the learned reward. Stiennon et al. (2020) is the language-model version on summaries. At test time you can rank \(n\) samples from the policy by \(r_\phi\) (**best-of-\(n\)**) without any RL. Best-of-\(n\) already uses this RM and is a competitive baseline (AlpacaFarm). It is not PPO. You sample \(n\) from SFT and return the RM’s favorite. PPO (next note) trains a new \(\pi_\theta\).
 
 Collection is the bottleneck: instructions must be clear, raters disagree, and the pair set can encode rater bias. If both \(y_w\) and \(y_l\) are wrong, the RM still learns a relative order among mistakes. Held-out preference **accuracy**—how often \(r_\phi(x,y_w)>r_\phi(x,y_l)\) on pairs the RM did not train on—is the number to report. Do not report only training loss.
 
@@ -28,13 +28,13 @@ Collection is the bottleneck: instructions must be clear, raters disagree, and t
 
 Initialize from the SFT policy (or its encoder). The RM already speaks the same dialect as the completions it must score. A raw pretrained LM does not format like an assistant, so its scalar head starts on the wrong geometry.
 
-Usually you keep the base LM and add a **scalar head** on the last token, or you train a small classifier that reads the completion. There is no PPO loop in this note. Best-of-\(n\) is the serve-time architecture: sample \(n\), pick \(\arg\max r\).
+Usually you keep the base LM and add a **scalar head** on the last token, or you train a small classifier that reads the completion. There is no PPO loop in this note. Best-of-\(n\) is the serve-time architecture: sample \(n\), pick \(\mathrm{arg}\max r\).
 
 ![A prompt with a chosen and a rejected completion](files/graphics/9.1-preference-rewards/pair.png)
 
 ![A scalar reward head on a completion](files/graphics/9.1-preference-rewards/reward.png)
 
-![Three \(\Delta\) values and the logistic loss](files/graphics/9.1-preference-rewards/rm-numeric.png)
+![Three reward gaps and the logistic loss](files/graphics/9.1-preference-rewards/rm-numeric.png)
 
 The picture is a pair in, a difference of scalars, a logistic loss. Lab 9 is a tiny head on toy scores so you can print \(\Delta\) and \(\sigma(\Delta)\) without an LLM.
 
@@ -46,7 +46,7 @@ The picture is a pair in, a difference of scalars, a logistic loss. Lab 9 is a t
 2. **Initialize** \(r_\phi\) from SFT. Score each completion with a scalar.
 3. **Train** the Bradley–Terry / logistic loss below. Chance loss is \(\log 2\). Large positive \(\Delta\) \(\to\) loss near 0; large negative \(\Delta\) (chosen scored **below** rejected) \(\to\) loss near \(\infty\).
 4. **Check held-out accuracy**, not only train loss. The RM is a pairwise logistic classifier, not a calibrated “helpfulness out of 10.”
-5. **Optional decode:** best-of-\(n\). Sample \(n=8\) completions from \(\pi_{\mathrm{SFT}}\), score each with \(r_\phi\), return \(\arg\max_i r_\phi(x,y_i)\). Extra cost: 8 policy forwards plus 8 RM forwards (the RM is usually cheaper). No PPO. The distribution is “SFT, then pick the RM’s favorite,” not a new \(\pi_\theta\). If two samples share the top score, freeze a tie-break (lower id, or a second sample) so a demo is reproducible; the RM failed to separate them.
+5. **Optional decode:** best-of-\(n\). Sample \(n=8\) completions from \(\pi_{\mathrm{SFT}}\), score each with \(r_\phi\), return \(\mathrm{arg}\max_i r_\phi(x,y_i)\). Extra cost: 8 policy forwards plus 8 RM forwards (the RM is usually cheaper). No PPO. The distribution is “SFT, then pick the RM’s favorite,” not a new \(\pi_\theta\). If two samples share the top score, freeze a tie-break (lower id, or a second sample) so a demo is reproducible; the RM failed to separate them.
 
 Reward hacking waits in the next notes: the policy learns to please \(r_\phi\) with verbose, sycophantic, or empty-safe text. That is why RLHF adds a KL penalty to the SFT model, and why you keep a held-out preference set.
 
@@ -93,7 +93,7 @@ Worked numbers live in the example below: \(\Delta=2\) gives \(\sigma\approx 0.8
 
 ## 7. Teaching this note
 
-About **30–35 minutes** at the board: one pair, write \(\sigma(\Delta r)\), compute \(\sigma(0)\), then best-of-\(n\) cost. Play Karpathy’s **RLHF / comparison** appendix **21:05–25:43**. Lab 9 section 1 is the toy logistic RM.
+About **30–35 minutes** at the board: one pair, write \(\sigma(\Delta r)\), compute \(\sigma(0)\), then best-of-\(n\) cost. Play Karpathy’s **RLHF / comparison** appendix **21:05–25:43**, then CME 295 Autumn 2026 L3 **46:37–1:01:49** (pairs, then Bradley–Terry). Lab 9 section 1 is the toy logistic RM.
 
 Compute \(\log 2\) once as a class so “0.693 at init” is a number people can check in Lab 9, not a magic constant.
 
@@ -105,7 +105,7 @@ Rewards \(r_w=2.0\), \(r_l=0.0\). Difference \(2\). \(\sigma(2)=1/(1+e^{-2})\app
 
 If \(r_w=r_l=1.7\) always, \(\Delta=0\), \(\sigma(0)=1/2\), \(\mathcal{L}=-\log(1/2)=\log 2\approx 0.693\) nats per pair. A random RM sits here.
 
-Best-of-\(n\): sample \(n=8\) completions from \(\pi_{\mathrm{SFT}}\), score each with \(r_\phi\), return \(\arg\max_i r_\phi(x,y_i)\). Extra cost: 8 policy forwards plus 8 RM forwards (the RM is usually cheaper). No PPO. The distribution is “SFT, then pick the RM’s favorite,” not a new \(\pi_\theta\).
+Best-of-\(n\): sample \(n=8\) completions from \(\pi_{\mathrm{SFT}}\), score each with \(r_\phi\), return \(\mathrm{arg}\max_i r_\phi(x,y_i)\). Extra cost: 8 policy forwards plus 8 RM forwards (the RM is usually cheaper). No PPO. The distribution is “SFT, then pick the RM’s favorite,” not a new \(\pi_\theta\).
 
 Init from SFT: the RM already speaks the same dialect as the completions it must score. A raw pretrained LM does not format like an assistant, so its scalar head starts on the wrong geometry.
 
@@ -123,7 +123,9 @@ If \(r_w=0\), \(r_l=2\), \(\Delta=-2\), \(\sigma(-2)\approx 0.119\), loss \(-\lo
 
 ## 10. Video
 
-[Karpathy — Intro to Large Language Models](https://www.youtube.com/watch?v=zjkBMFhNj_g). Play the **RLHF / preference** section **21:05–25:43** (comparisons, labeling, RLHF). Pause on “it is easier to compare than to write”: that is why we collect pairs, not essays. PPO details wait for note **9.2**.
+In class: [Karpathy — Intro to Large Language Models](https://www.youtube.com/watch?v=zjkBMFhNj_g). Play the **RLHF / preference** section **21:05–25:43** (comparisons, labeling, RLHF). Pause on “it is easier to compare than to write”: that is why we collect pairs, not essays. Then [Stanford CME 295 Autumn 2026 Lecture 3](https://www.youtube.com/watch?v=S3bCDcJhz4s), **46:37–1:01:49** (preference tuning, then Bradley–Terry). PPO details wait for note **9.2**.
+
+Homework: [Stanford CS224N Spring 2024 Lecture 10](https://www.youtube.com/watch?v=35X6zlhoCy4) (~80 min). Start after instruction fine-tuning and watch the reward-model stretch. RLHF and DPO continue in notes **9.2** and **9.3**.
 
 ---
 

@@ -22,7 +22,7 @@ PPO is on-policy: you need fresh rollouts from the current \(\pi_\theta\). That 
 
 SFT does not explore. It copies answers that were already in the file. Best-of-\(n\) uses \(r\) only at decode: the policy itself never learns. RLHF trains \(\pi\) to look high-reward **as it samples**, so the next draw is already better, not merely reranked.
 
-PPO still exists because on-policy sampling can find replies that were never in the pair file. That is the conceptual parent of the week: preferences \(\to\) a scalar of “better” \(\to\) a policy that maximizes it with a leash. It works at company scale and is finicky in a seminar: sampling, KL, reward scale, and a moving policy. **DPO** (next note) skips the RM and the loop. Keep the three-box picture even if you never run PPO.
+PPO still exists because on-policy sampling can find replies that were never in the pair file. That is the conceptual parent of the week: preferences \(\to\) a scalar of “better” \(\to\) a policy that maximizes it with a leash. InstructGPT (Ouyang et al., 2022) is the public stack: SFT, a 6B RM on ranked completions, then PPO with a KL penalty to SFT. In that paper a 1.3B PPO model was preferred to 175B GPT-3 on the labeler prompt mix. It works at company scale and is finicky in a seminar: sampling, KL, reward scale, and a moving policy. **DPO** (next note) skips the RM and the loop. Keep the three-box picture even if you never run PPO.
 
 On-policy also means last week’s samples are stale: \(\pi_\theta\) moved, so you generate again. That is the cost people are avoiding with DPO. For a project, running full PPO on an LLM is usually out of scope. Best-of-\(n\) with a tiny RM, or DPO on a small classifier, is enough to show you understood the stack.
 
@@ -77,7 +77,7 @@ KL cartoon, two-word vocab \(\{a,b\}\). \(\pi_{\mathrm{ref}}=(0.7,0.3)\), \(\pi_
 
 Penalty \(\beta\cdot 0.31\). If \(\beta=0.1\), you subtract \(0.031\) from reward; if \(\beta=0\), you subtract nothing and \(\pi_\theta\) can spike. If \(\pi_\theta=\pi_{\mathrm{ref}}\), KL is 0 and the leash is silent at that instant.
 
-![A two-word spike: mass on \(a\) goes 0.7 \(\to\) 0.99](files/graphics/9.2-rlhf/kl-numeric.png)
+![A two-word spike: mass on a goes 0.7 to 0.99](files/graphics/9.2-rlhf/kl-numeric.png)
 
 ---
 
@@ -104,7 +104,7 @@ Penalty \(\beta\cdot 0.31\). If \(\beta=0.1\), you subtract \(0.031\) from rewar
 
 ## 7. Teaching this note
 
-About **35 minutes** at the board: three boxes (SFT, RM, PPO), then write the KL objective and set \(\beta=0\) vs large \(\beta\). Play the same Karpathy **RLHF** window **21:05–25:43** (and a minute after if he is still on comparisons). DPO is next; do not derive PPO.
+About **35 minutes** at the board: three boxes (SFT, RM, PPO), then write the KL objective and set \(\beta=0\) vs large \(\beta\). Play CME 295 Autumn 2026 L3 **1:01:49–1:05:38** (RLHF). DPO is next; do not derive PPO.
 
 ---
 
@@ -136,7 +136,9 @@ Why \(\pi_{\mathrm{ref}}=\pi_{\mathrm{SFT}}\) not the raw pretrained LM: the RM 
 
 ## 10. Video
 
-[Karpathy — Intro to Large Language Models](https://www.youtube.com/watch?v=zjkBMFhNj_g). Play **21:05–25:43** (RLHF, comparison labels). Pause on the three-stage story: write, compare, then a loop that uses those comparisons. This clip will not derive PPO; the board does the KL leash.
+In class: [Stanford CME 295 Autumn 2026 Lecture 3](https://www.youtube.com/watch?v=S3bCDcJhz4s), **1:01:49–1:05:38** (RLHF). Pause on the KL leash: stay near the SFT model. Karpathy **21:05–25:43** is the comparison clip from note **9.1**. This lecture will not derive PPO; the board does the KL term.
+
+Homework: [Stanford CS336 Spring 2026 Lecture 15](https://www.youtube.com/watch?v=2oH6PWPrYFo) (~80 min). Start when the lecture switches to RLHF. Watch the PPO sketch, then DPO (note **9.3**). [Karpathy — Deep Dive into LLMs like ChatGPT](https://www.youtube.com/watch?v=7xTGNNLPyMI) **2:48:26–3:09:39** is the longer preference / RLHF stretch.
 
 ---
 

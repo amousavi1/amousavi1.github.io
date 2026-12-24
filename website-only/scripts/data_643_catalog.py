@@ -539,16 +539,16 @@ VIDEOS = {
         "https://www.youtube.com/watch?v=PXWYUTMt-AU",
     ),
     "preference-rewards": (
-        "Karpathy: Intro to Large Language Models (RLHF / preferences, 21:05–25:43)",
-        "https://www.youtube.com/watch?v=zjkBMFhNj_g",
+        "Stanford CME 295 Autumn 2026 L3 (preference tuning / Bradley-Terry, 46:37-1:01:49)",
+        "https://www.youtube.com/watch?v=S3bCDcJhz4s",
     ),
     "rlhf": (
-        "Karpathy: Intro to Large Language Models (RLHF loop, 21:05–25:43)",
-        "https://www.youtube.com/watch?v=zjkBMFhNj_g",
+        "Stanford CME 295 Autumn 2026 L3 (RLHF, 1:01:49-1:05:38)",
+        "https://www.youtube.com/watch?v=S3bCDcJhz4s",
     ),
     "dpo": (
-        "Karpathy: Deep Dive into LLMs like ChatGPT (preference / RLHF, 2:48:26–3:09:39)",
-        "https://www.youtube.com/watch?v=7xTGNNLPyMI",
+        "Stanford CME 295 Autumn 2026 L3 (DPO, 1:05:38-1:12:08; stop before reasoning)",
+        "https://www.youtube.com/watch?v=S3bCDcJhz4s",
     ),
     "red-teaming": (
         "Karpathy: Intro to Large Language Models (limitations/security, 45:43–58:37)",
@@ -816,10 +816,14 @@ WEEKS = {
         "lectures": ["preference-rewards", "rlhf", "dpo"],
         "labs": [("lab-9-preferences", False)],
         "readings": [
-            ("Stanford CS224N 2025 L10: RM, RLHF, DPO (SFT was Week 8)", "https://web.stanford.edu/class/archive/cs/cs224n/cs224n.1254/slides_w25/cs224n-2025-lecture10-instruction-tunining-rlhf.pdf"),
+            ("Stanford CS224N 2026 L8: RLHF and DPO (skip the SFT opening)", "https://web.stanford.edu/class/cs224n/slides_w26/cs224n-2026-lecture08-posttraining.pdf"),
+            ("Christiano et al., Deep reinforcement learning from human preferences", "https://arxiv.org/abs/1706.03741"),
+            ("Stiennon et al., Learning to summarize from human feedback", "https://arxiv.org/abs/2009.01325"),
             ("Ouyang et al., InstructGPT (the three-stage stack)", "https://arxiv.org/abs/2203.02155"),
             ("Rafailov et al., Direct Preference Optimization", "https://arxiv.org/abs/2305.18290"),
             ("Dubois et al., AlpacaFarm (best-of-n is a strong baseline)", "https://arxiv.org/abs/2305.14387"),
+            ("Ziegler et al., Fine-tuning language models from human preferences", "https://arxiv.org/abs/1909.08593"),
+            ("Bai et al., Constitutional AI (RLAIF; harmlessness evals are Week 10)", "https://arxiv.org/abs/2212.08073"),
         ],
         "discussion": [
             "Best-of-n uses the RM and never trains π_θ. When is that enough for a project, and when is it not?",
