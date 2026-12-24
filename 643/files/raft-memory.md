@@ -14,7 +14,7 @@ Students have not had Week 14 yet. Before RAFT, here is **RAG in one page**. Wee
 
 You are not inventing a new transformer. You are changing the **training distribution** for a retrieve-then-generate stack. If every training snippet is gold, the model never practices rejecting junk. Include negatives. If you never train with retrieval, editing the index will not fix a model that ignores the index. Calling any retrieve-then-generate “RAFT” is the usual mix-up: RAG is often the same stack with a frozen reader; RAFT **trains** the reader on the bundle.
 
-**Parametric** recall versus **open-book** is the other half of the name. Weights are always on and hard to update (ROME, SFT, forgetting). A datastore, BM25, embeddings, or a kNN over hidden states (kNN-LM, RETRO, memorizing transformers) is memory you can edit by writing a snippet. Hybrids are the product default: parametric priors plus retrieved evidence. Hallucination often means the parametric prior won over the snippet. RAFT is how you train that fight.
+**Parametric** recall versus **open-book** is the other half of the name. Weights are always on and hard to update (ROME, SFT, forgetting). A datastore, BM25, embeddings, or a kNN over hidden states (kNN-LM: Khandelwal et al., 2020; RETRO; memorizing transformers) is memory you can edit by writing a snippet. Hybrids are the product default: parametric priors plus retrieved evidence. Hallucination often means the parametric prior won over the snippet. RAFT is how you train that fight.
 
 ---
 
@@ -104,7 +104,7 @@ Week 14 will write cosine and Lewis’s sum over documents. This hour you only n
 
 ## 7. Teaching this note
 
-About **35 minutes** at the board: retrieve-then-answer on one question with 1 gold + 3 distractors, then parametric vs a PDF you can edit. Play Karpathy **27:43–33:32** (tool use) and mention **40:45** (custom GPTs / files as retrieval). Lab 10 section 2 is token-overlap retrieve.
+About **35 minutes** at the board: retrieve-then-answer on one question with 1 gold + 3 distractors, then parametric vs a PDF you can edit. Play Karpathy **27:43–33:32** (tool use) and mention **40:45** (custom GPTs / files as retrieval). Homework is the RAFT author webinar **00:00–26:48**. Lab 10 section 2 is token-overlap retrieve.
 
 Count overlap tokens live for two snippets so retrieval is a number, not a slogan. Then ask: if gold is in the prompt and the answer is still the old salary, whose bug is that?
 
@@ -140,6 +140,8 @@ Update a salary in a PDF and re-index: you changed **non-parametric** memory. RO
 ## 10. Video
 
 [Karpathy — Intro to Large Language Models](https://www.youtube.com/watch?v=zjkBMFhNj_g). Play **27:43–33:32** (tools: browser, calculator, interpreter — retrieval as a tool) and nod to **40:45** (files / RAG-style customization). Pause when the model looks something up instead of “remembering.” RAFT is how you SFT that habit. Week 14 is the full RAG pipeline. CS224N 2025 Lecture 13 slides are the parametric versus open-book companion.
+
+Homework: [Tianjun Zhang and Shishir Patil — RAFT webinar](https://www.youtube.com/watch?v=pira_p6aRVA) **00:00–26:48** (official timeline: RAFT Presentation). Pause when they add distractor documents so the model learns to ignore junk. Stop before the demo at 26:48. Do not treat this as Week 14’s full RAG lecture. UW CSE D503 Spring 2026 and Princeton COS 597R Fall 2024 Lecture 18 are the datastore companions: kNN-LM and RETRO keep facts in a store you can swap.
 
 ---
 

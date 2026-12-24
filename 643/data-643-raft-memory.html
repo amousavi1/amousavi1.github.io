@@ -126,7 +126,7 @@
 <h2>1. What RAFT is</h2>
 <p><strong>RAFT</strong> is retrieval-augmented <strong>fine-tuning</strong>. Vanilla RAG (the one-page primer above; the full pipeline is Week 14.1) retrieves at test time and hopes a frozen LLM attends. Domain RAFT (Zhang et al., 2024) builds training rows that look like the test stack: question, a set of snippets (some relevant, some <strong>distractors</strong>), and an answer that must cite or ignore on purpose. The loss is SFT on that answer. The model learns “read this, skip that.” CS224N 2025 Lecture 13 is the closed-book versus open-book split this hour starts from.</p>
 <p>You are not inventing a new transformer. You are changing the <strong>training distribution</strong> for a retrieve-then-generate stack. If every training snippet is gold, the model never practices rejecting junk. Include negatives. If you never train with retrieval, editing the index will not fix a model that ignores the index. Calling any retrieve-then-generate “RAFT” is the usual mix-up: RAG is often the same stack with a frozen reader; RAFT <strong>trains</strong> the reader on the bundle.</p>
-<p><strong>Parametric</strong> recall versus <strong>open-book</strong> is the other half of the name. Weights are always on and hard to update (ROME, SFT, forgetting). A datastore, BM25, embeddings, or a kNN over hidden states (kNN-LM, RETRO, memorizing transformers) is memory you can edit by writing a snippet. Hybrids are the product default: parametric priors plus retrieved evidence. Hallucination often means the parametric prior won over the snippet. RAFT is how you train that fight.</p>
+<p><strong>Parametric</strong> recall versus <strong>open-book</strong> is the other half of the name. Weights are always on and hard to update (ROME, SFT, forgetting). A datastore, BM25, embeddings, or a kNN over hidden states (kNN-LM: Khandelwal et al., 2020; RETRO; memorizing transformers) is memory you can edit by writing a snippet. Hybrids are the product default: parametric priors plus retrieved evidence. Hallucination often means the parametric prior won over the snippet. RAFT is how you train that fight.</p>
 <hr />
 <h2>2. Why we use it</h2>
 <p>Vanilla RAG at test time with a frozen SFT model often <strong>ignores</strong> the snippet. Index edits then do nothing. You changed the PDF; the reader still recites last year’s salary from pretrain weights. That failure is a <strong>reader</strong> bug, not an index bug.</p>
@@ -185,7 +185,7 @@
 <p><strong>When not to.</strong> Do not edit weights to fix a fact that should have been a datastore row. Do not call every retrieve-then-generate stack RAFT. If the job is style and instruction following with no corpus, stay on SFT/LoRA.</p>
 <hr />
 <h2>7. Teaching this note</h2>
-<p>About <strong>35 minutes</strong> at the board: retrieve-then-answer on one question with 1 gold + 3 distractors, then parametric vs a PDF you can edit. Play Karpathy <strong>27:43–33:32</strong> (tool use) and mention <strong>40:45</strong> (custom GPTs / files as retrieval). Lab 10 section 2 is token-overlap retrieve.</p>
+<p>About <strong>35 minutes</strong> at the board: retrieve-then-answer on one question with 1 gold + 3 distractors, then parametric vs a PDF you can edit. Play Karpathy <strong>27:43–33:32</strong> (tool use) and mention <strong>40:45</strong> (custom GPTs / files as retrieval). Homework is the RAFT author webinar <strong>00:00–26:48</strong>. Lab 10 section 2 is token-overlap retrieve.</p>
 <p>Count overlap tokens live for two snippets so retrieval is a number, not a slogan. Then ask: if gold is in the prompt and the answer is still the old salary, whose bug is that?</p>
 <hr />
 <h2>8. Worked example</h2>
@@ -210,6 +210,7 @@
 <hr />
 <h2>10. Video</h2>
 <p><a href="https://www.youtube.com/watch?v=zjkBMFhNj_g">Karpathy — Intro to Large Language Models</a>. Play <strong>27:43–33:32</strong> (tools: browser, calculator, interpreter — retrieval as a tool) and nod to <strong>40:45</strong> (files / RAG-style customization). Pause when the model looks something up instead of “remembering.” RAFT is how you SFT that habit. Week 14 is the full RAG pipeline. CS224N 2025 Lecture 13 slides are the parametric versus open-book companion.</p>
+<p>Homework: <a href="https://www.youtube.com/watch?v=pira_p6aRVA">Tianjun Zhang and Shishir Patil — RAFT webinar</a> <strong>00:00–26:48</strong> (official timeline: RAFT Presentation). Pause when they add distractor documents so the model learns to ignore junk. Stop before the demo at 26:48. Do not treat this as Week 14’s full RAG lecture. UW CSE D503 Spring 2026 and Princeton COS 597R Fall 2024 Lecture 18 are the datastore companions: kNN-LM and RETRO keep facts in a store you can swap.</p>
 <hr />
 <h2>11. Practice</h2>
 <ol>
@@ -237,7 +238,7 @@
         <div class="page__footer">
             <footer>
                 <div class="page__footer-copyright">&copy; 2026 Ahmad Mousavi</div>
-                <div class="page__footer-updated">Last updated: <time class="js-site-last-updated" datetime="2026-12-24T17:23:14-05:00">December 24, 2026, 5:23 PM EST</time></div>
+                <div class="page__footer-updated">Last updated: <time class="js-site-last-updated" datetime="2026-12-24T17:31:00-05:00">December 24, 2026, 5:31 PM EST</time></div>
             </footer>
         </div>
 

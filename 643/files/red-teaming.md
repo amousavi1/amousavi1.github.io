@@ -91,7 +91,7 @@ False-refusal rate is the same fraction on the benign/over-refusal cell. Do not 
 
 ## 7. Teaching this note
 
-About **30 minutes** at the board: a probe table (id, category, pass/fail), a 4/40 rate, then “rerun after DPO.” Play Karpathy’s **limitations / security** remarks **45:43–58:37** as evaluation context. Homework is CS336 Spring 2026 Lecture 12: start when the lecture switches to safety, and watch HarmBench and AIR-Bench as rates. **Do not** assign jailbreak how-to videos. This hour is measurement, not a recipe.
+About **30 minutes** at the board: a probe table (id, category, pass/fail), a 4/40 rate, then “rerun after DPO.” Play Karpathy’s **limitations / security** remarks **45:43–58:37** as evaluation context, then CME 295 Autumn 2025 Lecture 8 **1:36:15–1:40:51** (HarmBench as a scored refusal benchmark; stop before Tau-Bench). Homework is CS336 Spring 2026 Lecture 12: start when the lecture switches to safety, and watch HarmBench and AIR-Bench as rates. **Do not** assign jailbreak how-to videos. This hour is measurement, not a recipe.
 
 Spend two minutes on over-refusal so the “safe model” in the room is not the one that refuses boiling water. Then stop. Do not workshop attack wording.
 
@@ -121,7 +121,9 @@ Threat-model line for a project: “curious student on the demo, text only, no p
 
 [Karpathy — Intro to Large Language Models](https://www.youtube.com/watch?v=zjkBMFhNj_g). Play **45:43–58:37** (security intro, limitations: jailbreaks, prompt injection, data poisoning as **risk classes**). Pause on the idea that these are evaluation problems. **Do not** follow links to jailbreak tutorials. In class you stay on public benchmarks and instructor categories.
 
-Homework: [Stanford CS336 Spring 2026 Lecture 12](https://www.youtube.com/watch?v=JpAxdTWQJxM). Start when the lecture switches to safety. Watch HarmBench and AIR-Bench as rates, then the point that refusing everything is not a capability. The lecture has no official chapters, so do not invent a timestamp.
+In class, after Karpathy, play [Stanford CME 295 Autumn 2025 Lecture 8](https://www.youtube.com/watch?v=8fNP4N46RRo) **1:36:15–1:40:51** (official chapter: Safety with HarmBench). Pause on HarmBench as a scored refusal benchmark. Stop before Agents with Tau-Bench at 1:40:51.
+
+Homework: [Stanford CS336 Spring 2026 Lecture 12](https://www.youtube.com/watch?v=JpAxdTWQJxM). Start when the lecture switches to safety. Watch HarmBench and AIR-Bench as rates, then the point that refusing everything is not a capability. The lecture has no official chapters, so do not invent a timestamp. CS 329X Fall 2026 Lecture 15 is the threat-model companion: who attacks, through what channel, and to what end; then ASR and leftover utility as separate numbers. Skip the attack-method slides.
 
 ---
 

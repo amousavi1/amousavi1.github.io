@@ -92,7 +92,7 @@ About **45 minutes** at the board. Students have not seen ROME or unlearning as 
 - **12–25 min.** Locate then write. Rank-one formula. Three probes.
 - **25–38 min.** Unlearn: forget vs retain. Worked 90%→20% forget with retain crash.
 - **38–45 min.** Pros / cons. Lab 10 dict is the cartoon.
-- Then play Deep Dive **1:20:32–1:41:46**. Homework is David Bau’s ROME talk.
+- Then play Deep Dive **1:20:32–1:41:46**. In class for unlearning, play Kamath Part 1 (~20 min). Homework is David Bau’s ROME talk, Been Kim’s CS224N 2023 editing stretch, and Kamath Parts 3+4.
 
 ---
 
@@ -120,7 +120,13 @@ ROME is one rank-one bump. Unlearning “all EU capitals” is a set. Lab 10: `f
 
 [Karpathy — Deep Dive into LLMs like ChatGPT](https://www.youtube.com/watch?v=7xTGNNLPyMI). Play **1:20:32–1:41:46**. Pause on facts living in weights versus being looked up: editing fights the first; RAFT trains the second.
 
+In class: [Kamath and Suriyakumar — Machine unlearning motivations](https://www.youtube.com/watch?v=CMJ6So-6rO8) (~20 min). Pause on targeted removal versus suppression. The talk has no official chapters.
+
 Homework: [David Bau — ROME](https://www.youtube.com/watch?v=eKdFH_GjhxU) (~74 min). Watch causal tracing, then the rank-one write, then generalization versus specificity. The talk has no official chapters, so do not invent a timestamp.
+
+Also homework: [Been Kim, CS224N 2023 Lecture 19](https://www.youtube.com/watch?v=cd3pRpEtjLs). Start when she turns to ROME. Pause if localization and edit success come apart. The lecture has no official chapters, so do not invent a timestamp.
+
+Also homework: [Kamath and Suriyakumar, Parts 3+4](https://www.youtube.com/watch?v=-Uv_eAxgj3M) (~39 min). Watch LLM heuristics, then forget versus retain. Pause on the TOFU example where the model forgets and also becomes unusable. CMU 15-783 Fall 2025 Lecture 14 is the slide companion: exact retrain versus approximate unlearning, then TOFU forget quality and model utility.
 
 ---
 
