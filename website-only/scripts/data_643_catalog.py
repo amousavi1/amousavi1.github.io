@@ -555,8 +555,8 @@ VIDEOS = {
         "https://www.youtube.com/watch?v=zjkBMFhNj_g",
     ),
     "editing-unlearning": (
-        "Karpathy: Deep Dive into LLMs (knowledge / hallucination, 1:20:32–1:41:46)",
-        "https://www.youtube.com/watch?v=7xTGNNLPyMI",
+        "David Bau: ROME, locating and editing factual associations",
+        "https://www.youtube.com/watch?v=eKdFH_GjhxU",
     ),
     "raft-memory": (
         "Karpathy: Intro to Large Language Models (tools/retrieval, 27:43–33:32)",
@@ -841,10 +841,19 @@ WEEKS = {
         "lectures": ["red-teaming", "editing-unlearning", "raft-memory"],
         "labs": [("lab-10-edit-retrieve", False)],
         "readings": [
-            ("Stanford CS336 2025 L12: HarmBench / HELM safety as rates, not vibes", "https://qihongruan.github.io/cs336/lec12.html"),
+            ("Perez et al. 2022: Red teaming language models with language models", "https://arxiv.org/abs/2202.03286"),
+            ("Mazeika et al. 2024: HarmBench", "https://arxiv.org/abs/2402.04249"),
+            ("Meng et al. 2022: ROME / locating and editing factual associations", "https://arxiv.org/abs/2202.05262"),
+            ("Maini et al. 2024: TOFU, fictitious unlearning", "https://arxiv.org/abs/2401.06121"),
+            ("Zhang et al. 2024: RAFT (train the reader with retrieved context)", "https://arxiv.org/abs/2403.10131"),
+            ("Stanford CS336 Spring 2026 L12: Evaluation / safety as rates", "https://cs336.stanford.edu/lectures/?trace=lecture_12"),
+            ("Stanford CS224N Winter 2026 L12: Evaluation / LLM-as-judge pitfalls", "https://web.stanford.edu/class/cs224n/slides_w26/cs224n-2026-lecture12-evaluation.pdf"),
             ("Stanford CS224N 2025 L13: parametric knowledge versus open-book / RAG", "https://web.stanford.edu/class/cs224n/slides_w25/cs224n-2025-lecture13-QA.pdf"),
-            ("Meng et al., ROME / locating and editing factual associations", "https://arxiv.org/abs/2202.05262"),
-            ("Zhang et al., RAFT (train the reader with retrieved context)", "https://arxiv.org/abs/2403.10131"),
+            ("Boston University CAS CS 505 Spring 2026: ROME and model editing", "https://aaronmueller.github.io/teaching/cs505_spring26/slides/nlp_9apr.pdf"),
+            ("Princeton COS 484 Spring 2026 L14: agent safety-testing loop", "https://princeton-nlp.github.io/cos484/lectures/L14_sp26.pdf"),
+            ("Meng et al. 2022: MEMIT, mass-editing memory", "https://arxiv.org/abs/2210.07229"),
+            ("Röttger et al. 2023: XSTest, exaggerated safety / over-refusal", "https://arxiv.org/abs/2308.01263"),
+            ("Zeng et al. 2024: AIR-Bench 2024", "https://arxiv.org/abs/2407.17436"),
         ],
         "discussion": [
             "4/40 failed. After a DPO patch, which cells do you rerun, and why is over-refusal a separate column?",

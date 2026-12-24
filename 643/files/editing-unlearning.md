@@ -27,7 +27,7 @@ Retraining from scratch to fix one biography is the wrong cost. Fine-tuning on a
 
 **MEMIT** does the same idea across **several** layers for many facts at once (constrained least squares, not a full fine-tune).
 
-**Unlearning** is usually a training loop on two sets: forget and retain. Methods include gradient **ascent** on forget rows, relabel-and-SFT, or DPO against bad completions. There is no extra layer; you change \(\theta\) with a different loss.
+**Unlearning** is usually a training loop on two sets: forget and retain. Methods include gradient **ascent** on forget rows, relabel-and-SFT, or DPO against bad completions. There is no extra layer; you change \(\theta\) with a different loss. TOFU (Maini et al., 2024) is the clean eval: 200 fictitious authors, a forget subset, and a retain set. Forget quality without retain utility is not unlearning.
 
 ![Locate a fact in an MLP, write a new value](files/graphics/10.2-editing-unlearning/rome.png)
 
@@ -92,7 +92,7 @@ About **45 minutes** at the board. Students have not seen ROME or unlearning as 
 - **12–25 min.** Locate then write. Rank-one formula. Three probes.
 - **25–38 min.** Unlearn: forget vs retain. Worked 90%→20% forget with retain crash.
 - **38–45 min.** Pros / cons. Lab 10 dict is the cartoon.
-- Then play Deep Dive **1:20:32–1:41:46**.
+- Then play Deep Dive **1:20:32–1:41:46**. Homework is David Bau’s ROME talk.
 
 ---
 
@@ -119,6 +119,8 @@ ROME is one rank-one bump. Unlearning “all EU capitals” is a set. Lab 10: `f
 ## 11. Video
 
 [Karpathy — Deep Dive into LLMs like ChatGPT](https://www.youtube.com/watch?v=7xTGNNLPyMI). Play **1:20:32–1:41:46**. Pause on facts living in weights versus being looked up: editing fights the first; RAFT trains the second.
+
+Homework: [David Bau — ROME](https://www.youtube.com/watch?v=eKdFH_GjhxU) (~74 min). Watch causal tracing, then the rank-one write, then generalization versus specificity. The talk has no official chapters, so do not invent a timestamp.
 
 ---
 

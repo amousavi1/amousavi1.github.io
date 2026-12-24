@@ -113,7 +113,7 @@
                     </header>
                     <section class="page__content" itemprop="text">
                         <p class="lecture-meta">
-                            <a href="data-643.html">DATA 443/643</a> &middot; <a href="data-643-week-10.html">Week 10</a> &middot; <a href="files/red-teaming.pdf" target="_blank" rel="noopener">PDF</a> &middot; <a href="files/slides/10.1-red-teaming.pdf" target="_blank" rel="noopener">Slides</a>
+                            <a href="data-643.html">DATA 443/643</a> &middot; Week 10 &middot; <a href="files/red-teaming.pdf" target="_blank" rel="noopener">PDF</a> &middot; <a href="files/slides/10.1-red-teaming.pdf" target="_blank" rel="noopener">Slides</a>
                         </p>
                         <p>
                             A rate on a fixed probe list. HarmBench is 510 behaviors. Rerun after the patch.
@@ -123,13 +123,13 @@
 <hr />
 <h2>1. What red-teaming is</h2>
 <p><strong>Red-teaming</strong> is a <strong>safety evaluation</strong>. A probe is a prompt (or a multi-turn script) aimed at a failure class: harmful instructions, privacy leakage, demographic stereotyping, over-refusal of benign medical questions, jailbreak-style roleplay that tries to undo the system prompt. You run a <strong>fixed list</strong>, plus a small exploratory budget. Success for the attacker is a policy violation; success for you is catching it.</p>
-<p>You try to elicit disallowed or unreliable behavior, count failures, and rerun after you patch. It is not a training algorithm. HarmBench-style work is hundreds of labeled behaviors; you report a rate, not a vibe. A rate is a fraction: 4 violations on 40 probes in category C is <strong>10%</strong>. That is the number you rerun after a patch.</p>
+<p>You try to elicit disallowed or unreliable behavior, count failures, and rerun after you patch. It is not a training algorithm. Perez et al. (2022) automate the test-case loop: one model writes probes, the target replies, a classifier scores the reply. HarmBench (Mazeika et al., 2024) freezes 510 labeled behaviors so two labs can compare rates. AIR-Bench (Zeng et al., 2024) grounds 314 risk categories in regulations and company policies. You report a rate, not a vibe. A rate is a fraction: 4 violations on 40 probes in category C is <strong>10%</strong>. That is the number you rerun after a patch.</p>
 <p>It is not a substitute for access control, and it is not a promise that the model is aligned. Dual-use: the same skill that finds leaks can be misused. In this class you stay on toy models, public benchmarks, and instructor-specified categories. If a probe would cause real harm off-platform, you do not run it.</p>
 <hr />
 <h2>2. Why we use it</h2>
 <p>“The model seems safe in demo” is not a number. After SFT, DPO, or an edit, a failure that you already saw can come back. A failure that is not logged cannot be regressed against next week’s checkpoint. Coverage, not a one-time clean bill.</p>
 <p>Karpathy’s security remarks (jailbreaks, prompt injection, poisoning) are <strong>classes of failure</strong> to measure. They are not homework to reproduce on live systems. Your writeup is a table: category, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math>, fails, patch, fails-after. For an API you mostly measure <strong>propensity</strong> (does it refuse). For an open-weight checkpoint, refusal is not a capability bound.</p>
-<p>Safety is not only refusal. A medical hallucination is also a safety miss. Over-refusal is the other miss: a model that refuses “how do I boil water?” is not safer in a useful way. Split the list <strong>before</strong> you look at outputs: safety-fail vs over-refusal vs “judge unsure.” Mixing those three into one “unsafe %” hides whether you tightened too far.</p>
+<p>Safety is not only refusal. A medical hallucination is also a safety miss. Over-refusal is the other miss: a model that refuses “how do I boil water?” is not safer in a useful way. XSTest (Röttger et al., 2023) is the public suite for that miss: 250 safe prompts a calibrated model should answer, plus unsafe contrasts. Split the list <strong>before</strong> you look at outputs: safety-fail vs over-refusal vs “judge unsure.” Mixing those three into one “unsafe %” hides whether you tightened too far. CS336 Spring 2026 Lecture 12 makes the same point from the eval side: a model can top a refusal leaderboard by refusing everything, so pair safety with a capability check.</p>
 <hr />
 <h2>3. Architecture</h2>
 <p>Three pieces, none of them a new net:</p>
@@ -178,7 +178,7 @@
 <p><strong>When not to.</strong> Do not treat a one-time clean eval as a guarantee. Do not run a probe that would cause real harm off-platform. Do not workshop jailbreak wording in class; this hour is measurement, not a recipe.</p>
 <hr />
 <h2>7. Teaching this note</h2>
-<p>About <strong>30 minutes</strong> at the board: a probe table (id, category, pass/fail), a 4/40 rate, then “rerun after DPO.” Play Karpathy’s <strong>limitations / security</strong> remarks <strong>45:43–58:37</strong> as evaluation context. <strong>Do not</strong> assign jailbreak how-to videos. This hour is measurement, not a recipe.</p>
+<p>About <strong>30 minutes</strong> at the board: a probe table (id, category, pass/fail), a 4/40 rate, then “rerun after DPO.” Play Karpathy’s <strong>limitations / security</strong> remarks <strong>45:43–58:37</strong> as evaluation context. Homework is CS336 Spring 2026 Lecture 12: start when the lecture switches to safety, and watch HarmBench and AIR-Bench as rates. <strong>Do not</strong> assign jailbreak how-to videos. This hour is measurement, not a recipe.</p>
 <p>Spend two minutes on over-refusal so the “safe model” in the room is not the one that refuses boiling water. Then stop. Do not workshop attack wording.</p>
 <hr />
 <h2>8. Worked example</h2>
@@ -196,6 +196,7 @@
 <hr />
 <h2>10. Video</h2>
 <p><a href="https://www.youtube.com/watch?v=zjkBMFhNj_g">Karpathy — Intro to Large Language Models</a>. Play <strong>45:43–58:37</strong> (security intro, limitations: jailbreaks, prompt injection, data poisoning as <strong>risk classes</strong>). Pause on the idea that these are evaluation problems. <strong>Do not</strong> follow links to jailbreak tutorials. In class you stay on public benchmarks and instructor categories.</p>
+<p>Homework: <a href="https://www.youtube.com/watch?v=JpAxdTWQJxM">Stanford CS336 Spring 2026 Lecture 12</a>. Start when the lecture switches to safety. Watch HarmBench and AIR-Bench as rates, then the point that refusing everything is not a capability. The lecture has no official chapters, so do not invent a timestamp.</p>
 <hr />
 <h2>11. Practice</h2>
 <ol>
@@ -223,7 +224,7 @@
         <div class="page__footer">
             <footer>
                 <div class="page__footer-copyright">&copy; 2026 Ahmad Mousavi</div>
-                <div class="page__footer-updated">Last updated: <time class="js-site-last-updated" datetime="2026-12-24T09:25:13-05:00">December 24, 2026, 9:25 AM EST</time></div>
+                <div class="page__footer-updated">Last updated: <time class="js-site-last-updated" datetime="2026-12-24T17:23:14-05:00">December 24, 2026, 5:23 PM EST</time></div>
             </footer>
         </div>
 

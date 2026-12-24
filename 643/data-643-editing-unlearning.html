@@ -113,7 +113,7 @@
                     </header>
                     <section class="page__content" itemprop="text">
                         <p class="lecture-meta">
-                            <a href="data-643.html">DATA 443/643</a> &middot; <a href="data-643-week-10.html">Week 10</a> &middot; <a href="files/editing-unlearning.pdf" target="_blank" rel="noopener">PDF</a> &middot; <a href="files/slides/10.2-editing-unlearning.pdf" target="_blank" rel="noopener">Slides</a>
+                            <a href="data-643.html">DATA 443/643</a> &middot; Week 10 &middot; <a href="files/editing-unlearning.pdf" target="_blank" rel="noopener">PDF</a> &middot; <a href="files/slides/10.2-editing-unlearning.pdf" target="_blank" rel="noopener">Slides</a>
                         </p>
                         <p>
                             Editing versus unlearning: locate-then-write, a rank-one update, and three probes.
@@ -135,7 +135,7 @@
 <li><strong>Write.</strong> A <strong>rank-one</strong> update of the MLP down-projection so that key <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi></mrow></math> (the subject representation) maps toward a new value <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>v</mi></mrow></math>.</li>
 </ol>
 <p><strong>MEMIT</strong> does the same idea across <strong>several</strong> layers for many facts at once (constrained least squares, not a full fine-tune).</p>
-<p><strong>Unlearning</strong> is usually a training loop on two sets: forget and retain. Methods include gradient <strong>ascent</strong> on forget rows, relabel-and-SFT, or DPO against bad completions. There is no extra layer; you change <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B8;</mi></mrow></math> with a different loss.</p>
+<p><strong>Unlearning</strong> is usually a training loop on two sets: forget and retain. Methods include gradient <strong>ascent</strong> on forget rows, relabel-and-SFT, or DPO against bad completions. There is no extra layer; you change <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B8;</mi></mrow></math> with a different loss. TOFU (Maini et al., 2024) is the clean eval: 200 fictitious authors, a forget subset, and a retain set. Forget quality without retain utility is not unlearning.</p>
 <p><img alt="Locate a fact in an MLP, write a new value" src="files/graphics/10.2-editing-unlearning/rome.png" /></p>
 <p>Lab 10 overwrites a dictionary key. That is editing as a data structure, not ROME. The analogy: a key–value store is parametric memory you can assign; an LLM is not.</p>
 <hr />
@@ -173,7 +173,7 @@
 <li><strong>12–25 min.</strong> Locate then write. Rank-one formula. Three probes.</li>
 <li><strong>25–38 min.</strong> Unlearn: forget vs retain. Worked 90%→20% forget with retain crash.</li>
 <li><strong>38–45 min.</strong> Pros / cons. Lab 10 dict is the cartoon.</li>
-<li>Then play Deep Dive <strong>1:20:32–1:41:46</strong>.</li>
+<li>Then play Deep Dive <strong>1:20:32–1:41:46</strong>. Homework is David Bau’s ROME talk.</li>
 </ul>
 <hr />
 <h2>9. Worked example</h2>
@@ -191,6 +191,7 @@
 <hr />
 <h2>11. Video</h2>
 <p><a href="https://www.youtube.com/watch?v=7xTGNNLPyMI">Karpathy — Deep Dive into LLMs like ChatGPT</a>. Play <strong>1:20:32–1:41:46</strong>. Pause on facts living in weights versus being looked up: editing fights the first; RAFT trains the second.</p>
+<p>Homework: <a href="https://www.youtube.com/watch?v=eKdFH_GjhxU">David Bau — ROME</a> (~74 min). Watch causal tracing, then the rank-one write, then generalization versus specificity. The talk has no official chapters, so do not invent a timestamp.</p>
 <hr />
 <h2>12. Practice</h2>
 <ol>
@@ -218,7 +219,7 @@
         <div class="page__footer">
             <footer>
                 <div class="page__footer-copyright">&copy; 2026 Ahmad Mousavi</div>
-                <div class="page__footer-updated">Last updated: <time class="js-site-last-updated" datetime="2026-12-24T09:25:13-05:00">December 24, 2026, 9:25 AM EST</time></div>
+                <div class="page__footer-updated">Last updated: <time class="js-site-last-updated" datetime="2026-12-24T17:23:14-05:00">December 24, 2026, 5:23 PM EST</time></div>
             </footer>
         </div>
 

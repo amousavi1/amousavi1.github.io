@@ -2763,7 +2763,7 @@ DECKS = [
                 "title": "Safety as a Rate",
                 "subtitle": "DATA 443/643  ·  Week 10, note 10.1",
                 "meta": "Week 10  ·  American University  ·  Ahmad Mousavi",
-                "credit": "Ideas from Stanford CS336 2025 L12 (HarmBench / HELM safety as rates). Original slides; that course is not copied.",
+                "credit": "Ideas from Stanford CS336 2026 L12, HarmBench, and Perez et al. 2022 (safety as a rate). Original slides; those sources are not copied.",
             },
             {
                 "layout": "agenda",
@@ -2832,7 +2832,7 @@ DECKS = [
                 "title": "Editing and Unlearning",
                 "subtitle": "DATA 443/643  ·  Week 10, note 10.2",
                 "meta": "Week 10  ·  American University  ·  Ahmad Mousavi",
-                "credit": "Ideas from CS224N 2025 interpretability and ROME (locate, then write). Original slides; those sources are not copied.",
+                "credit": "Ideas from ROME, TOFU, and BU CS 505 2026 (locate, then write; forget versus retain). Original slides; those sources are not copied.",
             },
             {
                 "layout": "agenda",
@@ -2913,7 +2913,7 @@ DECKS = [
                 "title": "RAFT and Two Memories",
                 "subtitle": "DATA 443/643  ·  Week 10, note 10.3",
                 "meta": "Week 10  ·  American University  ·  Ahmad Mousavi",
-                "credit": "Ideas from Stanford CS224N 2025 L13 (parametric vs open-book). RAFT is the training twist. Original slides; that course is not copied.",
+                "credit": "Ideas from Stanford CS224N 2025 L13 (parametric vs open-book) and Zhang et al. 2024 RAFT. Original slides; those sources are not copied.",
             },
             {
                 "layout": "agenda",
