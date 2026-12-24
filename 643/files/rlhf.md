@@ -51,7 +51,7 @@ Why \(\pi_{\mathrm{ref}}=\pi_{\mathrm{SFT}}\) not the raw pretrained LM: the RM 
 4. **Read \(\beta\).** Large \(\beta\) stays near SFT; small \(\beta\) chases reward. In code this is often a per-token penalty \(\beta\log\pi_\theta-\beta\log\pi_{\mathrm{ref}}\).
 5. **If \(\beta=0\), there is no leash.** Expect reward to rise while KL explodes and the text becomes a caricature of the raters: long, flattering, or degenerate. That is reward hacking, not “learning faster.”
 
-Without a constraint, \(\pi_\theta\) **hacks** \(r_\phi\). The KL term is the method, not a footnote. You do not derive the PPO clip in this course; you need to know that a clip plus an advantage estimate is how the policy step is usually written, and that \(\beta=0\) is the failure mode to name.
+Without a constraint, \(\pi_\theta\) **hacks** \(r_\phi\). The KL term is the method, not a footnote. You do not derive the PPO clip in this course; you need to know that a clip plus an advantage estimate is how the policy step is usually written, and that \(\beta=0\) is the failure mode to name. Gao et al. (2023) measure the same overoptimization curve: gold score rises, then falls, as PPO or best-of-\(n\) pushes a proxy RM too far.
 
 ---
 

@@ -824,6 +824,10 @@ WEEKS = {
             ("Dubois et al., AlpacaFarm (best-of-n is a strong baseline)", "https://arxiv.org/abs/2305.14387"),
             ("Ziegler et al., Fine-tuning language models from human preferences", "https://arxiv.org/abs/1909.08593"),
             ("Bai et al., Constitutional AI (RLAIF; harmlessness evals are Week 10)", "https://arxiv.org/abs/2212.08073"),
+            ("Gao et al., Scaling laws for reward model overoptimization", "https://arxiv.org/abs/2210.10760"),
+            ("Bradley and Terry, Rank analysis of incomplete block designs (pairwise logistic)", "https://doi.org/10.1093/biomet/39.3-4.324"),
+            ("NYU DS-GA 1011 Fall 2026 L7: RLHF and DPO (skip SFT; stop before RLVR)", "https://gregdurrett.github.io/courses/fa2026/lec-pdfs/lec7.pdf"),
+            ("Stanford CME 295 Autumn 2026 L4: PPO and the KL leash (stop before GRPO)", "https://cme295.stanford.edu/slides/fall26-cme295-lecture4.pdf"),
         ],
         "discussion": [
             "Best-of-n uses the RM and never trains π_θ. When is that enough for a project, and when is it not?",

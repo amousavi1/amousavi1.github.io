@@ -8,7 +8,7 @@ SFT copies demonstrations. **Preferences** say which of two replies is better wh
 
 A human (or a strong teacher model) sees a prompt \(x\) and two completions \(y_w\) (**chosen**, winner) and \(y_l\) (**rejected**, loser). The label is a pairwise order, not a numeric grade. Ties and multi-way ranks exist; this course uses pairs. A **reward model (RM)** is a scalar scorer \(r_\phi(x,y)\) trained so that the chosen reply gets a higher number than the rejected one.
 
-Bradley–Terry turns that comparison into a logistic: the probability that \(y_w\) beats \(y_l\) is \(\sigma(r(x,y_w)-r(x,y_l))\). The loss is \(-\log\) of that probability. Only **differences** enter. \(r_\phi\) is not a grade out of 10, not truth, and not “helpfulness” in the abstract. It is a fit to the raters you hired, on the prompts you wrote.
+Bradley–Terry (1952) turns that comparison into a logistic: the probability that \(y_w\) beats \(y_l\) is \(\sigma(r(x,y_w)-r(x,y_l))\). The loss is \(-\log\) of that probability. Only **differences** enter. \(r_\phi\) is not a grade out of 10, not truth, and not “helpfulness” in the abstract. It is a fit to the raters you hired, on the prompts you wrote.
 
 If the two rewards are equal, the argument of \(\sigma\) is 0 and \(\sigma(0)=1/2\), so the loss is \(\log 2\approx 0.693\). That is chance: the RM has not ordered the pair. Lab 9 will fit this on toy scores.
 
